@@ -1,0 +1,513 @@
+<title>Lending Lineage Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a working tool. Summary strip, then five views of one illustrative graph on the left and a detail panel for the selected item on the right. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --sunken: #e9edf2; --line: #d3dae3;
+  --fg: #16202c; --muted: #5a6878; --accent: #0b5cad; --accent-soft: #dbe9f8;
+  --crit: #b3261e; --crit-soft: #fbe4e2; --warn: #8a5a00; --warn-soft: #fbeecb; --idle: #6b7785; --idle-soft: #e4e8ed;
+  --bk-s: 55%; --bk-l: 42%;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10161d; --surface: #18212b; --sunken: #212c38; --line: #33414f;
+  --fg: #e6ecf2; --muted: #9aa8b7; --accent: #6fb1f5; --accent-soft: #1d3854;
+  --crit: #ff8a80; --crit-soft: #4a2220; --warn: #f2c14e; --warn-soft: #43360f; --idle: #8c99a8; --idle-soft: #2a3542;
+  --bk-s: 60%; --bk-l: 66%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10161d; --surface: #18212b; --sunken: #212c38; --line: #33414f;
+  --fg: #e6ecf2; --muted: #9aa8b7; --accent: #6fb1f5; --accent-soft: #1d3854;
+  --crit: #ff8a80; --crit-soft: #4a2220; --warn: #f2c14e; --warn-soft: #43360f; --idle: #8c99a8; --idle-soft: #2a3542;
+  --bk-s: 60%; --bk-l: 66%; color-scheme: dark }
+
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; line-height: 1.5; }
+.page { max-width: 1320px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+h1 { font-family: var(--display); font-size: 26px; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 17px; font-weight: 600; margin: 0; }
+h3 { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.mock { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--warn); background: var(--warn-soft); padding: 3px 8px; border-radius: 4px; }
+.lede { color: var(--muted); max-width: 76ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.stat { display: flex; align-items: baseline; gap: 8px; }
+.stat b { font-family: var(--display); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); }
+.stat.bad b { color: var(--crit); }
+.triage { flex-basis: 100%; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 8px; }
+.triage b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--sunken); padding: 4px; border-radius: 6px; }
+.tabs button { font: 500 13px var(--body); color: var(--muted); background: none; border: 0; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+.filter { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+select { font: 13px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
+button:focus-visible, select:focus-visible, .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+@media (max-width: 960px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.view { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.view-note { color: var(--muted); font-size: 13px; max-width: 80ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.lg-line { width: 26px; height: 0; border-top: 2px solid var(--accent); }
+.lg-read { border-top: 1px dashed var(--muted); }
+.lg-copy { border-top: 2px dashed var(--crit); }
+.lg-bad { border-top: 3px solid var(--crit); }
+.lg-thick { border-top: 4px solid var(--muted); }
+.lg-ring { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--crit); }
+.lg-box { width: 22px; height: 12px; border: 1.4px solid var(--fg); border-radius: 3px; }
+.lg-box.leg { border-style: dashed; }
+.lg-box.ext { border-radius: 7px; border-color: var(--accent); }
+
+/* shared svg node styles */
+.svgwrap { overflow-x: auto; }
+svg text { font-family: var(--body); fill: var(--fg); }
+.node { cursor: pointer; }
+.app rect { fill: var(--surface); stroke: var(--fg); stroke-width: 1.4; }
+.app.leg rect, .app.none rect { stroke-dasharray: 4 3; }
+.app.ext rect { stroke: var(--accent); }
+.app text { font-size: 11px; font-weight: 600; text-anchor: middle; }
+.app.sel rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+
+/* application map */
+.map { display: block; width: 100%; max-width: 820px; min-width: 600px; margin: 0 auto; height: auto; }
+.map .medge { stroke: var(--muted); opacity: .45; fill: none; }
+.map .medge.bad { stroke: var(--crit); opacity: .8; }
+.map .medge.hot { opacity: 1; }
+.map .medge.dim { opacity: .1; }
+.map .mlabel { font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.map .node.dim { opacity: .45; }
+
+/* network */
+.net { display: block; width: 100%; max-width: 900px; min-width: 640px; margin: 0 auto; height: auto; }
+.net .edge { fill: none; }
+.net .edge.w { stroke: var(--accent); stroke-width: 1.6; opacity: .75; }
+.net .edge.r { stroke: var(--muted); stroke-width: .8; opacity: .28; }
+.net .edge.c { stroke: var(--crit); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.net .tbl text { font-size: 10.5px; }
+.net .tbl circle.ring { fill: none; stroke: var(--crit); stroke-width: 2; }
+.net .tbl circle.ring.warn { stroke: var(--warn); }
+.net .tbl circle.ring.idle { stroke: var(--idle); stroke-dasharray: 2 2; }
+.net .node.dim { opacity: .5; }
+.net .edge.r.dim { opacity: .1; }
+.net .edge.w.dim { opacity: .3; }
+.net .edge.hot.r { opacity: .9; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.net .edge.hot.w { opacity: 1; stroke-width: 2.4; }
+.net .sel circle.dot { stroke: var(--fg); stroke-width: 2.5; }
+
+/* swimlanes */
+.lanes-wrap { overflow-x: auto; padding-bottom: 6px; }
+.lanes { position: relative; z-index: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 172px; gap: 14px; align-items: stretch; width: max-content; }
+.lanes svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+.lanes .chip, .lanes .lane-head { position: relative; z-index: 2; }
+.lanes svg path { fill: none; }
+.lanes svg .read { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.lanes svg .copy { stroke: var(--muted); stroke-width: 1.4; }
+.lanes svg .copy.dup { stroke: var(--crit); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.lane { background: var(--sunken); border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.lane.leg, .lane.none { border-style: dashed; }
+.lane.ext { border-color: var(--accent); }
+.lane.reads { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.lane-head { background: none; border: 0; text-align: left; cursor: pointer; color: var(--fg); display: flex; flex-direction: column; gap: 2px; min-height: 62px; border-bottom: 1px solid var(--line); padding: 0 0 8px; }
+.lane-head b { font: 600 13px var(--display); }
+.lane-head span { font-size: 11.5px; color: var(--muted); }
+.lane-group { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; align-items: center; gap: 7px; width: 100%; text-align: left; font: 12.5px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; cursor: pointer; }
+.chip .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+.chip.crit { border-color: var(--crit); background: var(--crit-soft); }
+.chip.warn { border-color: var(--warn); background: var(--warn-soft); }
+.chip.idle { border-style: dashed; color: var(--muted); }
+.chip.sel { outline: 2px solid var(--fg); outline-offset: 1px; }
+.chip.dim, .lane-group.dim h3 { opacity: .25; }
+
+/* ownership matrix */
+.grid-wrap { overflow-x: auto; }
+table.grid { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+.grid th, .grid td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: center; white-space: nowrap; }
+.grid thead th { font-weight: 600; font-size: 11.5px; color: var(--muted); vertical-align: bottom; white-space: normal; min-width: 76px; }
+.grid th.rowh { text-align: left; font-weight: 400; cursor: pointer; }
+.grid tr.bucket th { text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); background: var(--sunken); }
+.grid td.own { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.grid td.breach { background: var(--crit-soft); color: var(--crit); font-weight: 600; }
+.grid td.r { color: var(--muted); }
+.grid tr.sel th.rowh { font-weight: 600; box-shadow: inset 3px 0 0 var(--fg); }
+.grid tr.dim { opacity: .25; }
+
+/* findings */
+.findings { display: flex; flex-direction: column; }
+.finding { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
+.finding:last-child { border-bottom: 0; }
+@media (max-width: 560px) { .finding { grid-template-columns: minmax(0, 1fr); } }
+.pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
+.pill.crit { color: var(--crit); background: var(--crit-soft); }
+.pill.warn { color: var(--warn); background: var(--warn-soft); }
+.pill.idle { color: var(--idle); background: var(--idle-soft); }
+.finding b { font-weight: 600; }
+.finding code, .detail code { font: 12px var(--mono); color: var(--muted); }
+.finding .fix { color: var(--muted); font-size: 13px; }
+
+/* detail */
+.detail { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 960px) { .detail { position: static; } }
+.detail .name { display: flex; flex-direction: column; gap: 2px; }
+.kv { display: flex; flex-direction: column; gap: 4px; }
+.kv ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.kv li { font-size: 12.5px; background: var(--sunken); border-radius: 4px; padding: 2px 7px; }
+.kv li.mono { font-family: var(--mono); font-size: 11.5px; }
+.kv .gold { color: var(--accent); font-weight: 600; }
+.kv .none { color: var(--muted); }
+.kv small { color: var(--muted); font-size: 12px; }
+.alert { font-size: 13px; padding: 8px 10px; border-radius: 4px; }
+.alert.crit { background: var(--crit-soft); color: var(--crit); }
+.alert.warn { background: var(--warn-soft); color: var(--warn); }
+.alert.idle { background: var(--idle-soft); color: var(--idle); }
+</style>
+
+<div class="page">
+  <header class="head">
+    <div class="head-row"><h1>Lending Lineage Demo</h1><span class="mock">Illustrative data</span></div>
+    <p class="lede">An invented lending estate, used to demonstrate the knowledge graph method. Golden sources, triage categories and control findings are all computed by the page from one list of read and write relationships. Subject areas are assigned in the sample data.</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-map" data-view="map" aria-selected="true">Application map</button>
+      <button role="tab" id="tab-lanes" data-view="lanes" aria-selected="false">Swimlanes</button>
+      <button role="tab" id="tab-network" data-view="network" aria-selected="false">Network</button>
+      <button role="tab" id="tab-grid" data-view="grid" aria-selected="false">Ownership matrix</button>
+      <button role="tab" id="tab-findings" data-view="findings" aria-selected="false">Control findings</button>
+    </div>
+    <label class="filter" for="areaFilter">Subject area <select id="areaFilter"></select></label>
+  </div>
+
+  <div class="work">
+    <section class="view" id="view-map">
+      <h2>Level 1: application map</h2>
+      <p class="view-note">Each node is an application or external system. A line joins two that share tables, and its weight is the number of tables shared. A red line marks a pair with a duplication or an ownership breach between them. Select a node to see its couplings.</p>
+      <div class="legend">
+        <span><i class="lg-box"></i>strategic application</span>
+        <span><i class="lg-box leg"></i>non-strategic application</span>
+        <span><i class="lg-box ext"></i>external system</span>
+        <span><i class="lg-line lg-thick"></i>more shared tables</span>
+        <span><i class="lg-line lg-bad"></i>duplication or breach</span>
+      </div>
+      <div class="svgwrap"><svg class="map" id="map" viewBox="0 0 760 580" role="img" aria-label="Application map"></svg></div>
+    </section>
+
+    <section class="view" id="view-lanes" hidden>
+      <h2>Level 2: application swimlanes</h2>
+      <p class="view-note">One lane per application or external system. Each table appears once, in the lane of its golden source, grouped by subject area. Select a table to see which other lanes use it. Lines between lanes are derivations.</p>
+      <div class="legend">
+        <span><i class="lg-line lg-read" style="border-top-color:var(--accent)"></i>used by another lane (selected table)</span>
+        <span><i class="lg-line" style="border-top-color:var(--muted)"></i>planned derivation</span>
+        <span><i class="lg-line lg-copy"></i>duplication</span>
+      </div>
+      <div class="lanes-wrap"><div class="lanes" id="lanes"></div></div>
+    </section>
+
+    <section class="view" id="view-network" hidden>
+      <h2>Network view</h2>
+      <p class="view-note">Applications sit on the inner ring. Each table sits on the outer ring beside its golden source, coloured by subject area. Select any node to trace its relationships.</p>
+      <div class="legend">
+        <span><i class="lg-line"></i>writes</span>
+        <span><i class="lg-line lg-read"></i>reads</span>
+        <span><i class="lg-line lg-copy"></i>duplication</span>
+        <span><i class="lg-ring"></i>table with a control finding</span>
+      </div>
+      <div class="svgwrap"><svg class="net" id="net" viewBox="0 0 960 960" role="img" aria-label="Network of applications and tables"></svg></div>
+    </section>
+
+    <section class="view" id="view-grid" hidden>
+      <h2>Ownership matrix</h2>
+      <p class="view-note">W marks an application that writes a table and R one that only reads it. A blue W is the golden source. A red W is an ownership breach.</p>
+      <div class="grid-wrap"><table class="grid" id="grid"></table></div>
+    </section>
+
+    <section class="view" id="view-findings" hidden>
+      <h2>Control findings</h2>
+      <p class="view-note">The automated control checks, applied to the sample data. Select a finding to open the table.</p>
+      <div class="findings" id="findings"></div>
+    </section>
+
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div>
+
+<script>
+// kind: s = strategic application, l = non-strategic (legacy) application, x = external system
+const ACTORS = [
+  { id: 'onb',  kind: 's', name: 'Customer Onboarding', two: ['Customer', 'Onboarding'] },
+  { id: 'orig', kind: 's', name: 'Credit Origination', two: ['Credit', 'Origination'] },
+  { id: 'col',  kind: 's', name: 'Collateral Management', two: ['Collateral', 'Management'] },
+  { id: 'svc',  kind: 's', name: 'Loan Servicing', two: ['Loan', 'Servicing'] },
+  { id: 'prc',  kind: 's', name: 'Pricing and Fees', two: ['Pricing', 'and Fees'] },
+  { id: 'cov',  kind: 's', name: 'Covenant Monitoring', two: ['Covenant', 'Monitoring'] },
+  { id: 'doc',  kind: 's', name: 'Document Management', two: ['Document', 'Management'] },
+  { id: 'rpt',  kind: 's', name: 'Portfolio Reporting', two: ['Portfolio', 'Reporting'] },
+  { id: 'leg',  kind: 'l', name: 'Legacy Deal Tracker', two: ['Legacy Deal', 'Tracker'] },
+  { id: 'ext',  kind: 'x', name: 'Core Banking Interface', two: ['Core Banking', 'Interface'] }
+];
+const NONE = { id: 'none', kind: 'n', name: 'No application', two: ['No', 'application'] };
+const KIND = { s: 'Strategic application', l: 'Non-strategic application', x: 'External system', n: 'Lane' };
+const KCLS = { s: '', l: 'leg', x: 'ext', n: 'none' };
+
+const AREAS = [
+  ['Party', 212], ['Credit application', 262], ['Credit decision', 292], ['Facility and limit', 172],
+  ['Collateral', 32], ['Risk rating', 332], ['Pricing and fees', 52],
+  ['Covenants and conditions', 8], ['Documentation', 120], ['Reference data', 236], ['Workflow and audit', 88]
+];
+const UNCLASSIFIED = 'Unclassified';
+
+// id, label, subject area, columns, writers, readers, duplicate of
+const T = (id, label, area, cols, w, r, dupOf) => ({ id, label, area, cols: cols.split(' '), w: w ? w.split(' ') : [], r: r ? r.split(' ') : [], dupOf: dupOf || null });
+const TABLES = [
+  T('onb_customer', 'Customer', 'Party', 'customerid legalname customertype countrycode industrycode', 'onb', 'orig col svc prc cov doc rpt leg'),
+  T('onb_customergroup', 'Customer group', 'Party', 'groupid groupname parentcustomerid', 'onb', 'orig svc rpt'),
+  T('onb_guarantor', 'Guarantor', 'Party', 'guarantorid customerid guaranteeamount', 'onb', 'orig col'),
+  T('col_customercopy', 'Customer copy', 'Party', 'customerid legalname countrycode', 'col', '', 'onb_customer'),
+  T('orig_application', 'Credit application', 'Credit application', 'applicationid customerid requestedamount purpose stage', 'orig', 'svc doc rpt'),
+  T('orig_financialspread', 'Financial spread', 'Credit application', 'spreadid applicationid revenue ebitda leverage', 'orig', 'cov'),
+  T('orig_creditdecision', 'Credit decision', 'Credit decision', 'decisionid applicationid approvedlimit approver approvaldate', 'orig', 'svc prc rpt'),
+  T('orig_approvalcondition', 'Approval condition', 'Credit decision', 'conditionid decisionid conditiontext duedate', 'orig', 'doc cov'),
+  T('svc_facility', 'Facility', 'Facility and limit', 'facilityid customerid producttype currency tenor status', 'svc', 'orig col prc cov doc rpt leg ext'),
+  T('orig_facilitydraft', 'Facility draft', 'Facility and limit', 'draftid applicationid producttype currency tenor', 'orig', 'svc', 'svc_facility'),
+  T('rpt_facilitycopy', 'Facility copy', 'Facility and limit', 'facilityid customername limitamount snapshotdate', 'rpt', '', 'svc_facility'),
+  T('svc_limit', 'Booked limit', 'Facility and limit', 'limitid facilityid bookedlimit expirydate', 'svc prc', 'orig cov rpt ext'),
+  T('svc_sublimit', 'Sub-limit', 'Facility and limit', 'sublimitid limitid sublimitamount purpose', 'svc', 'rpt'),
+  T('svc_utilisation', 'Utilisation', 'Facility and limit', 'utilisationid limitid drawnamount asofdate', 'ext', 'svc cov rpt'),
+  T('col_collateral', 'Collateral', 'Collateral', 'collateralid customerid collateraltype description', 'col', 'orig svc rpt'),
+  T('col_valuation', 'Valuation', 'Collateral', 'valuationid collateralid marketvalue valuationdate valuer', 'col', 'orig rpt'),
+  T('col_charge', 'Charge', 'Collateral', 'chargeid collateralid facilityid rank', 'col', 'svc doc'),
+  T('orig_rating', 'Risk rating', 'Risk rating', 'ratingid customerid grade pd ratingdate', 'orig', 'prc cov rpt'),
+  T('orig_oldscore', 'Old score', 'Risk rating', 'scoreid customerid score', '', ''),
+  T('prc_pricing', 'Pricing', 'Pricing and fees', 'pricingid facilityid margin baserate', 'prc', 'svc rpt'),
+  T('prc_fee', 'Fee', 'Pricing and fees', 'feeid facilityid feetype feeamount', 'prc', 'svc rpt'),
+  T('cov_covenant', 'Covenant', 'Covenants and conditions', 'covenantid facilityid covenanttype threshold', 'cov', 'orig rpt'),
+  T('cov_covenanttest', 'Covenant test', 'Covenants and conditions', 'testid covenantid testdate result breachflag', 'cov', 'rpt'),
+  T('doc_document', 'Document', 'Documentation', 'documentid facilityid documenttype status signeddate', 'doc', 'orig svc'),
+  T('doc_checklist', 'Document checklist', 'Documentation', 'checklistid applicationid item received', 'doc', 'orig'),
+  T('ref_currency', 'Currency', 'Reference data', 'currencycode name', '', 'svc prc rpt'),
+  T('ref_producttype', 'Product type', 'Reference data', 'producttypecode name', 'svc', 'orig prc rpt'),
+  T('ref_industrycode', 'Industry code', 'Reference data', 'industrycode description', '', 'onb orig'),
+  T('onb_tempimport', 'Temporary import', 'Workflow and audit', 'rowid rawtext', '', ''),
+  T('orig_task', 'Origination task', 'Workflow and audit', 'taskid applicationid assignee status', 'orig', ''),
+  T('svc_task', 'Servicing task', 'Workflow and audit', 'taskid facilityid assignee status', 'svc', ''),
+  T('new_dealnotes', 'Deal notes', 'Workflow and audit', 'noteid customername notetext', 'leg', ''),
+  T('new_watchlist', 'Watchlist', null, 'watchlistid customername reason', 'leg', '')
+];
+// planned derivations between two different business terms
+const DERIVATIONS = [{ from: 'orig_creditdecision', to: 'svc_limit', note: 'The approved limit is the starting value of the booked limit. They are separate business terms with separate golden sources.' }];
+
+/* ---------- derive ownership, triage and findings from reads and writes ---------- */
+const byId = Object.fromEntries(ACTORS.concat(NONE).map(a => [a.id, a]));
+const tblById = Object.fromEntries(TABLES.map(t => [t.id, t]));
+const hue = Object.fromEntries(AREAS);
+const colour = a => a ? `hsl(${hue[a]}deg, var(--bk-s), var(--bk-l))` : 'var(--idle)';
+const prefix = t => t.id.split('_')[0];
+const uses = (t, a) => t.r.includes(a) || t.w.includes(a);
+
+TABLES.forEach(t => {
+  if (t.w.length === 1) t.owner = t.w[0];
+  else if (t.w.length > 1) t.owner = t.w.includes(prefix(t)) ? prefix(t) : null;
+  else t.owner = null;
+  t.lane = t.owner || 'none';
+  const users = t.w.concat(t.r);
+  t.triage = !users.length ? 'Unused' : users.some(a => byId[a].kind !== 'l') ? 'Core' : 'Peripheral';
+  t.flags = [];
+  if (t.w.length > 1) t.flags.push({ sev: 'crit', kind: 'Contested ownership', text: `${t.w.map(a => byId[a].name).join(' and ')} both update this table. Updates from the application that is not the golden source are ownership breaches.`, fix: `Restrict write access to ${byId[t.owner].name}. Other applications read, or submit a change request.` });
+  if (t.dupOf) t.flags.push({ sev: 'crit', kind: 'Duplication', text: `${byId[t.w[0]].name} maintains its own copy of ${tblById[t.dupOf].label}, whose golden source is ${byId[tblById[t.dupOf].w[0]].name}. The values will diverge.`, fix: `Read ${tblById[t.dupOf].label} from its golden source and retire this table.` });
+  if (!t.area) t.flags.push({ sev: 'warn', kind: 'Unclassified data', text: 'Created under the default publisher prefix and assigned to no subject area. This is growth outside the model.', fix: 'Assign a subject area and business term through design review, or retire the table.' });
+  if (!t.w.length && t.r.length) t.flags.push({ sev: 'warn', kind: 'Unowned data', text: `${t.r.length} applications read this table and none creates or maintains it, so no party is accountable for its content.`, fix: 'Designate a golden source or an administrative process.' });
+  if (!t.w.length && !t.r.length) t.flags.push({ sev: 'idle', kind: 'Redundant data', text: 'No application, flow or external system reads or writes this table.', fix: 'Add to the retirement register.' });
+  t.sev = t.flags.length ? (t.flags.some(f => f.sev === 'crit') ? 'crit' : t.flags.some(f => f.sev === 'warn') ? 'warn' : 'idle') : '';
+});
+const areaOf = t => t.area || UNCLASSIFIED;
+const areaOrder = AREAS.map(b => b[0]).concat(UNCLASSIFIED);
+const LANES = ACTORS.concat(NONE).map(a => ({ app: a, tables: TABLES.filter(t => t.lane === a.id).sort((x, y) => areaOrder.indexOf(areaOf(x)) - areaOrder.indexOf(areaOf(y))) }));
+
+let sel = { type: 'app', id: 'svc' };
+let area = '';
+const $ = id => document.getElementById(id);
+const inArea = t => !area || areaOf(t) === area;
+
+/* ---------- stats and filter ---------- */
+const nFind = TABLES.reduce((n, t) => n + t.flags.length, 0);
+const tri = k => TABLES.filter(t => t.triage === k).length;
+$('stats').innerHTML = [[ACTORS.filter(a => a.kind !== 'x').length, 'applications'], [ACTORS.filter(a => a.kind === 'x').length, 'external system'], [TABLES.length, 'tables'], [TABLES.reduce((n, t) => n + t.cols.length, 0), 'columns'], [AREAS.length, 'subject areas'], [nFind, 'control findings', 'bad']]
+  .map(s => `<div class="stat ${s[2] || ''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')
+  + `<div class="triage">Triage of tables: <b>${tri('Core')}</b> core, used by a strategic application or external system · <b>${tri('Peripheral')}</b> peripheral, used only by non-strategic applications · <b>${tri('Unused')}</b> unused. Platform tables are out of scope.</div>`;
+$('areaFilter').innerHTML = '<option value="">All subject areas</option>' + areaOrder.map(b => `<option>${b}</option>`).join('');
+$('areaFilter').addEventListener('change', e => { area = e.target.value; render(); });
+
+const pill = (a, x, y, w, cls) => `<g class="node app ${KCLS[a.kind]} ${cls}" data-a="${a.id}" tabindex="0" role="button" aria-label="${a.name}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y - 20).toFixed(1)}" width="${w}" height="40" rx="${a.kind === 'x' ? 14 : 5}"/><text x="${x.toFixed(1)}" y="${(y - 2).toFixed(1)}">${a.two[0]}</text><text x="${x.toFixed(1)}" y="${(y + 11).toFixed(1)}">${a.two[1]}</text></g>`;
+
+/* ---------- level 1: application map ---------- */
+function drawMap() {
+  const cx = 380, cy = 290, rx = 280, ry = 225, mp = {};
+  ACTORS.forEach((a, i) => { const rad = (-90 + i * 360 / ACTORS.length) * Math.PI / 180; mp[a.id] = { x: cx + rx * Math.cos(rad), y: cy + ry * Math.sin(rad) }; });
+  let lines = '', labels = '';
+  ACTORS.forEach((a, i) => ACTORS.slice(i + 1).forEach(b => {
+    const n = TABLES.filter(t => (t.lane === a.id && uses(t, b.id)) || (t.lane === b.id && uses(t, a.id))).length;
+    const bad = TABLES.some(t => (t.lane === a.id && t.w.includes(b.id)) || (t.lane === b.id && t.w.includes(a.id)) || (t.dupOf && ((t.lane === a.id && tblById[t.dupOf].lane === b.id) || (t.lane === b.id && tblById[t.dupOf].lane === a.id))));
+    if (!n && !bad) return;
+    const hot = sel.type === 'app' && (sel.id === a.id || sel.id === b.id), p = mp[a.id], q = mp[b.id];
+    lines += `<line class="medge ${bad ? 'bad' : ''} ${hot ? 'hot' : sel.type === 'app' ? 'dim' : ''}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke-width="${(1 + n * 0.9).toFixed(1)}"/>`;
+    if (hot) labels += `<text class="mlabel" x="${((p.x + q.x) / 2).toFixed(1)}" y="${((p.y + q.y) / 2 + 4).toFixed(1)}">${n}</text>`;
+  }));
+  const rel = related();
+  $('map').innerHTML = lines + labels + ACTORS.map(a => pill(a, mp[a.id].x, mp[a.id].y, 124, (sel.type === 'app' && sel.id === a.id ? 'sel ' : '') + (rel.apps.has(a.id) || sel.type === 'app' ? '' : 'dim'))).join('');
+}
+
+/* ---------- network ---------- */
+const C = 480, R_APP = 172, R_TBL = 310;
+const GAP = 4, STEP = (360 - GAP * LANES.length) / TABLES.length;
+const pos = {};
+(function place() {
+  const pt = (deg, r) => { const rad = deg * Math.PI / 180; return { x: C + r * Math.cos(rad), y: C + r * Math.sin(rad), ang: deg }; };
+  let a = -90;
+  LANES.forEach(l => {
+    const span = STEP * l.tables.length;
+    pos[l.app.id] = pt(a + span / 2, R_APP);
+    l.tables.forEach((t, j) => { pos[t.id] = pt(a + STEP * (j + .5), R_TBL); });
+    a += span + GAP;
+  });
+})();
+function curve(p, q, pull) { const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2; return `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${(mx + (C - mx) * pull).toFixed(1)} ${(my + (C - my) * pull).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`; }
+
+function related() {
+  const tables = new Set(), apps = new Set();
+  if (sel.type === 'table') { const t = tblById[sel.id]; tables.add(t.id); t.w.concat(t.r).forEach(a => apps.add(a)); if (t.dupOf) tables.add(t.dupOf); TABLES.forEach(o => { if (o.dupOf === t.id) tables.add(o.id); }); if (!t.w.length) apps.add('none'); }
+  else { apps.add(sel.id); TABLES.forEach(t => { if (uses(t, sel.id) || (sel.id === 'none' && t.lane === 'none')) tables.add(t.id); }); }
+  return { tables, apps };
+}
+const edgeHot = (t, a) => sel.type === 'table' ? sel.id === t.id : sel.id === a;
+
+function drawNet() {
+  const rel = related(); let s = '';
+  TABLES.forEach(t => {
+    t.r.forEach(a => { s += `<path class="edge r ${edgeHot(t, a) ? 'hot' : 'dim'}" d="${curve(pos[t.id], pos[a], .45)}"/>`; });
+    t.w.forEach(a => { s += `<path class="edge w ${edgeHot(t, a) ? 'hot' : 'dim'}" d="${curve(pos[t.id], pos[a], a === t.lane ? 0 : .45)}"/>`; });
+    if (t.dupOf) s += `<path class="edge c" d="${curve(pos[t.dupOf], pos[t.id], -.12)}"/>`;
+  });
+  TABLES.forEach(t => {
+    const p = pos[t.id], left = p.x < C, rot = left ? p.ang + 180 : p.ang;
+    const cls = ['node', 'tbl', sel.type === 'table' && sel.id === t.id ? 'sel' : '', (!rel.tables.has(t.id) || !inArea(t)) ? 'dim' : ''].join(' ');
+    s += `<g class="${cls}" data-t="${t.id}" tabindex="0" role="button" aria-label="${t.label}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="16" fill="transparent"/>`
+      + (t.sev ? `<circle class="ring ${t.sev === 'crit' ? '' : t.sev}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="10"/>` : '')
+      + `<circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${colour(t.area)}"/>`
+      + `<text transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${rot.toFixed(1)})" x="${left ? -16 : 16}" y="3.5" text-anchor="${left ? 'end' : 'start'}">${t.label}</text></g>`;
+  });
+  LANES.forEach(l => { const a = l.app, p = pos[a.id]; s += pill(a, p.x, p.y, 100, (sel.type === 'app' && sel.id === a.id ? 'sel ' : '') + (rel.apps.has(a.id) ? '' : 'dim')); });
+  $('net').innerHTML = s;
+}
+
+/* ---------- level 2: swimlanes ---------- */
+function drawLanes() {
+  const st = sel.type === 'table' ? tblById[sel.id] : null;
+  let s = '';
+  LANES.forEach(l => {
+    const a = l.app, reads = TABLES.filter(t => uses(t, a.id) && t.lane !== a.id).length;
+    const isUser = st && uses(st, a.id) && st.lane !== a.id;
+    const sub = a.kind === 'n' ? 'Tables with no golden source' : `${KIND[a.kind]}. Owns ${l.tables.length}, uses ${reads} from other lanes`;
+    s += `<div class="lane ${KCLS[a.kind]} ${isUser ? 'reads' : ''}"><button class="lane-head" data-a="${a.id}" id="lh-${a.id}"><b>${a.name}</b><span>${sub}</span></button>`;
+    areaOrder.forEach(b => {
+      const ts = l.tables.filter(t => areaOf(t) === b); if (!ts.length) return;
+      s += `<div class="lane-group ${area && area !== b ? 'dim' : ''}"><h3>${b}</h3>` + ts.map(t => `<button class="chip ${t.sev} ${st && st.id === t.id ? 'sel' : ''} ${inArea(t) ? '' : 'dim'}" data-t="${t.id}" id="chip-${t.id}"><span class="dot" style="background:${colour(t.area)}"></span>${t.label}</button>`).join('') + '</div>';
+    });
+    s += '</div>';
+  });
+  $('lanes').innerHTML = s + '<svg aria-hidden="true"></svg>';
+  drawLaneLines();
+}
+function drawLaneLines() {
+  const host = $('lanes'), svg = host.querySelector('svg'); if (!svg || $('view-lanes').hidden) return;
+  const hr = host.getBoundingClientRect();
+  const box = el => { const r = el.getBoundingClientRect(); return { l: r.left - hr.left, r: r.right - hr.left, t: r.top - hr.top, m: r.top - hr.top + r.height / 2, c: r.left - hr.left + r.width / 2 }; };
+  const link = (A, B) => { const right = B.c > A.c, x1 = right ? A.r : A.l, x2 = right ? B.l : B.r, k = (x2 - x1) * .5; return `M${x1} ${A.m}C${x1 + k} ${A.m} ${x2 - k} ${B.m} ${x2} ${B.m}`; };
+  let s = '';
+  TABLES.filter(t => t.dupOf).forEach(t => { s += `<path class="copy dup" d="${link(box($('chip-' + t.dupOf)), box($('chip-' + t.id)))}"/>`; });
+  DERIVATIONS.forEach(h => { s += `<path class="copy" d="${link(box($('chip-' + h.from)), box($('chip-' + h.to)))}"/>`; });
+  if (sel.type === 'table') { const t = tblById[sel.id], A = box($('chip-' + t.id)); [...new Set(t.r.concat(t.w))].filter(a => a !== t.lane).forEach(a => { const H = box($('lh-' + a)); s += `<path class="read" d="${link(A, { l: H.l, r: H.r, c: H.c, m: H.t + 14 })}"/>`; }); }
+  svg.innerHTML = s;
+}
+window.addEventListener('resize', drawLaneLines);
+
+/* ---------- ownership matrix ---------- */
+function drawGrid() {
+  let s = '<thead><tr><th class="rowh">Table</th>' + ACTORS.map(a => `<th>${a.two.join(' ')}</th>`).join('') + '</tr></thead><tbody>';
+  areaOrder.forEach(b => {
+    const ts = TABLES.filter(t => areaOf(t) === b); if (!ts.length) return;
+    s += `<tr class="bucket ${area && area !== b ? 'dim' : ''}"><th colspan="${ACTORS.length + 1}">${b}</th></tr>`;
+    ts.forEach(t => {
+      s += `<tr class="${sel.type === 'table' && sel.id === t.id ? 'sel' : ''} ${inArea(t) ? '' : 'dim'}"><th class="rowh" data-t="${t.id}">${t.label}</th>` + ACTORS.map(a => {
+        if (t.w.includes(a.id)) return t.owner === a.id ? '<td class="own">W</td>' : '<td class="breach">W</td>';
+        return t.r.includes(a.id) ? '<td class="r">R</td>' : '<td></td>';
+      }).join('') + '</tr>';
+    });
+  });
+  $('grid').innerHTML = s + '</tbody>';
+}
+
+/* ---------- control findings ---------- */
+function drawFindings() {
+  const order = { crit: 0, warn: 1, idle: 2 }, rows = [];
+  TABLES.forEach(t => t.flags.forEach(f => rows.push({ t, f })));
+  rows.sort((x, y) => order[x.f.sev] - order[y.f.sev]);
+  $('findings').innerHTML = rows.filter(r => inArea(r.t)).map(r => `<button class="finding" data-t="${r.t.id}"><span><span class="pill ${r.f.sev}">${r.f.kind}</span></span><span><b>${r.t.label}</b> <code>${r.t.id}</code><br>${r.f.text}<br><span class="fix">Resolution: ${r.f.fix}</span></span></button>`).join('') || '<p class="view-note">No control findings in this subject area.</p>';
+}
+
+/* ---------- level 3: detail panel ---------- */
+const names = ids => ids.length ? '<ul>' + ids.map(a => `<li>${byId[a].name}</li>`).join('') + '</ul>' : '<span class="none">None</span>';
+function drawDetail() {
+  let s = '';
+  if (sel.type === 'table') {
+    const t = tblById[sel.id], copies = TABLES.filter(o => o.dupOf === t.id), der = DERIVATIONS.find(h => h.to === t.id || h.from === t.id), extUse = uses(t, 'ext');
+    s = `<div class="name"><h3>Level 3: table</h3><h2>${t.label}</h2><code>${t.id}</code></div>`
+      + t.flags.map(f => `<div class="alert ${f.sev}"><b>${f.kind}.</b> ${f.text}</div>`).join('')
+      + `<div class="kv"><h3>Subject area</h3><span>${areaOf(t)}</span></div>`
+      + `<div class="kv"><h3>Triage category</h3><span>${t.triage}</span></div>`
+      + `<div class="kv"><h3>Golden source</h3><span class="${t.owner ? 'gold' : 'none'}">${t.owner ? byId[t.owner].name : 'None'}</span></div>`
+      + `<div class="kv"><h3>Written by</h3>${names(t.w)}</div><div class="kv"><h3>Read by</h3>${names(t.r)}</div>`
+      + (extUse ? '<div class="kv"><h3>Confidence</h3><small>Relationships with the external system are evidenced by access permission only and carry medium confidence.</small></div>' : '')
+      + (copies.length ? `<div class="kv"><h3>Duplicated in</h3><ul>${copies.map(o => `<li>${o.label} (${byId[o.w[0]].name})</li>`).join('')}</ul></div>` : '')
+      + (der ? `<div class="kv"><h3>Derivation</h3><span>${der.note}</span></div>` : '')
+      + `<div class="kv"><h3>Columns</h3><ul>${t.cols.map(c => `<li class="mono">${c}</li>`).join('')}</ul></div>`;
+  } else {
+    const a = byId[sel.id], own = TABLES.filter(t => t.lane === a.id), rd = TABLES.filter(t => t.r.includes(a.id) && t.lane !== a.id), br = TABLES.filter(t => t.w.includes(a.id) && t.owner !== a.id);
+    const fl = own.reduce((n, t) => n + t.flags.length, 0);
+    const list = ts => ts.length ? '<ul>' + ts.map(t => `<li>${t.label}</li>`).join('') + '</ul>' : '<span class="none">None</span>';
+    s = `<div class="name"><h3>Level 2: ${KIND[a.kind].toLowerCase()}</h3><h2>${a.name}</h2></div>`
+      + (br.length ? `<div class="alert crit"><b>Ownership breach.</b> Writes ${br.map(t => t.label).join(', ')}, which it does not own.</div>` : '')
+      + (a.kind === 'l' ? '<div class="alert warn"><b>Candidate for containment.</b> No registered owner. Quarantine in place, then relocate or retire.</div>' : '')
+      + `<div class="kv"><h3>${a.kind === 'n' ? 'Tables in this lane' : 'Golden source of'} (${own.length})</h3>${list(own)}</div>`
+      + (a.kind === 'n' ? '' : `<div class="kv"><h3>Reads from other lanes (${rd.length})</h3>${list(rd)}</div>`)
+      + `<div class="kv"><h3>Control findings on its tables</h3><span>${fl}</span></div>`;
+  }
+  $('detail').innerHTML = s;
+}
+
+/* ---------- wiring ---------- */
+function render() { drawMap(); drawNet(); drawLanes(); drawGrid(); drawFindings(); drawDetail(); }
+function pick(e) {
+  const n = e.target.closest('[data-t],[data-a]'); if (!n) return;
+  sel = n.dataset.t ? { type: 'table', id: n.dataset.t } : { type: 'app', id: n.dataset.a };
+  render();
+}
+document.querySelector('.work').addEventListener('click', pick);
+document.querySelector('.work').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('svg .node')) { e.preventDefault(); pick(e); } });
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(o => o.setAttribute('aria-selected', o === b));
+  ['map', 'lanes', 'network', 'grid', 'findings'].forEach(v => { $('view-' + v).hidden = v !== b.dataset.view; });
+  drawLaneLines();
+}));
+render();
+</script>

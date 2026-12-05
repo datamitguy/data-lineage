@@ -1,0 +1,573 @@
+<title>Lineage Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#ffffff;--surface2:#edf0f4;--text:#1b2430;--muted:#556071;--border:#cfd6e0;
+  --accent:#1f5fbf;--appa:#1f5fbf;--appa-bg:#e3ecfa;--appb:#8a3d7c;--appb-bg:#f5e7f2;
+  --ok:#17653a;--ok-bg:#e0f2e6;--warn:#7a5000;--warn-bg:#fcefc9;--bad:#a02020;--bad-bg:#fbe2e2;
+  --line:#8d99aa;--mock:#6b7380;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c;--surface:#1a2028;--surface2:#232b35;--text:#e6eaf0;--muted:#9fabbb;--border:#344050;
+  --accent:#78acff;--appa:#78acff;--appa-bg:#1b2c47;--appb:#e096d3;--appb-bg:#3b2337;
+  --ok:#64d68f;--ok-bg:#143020;--warn:#f2c24f;--warn-bg:#3a2d0c;--bad:#ff9090;--bad-bg:#401a1a;
+  --line:#6f7c8f;--mock:#9aa5b5;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c;--surface:#1a2028;--surface2:#232b35;--text:#e6eaf0;--muted:#9fabbb;--border:#344050;
+  --accent:#78acff;--appa:#78acff;--appa-bg:#1b2c47;--appb:#e096d3;--appb-bg:#3b2337;
+  --ok:#64d68f;--ok-bg:#143020;--warn:#f2c24f;--warn-bg:#3a2d0c;--bad:#ff9090;--bad-bg:#401a1a;
+  --line:#6f7c8f;--mock:#9aa5b5;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#app{max-width:1100px;margin:0 auto;padding:20px 16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.5rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:20px 0 8px}
+p{margin:6px 0}
+.sub{color:var(--muted);margin:0 0 12px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 10px}
+.btn:hover{border-color:var(--accent)}
+.truth{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.tbox{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.tbox b{display:inline-block;font-size:.72rem;letter-spacing:.06em;padding:1px 8px;border-radius:99px;border:1.5px solid var(--text);margin-bottom:4px}
+.tbox.inferred b{border-style:dotted}
+.tbox.mock{border-style:dashed}
+.tbox.mock b{border-style:dashed}
+.counts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px;color:var(--muted)}
+.counts strong{color:var(--text)}
+.searchwrap{position:relative;margin:12px 0}
+input[type=search],select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 10px}
+input[type=search]{width:100%}
+#sres{position:absolute;z-index:20;left:0;right:0;top:100%;margin:2px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:340px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#sres button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:5px 8px}
+#sres button:hover,#sres button:focus{background:var(--surface2)}
+#sres small{color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-top:14px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;padding:8px 14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--surface);border-color:var(--border);color:var(--text);font-weight:600;margin-bottom:-1px}
+.panel{background:var(--surface);border:1px solid var(--border);border-top:0;border-radius:0 0 8px 8px;padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:3px 12px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.scrollbox{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--bg);max-width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.card h3{margin:0 0 6px;font-size:.95rem}
+.card.a{border-left:5px solid var(--appa)}.card.b{border-left:5px solid var(--appb)}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-size:.8rem;background:var(--surface2);border-radius:6px;padding:1px 7px;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:.88rem}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:14px;height:14px;border-radius:3px;border:2px solid;display:inline-block}
+.sw.ok{background:var(--ok-bg);border-color:var(--ok)}.sw.warn{background:var(--warn-bg);border-color:var(--warn)}.sw.bad{background:var(--bad-bg);border-color:var(--bad)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
+.detail{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:10px 12px;margin:8px 0}
+.detail dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:0}
+.detail dt{color:var(--muted)}.detail dd{margin:0;overflow-wrap:anywhere}
+.bridge{position:relative;min-width:760px;padding:8px}
+.bridge svg.lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.bridge .brow{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px;padding:5px 0;border-bottom:1px dashed var(--border);align-items:center}
+.bridge .bhead{font-weight:600;color:var(--muted);border-bottom:2px solid var(--border)}
+.bridge .cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.node{display:block;width:100%;text-align:left;border:1px solid;border-left-width:5px;border-radius:6px;padding:3px 8px;background:var(--surface);overflow-wrap:anywhere;line-height:1.3}
+.node small{display:block;font-size:.74rem}
+.node.ok{border-color:var(--ok);background:var(--ok-bg)}.node.ok small{color:var(--ok)}
+.node.warn{border-color:var(--warn);background:var(--warn-bg)}.node.warn small{color:var(--warn)}
+.node.bad{border-color:var(--bad);background:var(--bad-bg)}.node.bad small{color:var(--bad)}
+.node.term{font-weight:600}
+.node.sel{outline:3px solid var(--accent);outline-offset:1px}
+.node.more{border-style:dashed;color:var(--muted);text-align:center;background:var(--surface)}
+path.ln{fill:none;stroke:var(--line);stroke-width:1.2;opacity:.55}
+path.ln.on{stroke:var(--accent);stroke-width:2.4;opacity:1}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--border);padding:5px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;background:var(--surface2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;min-width:90px;background:var(--surface2)}
+.bar i{display:block;height:100%}
+.bar .ok{background:var(--ok)}.bar .warn{background:var(--warn)}.bar .bad{background:var(--bad)}
+tr.dim td{color:var(--muted)}
+.link-btn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-align:left}
+.rvtable td{vertical-align:top}.rvtable .ex{display:block;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.btns{display:flex;gap:4px;flex-wrap:wrap}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:600}
+.btn[disabled]{opacity:.45;cursor:default}
+textarea.csv{width:100%;min-height:96px;font:.82rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px}
+.cnt3{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0}
+.foot{margin-top:24px;color:var(--muted);font-size:.85rem}
+svg text{font-family:inherit}
+.dgbox{min-width:640px}
+.dgbox svg{display:block;width:100%;height:auto}
+.dgbox .appbox{cursor:pointer;stroke-width:2.5}
+.dgbox .appbox.a{fill:var(--appa-bg);stroke:var(--appa)}.dgbox .appbox.b{fill:var(--appb-bg);stroke:var(--appb)}
+.dgbox .appbox.sel{stroke-width:5}
+.dgbox .t{fill:var(--text)}.dgbox .tm{fill:var(--muted)}
+.dgbox .arrow{stroke:var(--mock);stroke-width:2.5;stroke-dasharray:7 5;fill:none;cursor:pointer}
+.dgbox .arrow.on{stroke:var(--accent);stroke-width:4}
+.dgbox .lbl rect{fill:var(--surface);stroke:var(--border)}
+.dgbox .lbl.on rect{stroke:var(--accent);stroke-width:2}
+.dgbox .lbl{cursor:pointer}
+.dgbox .dim{opacity:.25}
+</style>
+<div id="app">
+  <div class="top">
+    <div>
+      <h1>Lineage Lab</h1>
+      <p class="sub">Two real data dictionaries, mapped to one group dictionary, shown as data lineage. A small test of the idea.</p>
+    </div>
+    <button class="btn" id="theme" type="button">Theme: automatic</button>
+  </div>
+
+  <div class="truth" aria-label="What is real, inferred and mock">
+    <div class="tbox real"><b>REAL</b><p>The two data dictionaries: every table and column name, type and description comes straight from the public files (Microsoft Common Data Model, Apache Fineract).</p></div>
+    <div class="tbox inferred"><b>INFERRED</b><p>Which columns mean the same thing, which business concept each belongs to, and whether it is defined. Worked out by simple name rules. Until a person presses Confirm on the Review tab, a match is only a suggestion.</p></div>
+    <div class="tbox mock"><b>MOCK</b><p>The data flows between the two applications (the arrows). Invented for this test, because two unrelated public systems have no real flows.</p></div>
+  </div>
+  <div class="counts" id="counts" aria-label="Totals"></div>
+
+  <div class="searchwrap">
+    <input type="search" id="q" placeholder="Search a business term or a column name (for example: customer, principal, collateral value)" aria-label="Search a term or column" autocomplete="off">
+    <ul id="sres" hidden></ul>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-lineage" aria-selected="true" data-tab="lineage">1. Lineage</button>
+    <button type="button" role="tab" id="tab-bridge" aria-selected="false" data-tab="bridge">2. Bridge</button>
+    <button type="button" role="tab" id="tab-coverage" aria-selected="false" data-tab="coverage">3. Coverage</button>
+    <button type="button" role="tab" id="tab-review" aria-selected="false" data-tab="review">4. Review matches</button>
+  </div>
+
+  <section class="panel" id="p-lineage" role="tabpanel"></section>
+  <section class="panel" id="p-bridge" role="tabpanel" hidden></section>
+  <section class="panel" id="p-coverage" role="tabpanel" hidden></section>
+  <section class="panel" id="p-review" role="tabpanel" hidden></section>
+
+  <p class="foot">Sources: Microsoft Common Data Model (banking accelerator), licence CC BY 4.0, (c) Microsoft; Apache Fineract, licence Apache-2.0, (c) The Apache Software Foundation. Transformed into tables for this test; no endorsement implied. Flows are mock.</p>
+</div>
+<script>
+function init(D){
+"use strict";
+var NS={svg:"http://www.w3.org/2000/svg"};
+function mk(ns,tag,props,kids){
+  var e=ns?document.createElementNS(ns,tag):document.createElement(tag);
+  if(props)for(var k in props){var v=props[k];if(v==null||v===false)continue;
+    if(k==="class")e.setAttribute("class",v);
+    else if(k==="text")e.textContent=v;
+    else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?"":v);}
+  (function add(list){for(var i=0;i<list.length;i++){var c=list[i];if(c==null||c===false)continue;
+    if(Array.isArray(c))add(c);else e.appendChild(c.nodeType?c:document.createTextNode(String(c)));}})(kids||[]);
+  return e;
+}
+function h(tag,props){return mk(null,tag,props,Array.prototype.slice.call(arguments,2));}
+function sv(tag,props){return mk(NS.svg,tag,props,Array.prototype.slice.call(arguments,2));}
+function $(id){return document.getElementById(id);}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+
+var STAT={Defined:{cls:"ok",mark:"\u2713 Defined"},Inadequate:{cls:"warn",mark:"! Inadequate"},Missing:{cls:"bad",mark:"\u2717 Missing"}};
+var appById={},appIdx={};D.apps.forEach(function(a,i){appById[a.id]=a;appIdx[a.id]=i;});
+var elById={},baseById={};
+D.terms.forEach(function(t){baseById[t.id]=t;});
+D.elements.forEach(function(e){elById[e.id]=e;});
+function today(){return new Date().toISOString().slice(0,10);}
+
+/* ---------- reviewer decisions: baked-in ones, then this browser's own ---------- */
+var LS_KEY="lineage-lab-decisions-v1",storeOK=true,local={};
+try{local=JSON.parse(localStorage.getItem(LS_KEY)||"{}")||{};}catch(x){storeOK=false;local={};}
+function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(local));}catch(x){storeOK=false;}}
+function decOf(m){var l=local[m.id];if(l)return l.d==="none"?"":l.d;return m.decision||"";}
+function decDate(m){var l=local[m.id];return l&&l.on?l.on:(m.on||"");}
+function setDec(m,d){
+  if(!d){if(m.decision)local[m.id]={d:"none",on:""};else delete local[m.id];}
+  else local[m.id]={d:d,on:today()};
+  saveLocal();refresh();
+}
+/* the terms as shown: confirmed suggestions join two terms, rejected exact matches split one */
+function buildView(){
+  var parent={};
+  function find(x){if(!(x in parent))parent[x]=x;while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;}
+  var split={},conf={};
+  D.matches.forEach(function(m){var d=decOf(m);
+    if(m.method==="suggested"&&d==="confirmed"){var ra=find(m.ta),rb=find(m.tb);parent[rb]=ra;}
+    else if(m.method==="exact"&&d==="rejected")split[m.ta]=1;});
+  D.matches.forEach(function(m){if(m.method==="suggested"&&decOf(m)==="confirmed")conf[find(m.ta)]=1;});
+  var g={},order=[];
+  D.elements.forEach(function(e){var root=find(e.term),id=(split[e.term]&&e.app==="B")?root+"-B":root;
+    if(!g[id]){g[id]={root:root,els:[]};order.push(id);}g[id].els.push(e);});
+  var R={terms:[],byId:{},of:{}};
+  order.forEach(function(id){
+    var x=g[id],b=baseById[x.root],ap={},bd=null,bi=null;
+    x.els.forEach(function(e){ap[e.app]=1;
+      if(e.status==="Defined"&&(!bd||e.description.length>bd.description.length))bd=e;
+      if(e.status==="Inadequate"&&(!bi||e.description.length>bi.description.length))bi=e;});
+    var al=Object.keys(ap).sort(),both=al.length===2,best=bd||bi;
+    var t={id:id,term:b.term,concept:b.concept,definition:best?best.description:"",status:best?best.status:"Missing",apps:al,els:x.els,
+      method:both?(conf[x.root]?"confirmed by reviewer":b.method):"none",confidence:both?(conf[x.root]?"high":b.confidence):""};
+    R.terms.push(t);R.byId[id]=t;x.els.forEach(function(e){R.of[e.id]=t;});});
+  return R;
+}
+var V=buildView(),IDX=null;
+function refresh(){
+  V=buildView();IDX=null;
+  if(S.sel&&!V.byId[S.sel]&&!elById[S.sel])S.sel="";
+  updateCounts();renderBridge();renderCoverage();renderReview();
+}
+var BUSINESS=D.concepts.filter(function(c){return c!=="Platform";});
+var C=D.meta.counts;
+
+/* ---------- header counts ---------- */
+(function(){
+  var box=$("counts");
+  ["applications","tables","elements (columns)","terms in the group dictionary","terms found in both applications"].forEach(function(l,i){
+    box.appendChild(h("span",null,h("strong",{id:"cnt-"+i})," "+l));});
+})();
+function updateCounts(){
+  var lk=V.terms.filter(function(t){return t.apps.length===2;});
+  var ex=lk.filter(function(t){return t.method==="exact";}).length,cf=lk.filter(function(t){return t.method==="confirmed by reviewer";}).length;
+  [C.applications,C.tables,C.elements,V.terms.length,lk.length+" ("+ex+" exact, "+cf+" confirmed by reviewer, "+(lk.length-ex-cf)+" similar)"]
+   .forEach(function(v,i){$("cnt-"+i).textContent=String(v);});
+}
+
+/* ---------- state ---------- */
+var S={tab:"lineage",lcon:"",lapp:D.apps[0].id,bcon:"Customer",both:true,shown:30,expanded:{},sel:""};
+
+/* ---------- tabs ---------- */
+function showTab(t){
+  S.tab=t;
+  ["lineage","bridge","coverage","review"].forEach(function(n){
+    $("p-"+n).hidden=(n!==t);$("tab-"+n).setAttribute("aria-selected",n===t?"true":"false");});
+  if(t==="bridge")requestAnimationFrame(drawLines);
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab);});});
+(function(){var m=["automatic","light","dark"],i=0;$("theme").addEventListener("click",function(){
+  i=(i+1)%3;var r=document.documentElement;
+  if(m[i]==="automatic")r.removeAttribute("data-theme");else r.setAttribute("data-theme",m[i]);
+  $("theme").textContent="Theme: "+m[i];});})();
+
+/* ---------- lineage ---------- */
+var flowConcepts=[];D.flows.forEach(function(f){if(flowConcepts.indexOf(f.concept)<0)flowConcepts.push(f.concept);});
+function bfs(start,dir,concept){
+  var edges=D.flows.filter(function(f){return !concept||f.concept===concept;});
+  var seen={},order=[],q=[start],loop=false;seen[start]={depth:0,via:[]};
+  while(q.length){var next=[];
+    q.forEach(function(a){edges.forEach(function(f){
+      var from=dir==="down"?f.source_app:f.target_app,to=dir==="down"?f.target_app:f.source_app;
+      if(from!==a)return;
+      if(to===start){loop=true;return;}
+      if(!seen[to]){seen[to]={depth:seen[a].depth+1,via:[f.concept]};order.push(to);next.push(to);}
+      else if(seen[to].depth===seen[a].depth+1&&seen[to].via.indexOf(f.concept)<0)seen[to].via.push(f.concept);
+    });});
+    q=next;}
+  return {found:order.map(function(a){return {app:a,depth:seen[a].depth,via:seen[a].via};}),loop:loop};
+}
+function renderLineage(){
+  var P=$("p-lineage");clear(P);
+  P.appendChild(h("p",null,"Each big box is an application the data passes through. Each arrow is a data flow, labelled with the business concept that travels along it. Click an arrow label (or a concept below) to follow one concept; click an application box to see what is upstream and downstream of it."));
+  P.appendChild(h("p",{class:"muted"},"The arrows are mock: invented for this test (drawn dashed)."));
+  var W=900,H=450,ax=16,bx=634,bw=250,y0=30,bh=390;
+  var svg=sv("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Two applications joined by mock data flows"});
+  var defs=sv("defs",null,
+    sv("marker",{id:"ah",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},sv("path",{d:"M0 0L10 5L0 10z",fill:"var(--mock)"})),
+    sv("marker",{id:"ahon",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},sv("path",{d:"M0 0L10 5L0 10z",fill:"var(--accent)"})));
+  svg.appendChild(defs);
+  D.apps.forEach(function(a,i){
+    var x=i===0?ax:bx,cls=i===0?"a":"b",sel=S.lapp===a.id;
+    var tcount=D.tables.filter(function(t){return t.app===a.id;}).length,ecount=D.elements.filter(function(e){return e.app===a.id;}).length;
+    var g=sv("g",{onclick:function(){S.lapp=a.id;renderLineage();}},
+      sv("rect",{class:"appbox "+cls+(sel?" sel":""),x:x,y:y0,width:bw,height:bh,rx:14,tabindex:"0",role:"button","aria-label":"Select "+a.short,
+        onkeydown:function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();S.lapp=a.id;renderLineage();}}}),
+      sv("text",{class:"t",x:x+bw/2,y:y0+50,"text-anchor":"middle","font-size":"22","font-weight":"700"},a.short),
+      sv("text",{class:"tm",x:x+bw/2,y:y0+76,"text-anchor":"middle","font-size":"13"},a.source),
+      sv("text",{class:"tm",x:x+bw/2,y:y0+98,"text-anchor":"middle","font-size":"13"},tcount+" tables, "+ecount+" columns"),
+      sv("text",{class:"tm",x:x+bw/2,y:y0+bh-18,"text-anchor":"middle","font-size":"12"},sel?"selected":"click to select"));
+    svg.appendChild(g);
+  });
+  var top=D.flows.filter(function(f){return appIdx[f.source_app]===0;}),bot=D.flows.filter(function(f){return appIdx[f.source_app]!==0;});
+  function draw(list,yStart,fwd,caption){
+    svg.appendChild(sv("text",{class:"tm",x:W/2,y:yStart-18,"text-anchor":"middle","font-size":"12"},caption));
+    list.forEach(function(f,i){
+      var y=yStart+i*46,on=!S.lcon||f.concept===S.lcon,x1=fwd?ax+bw+6:bx-6,x2=fwd?bx-6:ax+bw+6;
+      var pick=function(){S.lcon=(S.lcon===f.concept?"":f.concept);renderLineage();};
+      var g=sv("g",{class:on?"":"dim"});
+      g.appendChild(sv("line",{class:"arrow"+(S.lcon&&on?" on":""),x1:x1,y1:y,x2:x2,y2:y,"marker-end":"url(#"+(S.lcon&&on?"ahon":"ah")+")",onclick:pick}));
+      var tw=f.concept.length*7.4+18;
+      var lg=sv("g",{class:"lbl"+(S.lcon&&on?" on":""),onclick:pick},
+        sv("rect",{x:W/2-tw/2,y:y-12,width:tw,height:24,rx:12}),
+        sv("text",{class:"t",x:W/2,y:y+4,"text-anchor":"middle","font-size":"13"},f.concept));
+      g.appendChild(lg);svg.appendChild(g);
+    });
+  }
+  draw(top,92,true,appById[D.apps[0].id].short+" sends to "+appById[D.apps[1].id].short+" (mock)");
+  draw(bot,312,false,appById[D.apps[1].id].short+" sends to "+appById[D.apps[0].id].short+" (mock)");
+  P.appendChild(h("div",{class:"scrollbox"},h("div",{class:"dgbox"},svg)));
+
+  var chips=h("div",{class:"chips",role:"group","aria-label":"Concepts that have a data flow"});
+  chips.appendChild(h("button",{type:"button",class:"chip","aria-pressed":S.lcon===""?"true":"false",text:"All concepts",onclick:function(){S.lcon="";renderLineage();}}));
+  flowConcepts.forEach(function(c){chips.appendChild(h("button",{type:"button",class:"chip","aria-pressed":S.lcon===c?"true":"false",text:c,onclick:function(){S.lcon=c;renderLineage();}}));});
+  P.appendChild(chips);
+
+  var g2=h("div",{class:"grid2"});
+  D.apps.forEach(function(a,i){
+    var card=h("div",{class:"card "+(i===0?"a":"b")});
+    card.appendChild(h("h3",{text:a.short+(S.lcon?": tables that carry \u201c"+S.lcon+"\u201d":"")}));
+    if(!S.lcon){card.appendChild(h("p",{class:"muted",text:"Pick a concept above to list the tables that carry it."}));}
+    else{
+      var ts=D.tables.filter(function(t){return t.app===a.id&&t.concept===S.lcon;});
+      if(!ts.length)card.appendChild(h("p",{class:"muted",text:"No tables here carry this concept."}));
+      else{card.appendChild(h("p",{class:"muted",text:ts.length+" table"+(ts.length>1?"s":"")}));
+        var pills=h("div",{class:"pills"});
+        ts.slice(0,80).forEach(function(t){pills.appendChild(h("span",{class:"pill",text:t.table+" ("+t.elements+")"}));});
+        if(ts.length>80)pills.appendChild(h("span",{class:"pill",text:"+"+(ts.length-80)+" more"}));
+        card.appendChild(pills);}
+    }
+    g2.appendChild(card);
+  });
+  P.appendChild(g2);
+
+  var me=appById[S.lapp];
+  var lin=h("div",{class:"card",style:"margin-top:12px"});
+  lin.appendChild(h("h3",{text:"Following the flows from "+me.short+(S.lcon?" (concept: "+S.lcon+")":" (all concepts)")}));
+  [["down","Downstream: where its data goes"],["up","Upstream: where its data comes from"]].forEach(function(p){
+    var r=bfs(S.lapp,p[0],S.lcon);
+    lin.appendChild(h("p",null,h("strong",{text:p[1]+". "})));
+    if(!r.found.length)lin.appendChild(h("p",{class:"muted",text:"Nothing for this selection."}));
+    r.found.forEach(function(f){lin.appendChild(h("p",{text:"\u2192 "+appById[f.app].short+", "+f.depth+" step"+(f.depth>1?"s":"")+" away, carrying: "+f.via.join(", ")}));});
+    if(r.loop)lin.appendChild(h("p",{class:"muted",text:"The flows loop back to "+me.short+"; the search stops there."}));
+  });
+  lin.appendChild(h("p",{class:"muted",text:"The search walks outward one step at a time, like the UBS lineage tool. Here it is trivial because the test has only two applications, and the flows are mock."}));
+  P.appendChild(lin);
+}
+
+/* ---------- bridge ---------- */
+function termsFor(c,both){
+  var arr=V.terms.filter(function(t){return t.concept===c&&(!both||t.method!=="none");});
+  var rank={exact:0,"confirmed by reviewer":1,fuzzy:2,none:3};
+  arr.sort(function(a,b){return rank[a.method]-rank[b.method]||(a.term<b.term?-1:a.term>b.term?1:0);});
+  return arr;
+}
+function nodeEl(e){
+  var st=STAT[e.status];
+  return h("button",{type:"button",class:"node "+st.cls+(S.sel===e.id?" sel":""),"data-id":e.id,title:e.description||"(no description)",
+    onclick:function(){select(e.id);}},e.table+"."+e.column,h("small",{text:st.mark}));
+}
+function nodeTerm(t){
+  var st=STAT[t.status];
+  var tag=t.method==="none"?"one application only":"both applications, "+t.method+" match, "+t.confidence+" confidence";
+  return h("button",{type:"button",class:"node term "+st.cls+(S.sel===t.id?" sel":""),"data-id":t.id,title:t.definition||"(no definition)",
+    onclick:function(){select(t.id);}},t.term,h("small",{text:st.mark+" \u00b7 "+tag}));
+}
+function cellFor(t,app){
+  var els=t.els.filter(function(e){return e.app===app;});
+  var cell=h("div",{class:"cell"});
+  var lim=S.expanded[t.id+app]?els.length:6;
+  els.slice(0,lim).forEach(function(e){cell.appendChild(nodeEl(e));});
+  if(els.length>lim)cell.appendChild(h("button",{type:"button",class:"node more",text:"+"+(els.length-lim)+" more",onclick:function(){S.expanded[t.id+app]=true;renderBridge();}}));
+  if(!els.length)cell.appendChild(h("span",{class:"muted",text:"\u2014"}));
+  return cell;
+}
+function renderBridge(){
+  var P=$("p-bridge");clear(P);
+  P.appendChild(h("p",null,"Pick one business concept. Left: the columns of Application A. Middle: the group dictionary term they map to. Right: the columns of Application B. Lines join each column to its term. Click any box for details."));
+  var sel=h("select",{id:"bcon","aria-label":"Concept",onchange:function(ev){S.bcon=ev.target.value;S.both=termsFor(S.bcon,true).length>0;S.shown=30;S.sel="";renderBridge();}});
+  D.concepts.forEach(function(c){var o=h("option",{value:c,text:c==="Platform"?"Platform (system columns, not business)":c});if(c===S.bcon)o.selected=true;sel.appendChild(o);});
+  var cb=h("input",{type:"checkbox",id:"both",onchange:function(ev){S.both=ev.target.checked;S.shown=30;renderBridge();}});cb.checked=S.both;
+  var all=termsFor(S.bcon,false),list=termsFor(S.bcon,S.both);
+  var nb=all.filter(function(t){return t.method!=="none";}).length;
+  P.appendChild(h("div",{class:"ctrl"},h("label",null,"Concept: ",sel),h("label",null,cb," Only terms found in both applications")));
+  P.appendChild(h("p",{class:"muted",text:all.length+" terms in this concept; "+nb+" found in both applications. Showing "+Math.min(S.shown,list.length)+" of "+list.length+"."}));
+  P.appendChild(h("div",{class:"legend","aria-label":"Legend"},h("span",null,h("i",{class:"sw ok"}),"Defined: a clear description"),
+    h("span",null,h("i",{class:"sw warn"}),"Inadequate: under 20 characters, or only repeats the name"),h("span",null,h("i",{class:"sw bad"}),"Missing: no description")));
+  var det=h("div",{class:"detail",id:"detail"});P.appendChild(det);
+  var wrap=h("div",{class:"scrollbox"});var br=h("div",{class:"bridge",id:"bridge"});
+  br.appendChild(sv("svg",{class:"lines",id:"lines"}));
+  br.appendChild(h("div",{class:"brow bhead"},h("div",{text:"A: "+appById.A.short}),h("div",{text:"Group dictionary term"}),h("div",{text:"B: "+appById.B.short})));
+  if(!list.length)br.appendChild(h("p",{class:"muted",text:"Nothing to show. Untick the box to see terms found in one application only."}));
+  list.slice(0,S.shown).forEach(function(t){
+    br.appendChild(h("div",{class:"brow","data-term":t.id},cellFor(t,"A"),h("div",{class:"cell"},nodeTerm(t)),cellFor(t,"B")));
+  });
+  wrap.appendChild(br);P.appendChild(wrap);
+  if(list.length>S.shown)P.appendChild(h("p",null,h("button",{type:"button",class:"btn",text:"Show 30 more terms",onclick:function(){S.shown+=30;renderBridge();}})));
+  showDetail();
+  requestAnimationFrame(drawLines);
+}
+function drawLines(){
+  var br=$("bridge"),svg=$("lines");if(!br||!svg||$("p-bridge").hidden)return;
+  clear(svg);var c=br.getBoundingClientRect();
+  svg.setAttribute("width",br.scrollWidth);svg.setAttribute("height",br.scrollHeight);
+  br.querySelectorAll(".brow[data-term]").forEach(function(row){
+    var tn=row.querySelector(".node.term");if(!tn)return;var tr=tn.getBoundingClientRect(),tid=row.dataset.term;
+    row.querySelectorAll(".node[data-id]").forEach(function(n){
+      if(n===tn)return;var r=n.getBoundingClientRect(),isA=r.left<tr.left,x1,x2;
+      if(isA){x1=r.right-c.left;x2=tr.left-c.left;}else{x1=tr.right-c.left;x2=r.left-c.left;}
+      var y1=(isA?r.top+r.height/2:tr.top+tr.height/2)-c.top,y2=(isA?tr.top+tr.height/2:r.top+r.height/2)-c.top,xm=(x1+x2)/2;
+      svg.appendChild(sv("path",{class:"ln","data-el":n.dataset.id,"data-term":tid,d:"M"+x1+" "+y1+"C"+xm+" "+y1+" "+xm+" "+y2+" "+x2+" "+y2}));
+    });
+  });
+  markLines();
+}
+function markLines(){
+  var svg=$("lines");if(!svg)return;
+  svg.querySelectorAll("path").forEach(function(p){
+    var on=S.sel&&(p.getAttribute("data-el")===S.sel||p.getAttribute("data-term")===S.sel);
+    p.setAttribute("class","ln"+(on?" on":""));});
+}
+function dl(rows){
+  var d=h("dl");rows.forEach(function(r){d.appendChild(h("dt",{text:r[0]}));d.appendChild(h("dd",{text:r[1]||"\u2014"}));});return d;
+}
+function showDetail(){
+  var box=$("detail");if(!box)return;clear(box);
+  if(!S.sel||!(elById[S.sel]||V.byId[S.sel])){box.appendChild(h("span",{class:"muted",text:"Click a box below to see its details here."}));return;}
+  var e=elById[S.sel],t=e?V.of[e.id]:V.byId[S.sel];
+  if(e){
+    box.appendChild(h("strong",{text:"Column: "+appById[e.app].short}));
+    box.appendChild(dl([["Table",e.table],["Column",e.column],["Data type",e.type],["Key",e.is_key==="yes"?"yes (primary key)":"no"],
+      ["Points to table",e.ref],["Description",e.description||"(none in the source)"],["Definition status",e.status],
+      ["Business term",t.term+" ("+t.concept+")"],["Match method",t.method==="none"?"none (term seen in this application only)":t.method],
+      ["Confidence",t.confidence||"n/a"]]));
+  }else{
+    var ec={A:0,B:0};t.els.forEach(function(x){ec[x.app]++;});
+    box.appendChild(h("strong",{text:"Group dictionary term"}));
+    box.appendChild(dl([["Term",t.term],["Concept",t.concept],["Definition",t.definition||"(blank: no usable description in either application)"],
+      ["Definition status",t.status],["Found in",t.apps.map(function(a){return appById[a].short;}).join(" and ")],
+      ["Match",t.method==="none"?"none (one application only)":t.method+", "+t.confidence+" confidence"],
+      ["Columns mapped",appById.A.short+": "+ec.A+", "+appById.B.short+": "+ec.B]]));
+  }
+}
+function select(id){S.sel=id;
+  document.querySelectorAll("#bridge .node[data-id]").forEach(function(n){n.classList.toggle("sel",n.dataset.id===id);});
+  showDetail();markLines();}
+window.addEventListener("resize",function(){drawLines();});
+
+function jumpTo(id){
+  var e=elById[id],t=e?V.of[e.id]:V.byId[id];
+  S.bcon=t.concept;S.both=false;
+  var list=termsFor(S.bcon,false),idx=list.indexOf(t);
+  S.shown=Math.max(30,Math.ceil((idx+1)/30)*30);
+  if(e){var n=t.els.filter(function(x){return x.app===e.app;}).indexOf(e);if(n>=6)S.expanded[t.id+e.app]=true;}
+  S.sel=id;showTab("bridge");renderBridge();
+  requestAnimationFrame(function(){var n=document.querySelector('#bridge .node[data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');
+    if(n)n.scrollIntoView({block:"center",inline:"nearest"});});
+}
+
+/* ---------- coverage ---------- */
+function pct(n,d){return d?Math.round(100*n/d):0;}
+function covTable(app){
+  var rows={};D.concepts.forEach(function(c){rows[c]={n:0,Defined:0,Inadequate:0,Missing:0};});
+  D.elements.forEach(function(e){if(e.app!==app.id)return;var r=rows[e.concept];r.n++;r[e.status]++;});
+  var tb=h("table",null,h("thead",null,h("tr",null,h("th",{text:"Concept"}),h("th",{class:"n",text:"Elements"}),h("th",{class:"n",text:"% defined"}),h("th",{class:"n",text:"% inadequate"}),h("th",{class:"n",text:"% missing"}),h("th",{text:"Mix"}))));
+  var body=h("tbody");var tot={n:0,Defined:0,Inadequate:0,Missing:0};
+  function row(name,r,dim,bold){
+    var tr=h("tr",{class:dim?"dim":""},h("td",null,bold?h("strong",{text:name}):name),h("td",{class:"n",text:String(r.n)}),
+      h("td",{class:"n",text:pct(r.Defined,r.n)+"%"}),h("td",{class:"n",text:pct(r.Inadequate,r.n)+"%"}),h("td",{class:"n",text:pct(r.Missing,r.n)+"%"}),
+      h("td",null,h("div",{class:"bar","aria-hidden":"true"},h("i",{class:"ok",style:"width:"+pct(r.Defined,r.n)+"%"}),h("i",{class:"warn",style:"width:"+pct(r.Inadequate,r.n)+"%"}),h("i",{class:"bad",style:"width:"+pct(r.Missing,r.n)+"%"}))));
+    body.appendChild(tr);
+  }
+  D.concepts.forEach(function(c){var r=rows[c];if(!r.n)return;["n","Defined","Inadequate","Missing"].forEach(function(k){tot[k]+=r[k];});row(c==="Platform"?"Platform (system columns, not business)":c,r,c==="Platform",false);});
+  row("All elements",tot,false,true);
+  tb.appendChild(body);
+  return h("div",{class:"card "+(app.id==="A"?"a":"b"),style:"margin-top:12px"},h("h3",{text:app.name}),h("div",{style:"overflow-x:auto"},tb));
+}
+function renderCoverage(){
+  var P=$("p-coverage");clear(P);
+  P.appendChild(h("p",null,"How well each application's columns are described, by business concept. Defined = a clear description; Inadequate = under 20 characters or only repeats the name; Missing = blank."));
+  D.apps.forEach(function(a){P.appendChild(covTable(a));});
+  P.appendChild(h("h2",{text:"Terms found in both applications (inferred matches)"}));
+  var both=V.terms.filter(function(t){return t.apps.length===2;});
+  P.appendChild(h("p",{class:"muted",text:both.length+" terms. Click a term to open it in the Bridge."}));
+  var tb=h("table",null,h("thead",null,h("tr",null,h("th",{text:"Term"}),h("th",{text:"Concept"}),h("th",{text:"Match"}),h("th",{class:"n",text:"A cols"}),h("th",{class:"n",text:"B cols"}),h("th",{text:"Definition"}))));
+  var body=h("tbody");
+  both.forEach(function(t){
+    var ec={A:0,B:0};t.els.forEach(function(x){ec[x.app]++;});
+    body.appendChild(h("tr",null,h("td",null,h("button",{type:"button",class:"link-btn",text:t.term,onclick:function(){jumpTo(t.id);}})),h("td",{text:t.concept}),
+      h("td",{text:t.method+" / "+t.confidence}),h("td",{class:"n",text:String(ec.A)}),h("td",{class:"n",text:String(ec.B)}),h("td",{text:STAT[t.status].mark})));
+  });
+  tb.appendChild(body);P.appendChild(h("div",{style:"overflow-x:auto"},tb));
+}
+
+/* ---------- search ---------- */
+(function(){
+  var q=$("q"),res=$("sres");
+  function getIdx(){if(IDX)return IDX;var idx=[];
+  V.terms.forEach(function(t){idx.push({k:"t",id:t.id,s:(t.term+" "+t.concept).toLowerCase(),a:t.term,b:"term \u00b7 "+t.concept});});
+  D.elements.forEach(function(e){idx.push({k:"e",id:e.id,s:(e.table+" "+e.column+" "+V.of[e.id].term).toLowerCase(),a:e.table+"."+e.column,b:appById[e.app].short+" \u00b7 "+e.concept});});
+  IDX=idx;return idx;}
+  function run(){var idx=getIdx();
+    var v=q.value.trim().toLowerCase();clear(res);
+    if(v.length<2){res.hidden=true;return;}
+    var words=v.split(/\s+/),out=[];
+    for(var i=0;i<idx.length&&out.length<30;i++){var ok=true;for(var w=0;w<words.length;w++){if(idx[i].s.indexOf(words[w])<0){ok=false;break;}}if(ok)out.push(idx[i]);}
+    out.sort(function(a,b){return (a.k===b.k?0:a.k==="t"?-1:1);});
+    if(!out.length)res.appendChild(h("li",null,h("span",{class:"muted",text:"No match."})));
+    out.forEach(function(r){res.appendChild(h("li",null,h("button",{type:"button",onclick:function(){res.hidden=true;q.value="";jumpTo(r.id);}},r.a,h("br"),h("small",{text:r.b}))));});
+    res.hidden=false;
+  }
+  q.addEventListener("input",run);
+  q.addEventListener("keydown",function(ev){if(ev.key==="Escape"){res.hidden=true;}});
+  document.addEventListener("click",function(ev){if(!res.contains(ev.target)&&ev.target!==q)res.hidden=true;});
+})();
+
+
+/* ---------- review matches ---------- */
+S.rv={con:"",method:"",todo:false};
+function decisionsCsv(){
+  var rows=[];
+  D.matches.forEach(function(m){var d=decOf(m);if(d)rows.push([m.id,d,decDate(m)||today()]);});
+  (D.meta.carried||[]).forEach(function(c){rows.push([c.id,c.decision,c.on]);});
+  rows.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0;});
+  return "match_id,decision,decided_on\n"+rows.map(function(r){return r.join(",");}).join("\n")+(rows.length?"\n":"");
+}
+function copyText(ta,msg){
+  function fallback(){ta.focus();ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(x){}
+    msg.textContent=ok?"Copied.":"The text is selected: press Ctrl+C (Cmd+C on a Mac) to copy it.";}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent="Copied.";},fallback);return;}}catch(x){}
+  fallback();
+}
+function renderReview(){
+  var P=$("p-review");clear(P);
+  var nc=0,nr=0;D.matches.forEach(function(m){var d=decOf(m);if(d==="confirmed")nc++;else if(d==="rejected")nr++;});
+  P.appendChild(h("p",null,"Each row says that a column group in Application A means the same as one in Application B. Press Confirm to accept a match, Reject to say it is wrong, Undo to take the decision back. Confirmed matches appear as links in the Bridge tab; rejected exact matches disappear from it. Suggested matches are only guesses from similar names until someone confirms them."));
+  P.appendChild(h("div",{class:"cnt3",id:"rvcount"},h("span",null,h("strong",{text:String(nc)})," confirmed"),h("span",null,h("strong",{text:String(nr)})," rejected"),h("span",null,h("strong",{text:String(D.matches.length-nc-nr)})," waiting")));
+  var cs=[];D.matches.forEach(function(m){if(cs.indexOf(m.concept)<0)cs.push(m.concept);});
+  var sc=h("select",{"aria-label":"Concept",onchange:function(ev){S.rv.con=ev.target.value;renderReview();}},h("option",{value:"",text:"All concepts"}));
+  cs.forEach(function(c){var o=h("option",{value:c,text:c});if(c===S.rv.con)o.selected=true;sc.appendChild(o);});
+  var sm=h("select",{"aria-label":"Method",onchange:function(ev){S.rv.method=ev.target.value;renderReview();}},
+    h("option",{value:"",text:"All methods"}),h("option",{value:"exact",text:"exact"}),h("option",{value:"suggested",text:"suggested"}));
+  sm.value=S.rv.method;
+  var ck=h("input",{type:"checkbox",onchange:function(ev){S.rv.todo=ev.target.checked;renderReview();}});ck.checked=S.rv.todo;
+  P.appendChild(h("div",{class:"ctrl"},h("label",null,"Concept: ",sc),h("label",null,"Method: ",sm),h("label",null,ck," Not yet reviewed")));
+
+  var det=h("details",{class:"detail"},h("summary",{text:"Save decisions for the next build"}));
+  det.appendChild(h("p",{class:"muted",text:storeOK?"Decisions are kept in this browser only. To make them permanent, copy the text below, paste it into review/decisions.csv, and run build.py again.":"This browser is not keeping decisions between visits. Copy the text below before closing the page, paste it into review/decisions.csv, and run build.py again."}));
+  var ta=h("textarea",{class:"csv",readonly:true,"aria-label":"Decisions as CSV text",spellcheck:"false"});ta.value=decisionsCsv();
+  var msg=h("span",{class:"muted","aria-live":"polite"});
+  det.appendChild(ta);
+  det.appendChild(h("p",null,h("button",{type:"button",class:"btn",text:"Copy",onclick:function(){copyText(ta,msg);}})," ",msg));
+  det.open=true;P.appendChild(det);
+
+  var list=D.matches.filter(function(m){return (!S.rv.con||m.concept===S.rv.con)&&(!S.rv.method||m.method===S.rv.method)&&(!S.rv.todo||!decOf(m));});
+  P.appendChild(h("p",{class:"muted",text:"Showing "+list.length+" of "+D.matches.length+" matches."}));
+  var tb=h("table",{class:"rvtable"},h("thead",null,h("tr",null,h("th",{text:"Concept"}),h("th",{text:"Application A: term and example columns"}),h("th",{text:"Application B: term and example columns"}),
+    h("th",{class:"n",text:"Score"}),h("th",{text:"Method"}),h("th",{text:"Decision"}),h("th",{text:"Your answer"}))));
+  var body=h("tbody");
+  list.forEach(function(m){
+    var d=decOf(m);
+    function btn(label,val){return h("button",{type:"button",class:"btn",text:label,"aria-pressed":val&&d===val?"true":"false",disabled:val===""&&!d,onclick:function(){setDec(m,val);}});}
+    body.appendChild(h("tr",null,h("td",{text:m.concept}),
+      h("td",null,h("strong",{text:m.term_a}),h("span",{class:"ex",text:m.ex_a})),
+      h("td",null,h("strong",{text:m.term_b}),h("span",{class:"ex",text:m.ex_b})),
+      h("td",{class:"n",text:m.score.toFixed(2)}),h("td",{text:m.method}),
+      h("td",{text:d==="confirmed"?"\u2713 Confirmed":d==="rejected"?"\u2717 Rejected":"Waiting"}),
+      h("td",null,h("div",{class:"btns"},btn("Confirm","confirmed"),btn("Reject","rejected"),btn("Undo","")))));
+  });
+  tb.appendChild(body);P.appendChild(h("div",{style:"overflow-x:auto"},tb));
+}
+
+S.both=termsFor(S.bcon,true).length>0;
+updateCounts();renderLineage();renderBridge();renderCoverage();renderReview();
+}
+fetch('data.json').then(function(r){return r.json()}).then(init).catch(function(){document.getElementById('app').textContent='Could not load data.json. If you opened this file from disk, open lineage-standalone.html instead.'});
+</script>

@@ -1,0 +1,8 @@
+source_app,target_app,concept,basis
+"Banking CRM (Microsoft Common Data Model, banking accelerator)",Loan Servicing (Apache Fineract),Customer,MOCK - invented for the test
+"Banking CRM (Microsoft Common Data Model, banking accelerator)",Loan Servicing (Apache Fineract),Loan application,MOCK - invented for the test
+"Banking CRM (Microsoft Common Data Model, banking accelerator)",Loan Servicing (Apache Fineract),Collateral,MOCK - invented for the test
+"Banking CRM (Microsoft Common Data Model, banking accelerator)",Loan Servicing (Apache Fineract),Limit and facility,MOCK - invented for the test
+Loan Servicing (Apache Fineract),"Banking CRM (Microsoft Common Data Model, banking accelerator)",Loan,MOCK - invented for the test
+Loan Servicing (Apache Fineract),"Banking CRM (Microsoft Common Data Model, banking accelerator)",Repayment and transaction,MOCK - invented for the test
+Loan Servicing (Apache Fineract),"Banking CRM (Microsoft Common Data Model, banking accelerator)",Charge and fee,MOCK - invented for the test
