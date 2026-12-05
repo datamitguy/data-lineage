@@ -8,6 +8,7 @@ import datetime
 import difflib
 import hashlib
 import json
+import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -44,7 +45,6 @@ CONCEPTS = ["Customer", "Loan", "Loan application", "Collateral", "Limit and fac
             "Product", "Deposit account", "Repayment and transaction", "Charge and fee",
             "Organisation", "Accounting", "Reference and configuration", "Other", "Platform"]
 
-SUGGEST_MIN, SUGGEST_MAX, SUGGEST_CAP = 0.60, 0.88, 150
 
 
 def read_decisions():
@@ -247,6 +247,262 @@ def parse_fineract():
 
 
 # ---------------------------------------------------------------------------
+# Matching across the two applications (tables first, then columns)
+# ---------------------------------------------------------------------------
+# Thresholds were chosen by looking at real output and sampling it (see HOW_IT_WORKS.md).
+TABLE_MATCH_MIN = 0.40   # table pair counts as "matched" from this score
+AUTO_MIN = 0.73          # column pair is linked automatically from this combined score, if the two tables share columns ...
+AUTO_NAME = 0.65         # ... and its name similarity is at least this
+AUTO_GAP = 0.15          # ... if it is within this margin of the best for its Application A term, and the best for its B term
+SUGGEST_MIN = 0.55       # below this a pair is discarded
+SUGGEST_CAP = 300        # most suggested matches listed
+DESC_ONLY_MIN = 0.60     # weak names are only considered inside a matched table pair, with at least this description score
+W_NAME, W_DESC, W_TABLE, TYPE_PENALTY, KEY_PENALTY = 0.50, 0.25, 0.25, 0.30, 0.10
+
+SYN2 = dict(SYNONYMS)
+SYN2.update({
+    "acc": "account", "accnt": "account", "pct": "percent", "dob": "birth date", "addr": "address",
+    "tenure": "term", "duration": "term", "party": "customer", "applicant": "customer",
+    "principal": "loan amount", "office": "branch", "staff": "employee", "officer": "employee",
+    "charge": "fee", "instalment": "installment", "ext": "external", "tel": "phone", "mail": "email",
+    "identifier": "id", "cnt": "count", "bal": "balance", "birthdate": "birth date",
+})
+FILLER = {"of", "the", "a", "an", "for", "and", "to", "in", "on", "at", "with", "or", "enum", "derived", "cv"}
+DESC_STOP = FILLER | {"is", "are", "was", "be", "as", "this", "that", "which", "it", "its", "from", "by", "unique",
+                      "entity", "instance", "record", "field", "used", "use", "information", "related", "specific",
+                      "when", "where", "if", "not", "no", "yes", "can", "will", "has", "have", "been", "than",
+                      "id", "identifier", "name", "all", "any", "each", "other", "also", "such", "into", "one"}
+TABLE_FILLER = {"financial", "commercial", "business", "common", "detail", "mapping"}
+WEAK = {"total", "min", "max", "base", "first", "last", "start", "end", "from", "to", "is", "has", "allow", "default", "new"}
+GENERIC = {"id", "name", "description", "code", "type", "status", "number", "date", "value", "amount", "key", "count"}
+
+
+def singular(w):
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 4 and w.endswith("sses"):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    return w
+
+
+def tokens2(name):
+    """Richer normalisation used for scoring: singular words, abbreviations and synonyms expanded, filler dropped."""
+    out = []
+    for w in split_words(name):
+        for part in COMPOUNDS.get(w, w).split():
+            for x in SYN2.get(singular(part), singular(part)).split():
+                if x not in FILLER and not x.isdigit() and (not out or out[-1] != x):
+                    out.append(x)
+    return out
+
+
+def type_family(t):
+    t = (t or "").lower()
+    if t.startswith(("date", "time")):
+        return "date"
+    if t.startswith(("bool", "bit", "tinyint(1)")):
+        return "flag"
+    if t.startswith(("int", "bigint", "smallint", "tinyint", "mediumint", "decimal", "numeric", "double", "float",
+                     "currency", "number")):
+        return "number"
+    if t.startswith(("string", "varchar", "char", "text", "longtext", "mediumtext", "name", "clob")):
+        return "text"
+    if t in ("entityid", "guid", "uuid"):
+        return "id"
+    if t.startswith("listlookup"):
+        return "choice"
+    return ""
+
+
+_BAD = {("date", "number"), ("date", "flag"), ("date", "text"), ("date", "choice"), ("date", "id"),
+        ("flag", "text"), ("flag", "number"), ("flag", "id"), ("number", "text")}
+
+
+def types_compatible(fa, fb):
+    if not fa or not fb:
+        return None
+    return (fa, fb) not in _BAD and (fb, fa) not in _BAD
+
+
+_sim_cache = {}
+
+
+def name_sim(ta, tb):
+    """Similarity of two token lists, ignoring word order: the larger of word overlap and spelling ratio."""
+    if not ta or not tb:
+        return 0.0
+    ka, kb = " ".join(sorted(ta)), " ".join(sorted(tb))
+    key = (ka, kb) if ka <= kb else (kb, ka)
+    if key not in _sim_cache:
+        sa, sb = set(ta), set(tb)
+        jac = len(sa & sb) / len(sa | sb)
+        if sa == sb and list(ta) != list(tb):  # same words in another order ("id type" / "type id") is only a near match
+            jac = 0.8
+        _sim_cache[key] = max(jac, difflib.SequenceMatcher(None, ka, kb).ratio() if sa != sb else 0.0)
+    return _sim_cache[key]
+
+
+def prepare(elements):
+    """Add scoring fields to every element and build the IDF table from Application A's descriptions."""
+    tt = {}
+    for e in elements:
+        k = (e["app"], e["table"])
+        if k not in tt:
+            tt[k] = set(tokens2(e["table"])) - TABLE_FILLER
+        e["t2"] = tokens2(e["column"])
+        stripped = [w for w in e["t2"] if w not in tt[k]]
+        e["s2"] = stripped or e["t2"]
+        e["fam"] = type_family(e["data_type"])
+        e["ttok"] = sorted(tt[k])
+        e["thead"] = ([w for w in tokens2(e["table"]) if w not in TABLE_FILLER] or [""])[-1]
+    df, docs = Counter(), {}
+    for e in elements:
+        if e["app"] != "A":
+            continue
+        tf = Counter()
+        for weight, text in ((3, e["display"]), (1, e["description"])):
+            for w in re.split(r"[^a-z0-9]+", re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text).lower()):
+                if not w:
+                    continue
+                w = singular(w)
+                for x in SYN2.get(w, w).split():
+                    if x not in DESC_STOP:
+                        tf[x] += weight
+        docs[id(e)] = tf
+        df.update(tf.keys())
+    n = len(docs)
+    idf = {w: math.log((n + 1) / (c + 1)) + 1 for w, c in df.items()}
+    for e in elements:
+        if e["app"] == "A":
+            vec = {w: c * idf[w] for w, c in docs[id(e)].items()}
+            e["dvec"], e["dnorm"] = vec, math.sqrt(sum(v * v for v in vec.values())) or 1.0
+    return tt, idf
+
+
+def desc_sim(eb, ea, idf):
+    """TF-IDF cosine between B's column-name words and A's display name plus description."""
+    tb = Counter(w for w in eb["t2"] if w not in DESC_STOP)
+    if not tb:  # a bare "id" or "name": fall back to the words of its table
+        tb = Counter(w for w in eb["ttok"] if w not in DESC_STOP)
+    if not tb or not ea["dvec"]:
+        return 0.0
+    vb = {w: c * idf.get(w, 0.0) for w, c in tb.items()}
+    nb = math.sqrt(sum(v * v for v in vb.values()))
+    if nb == 0:
+        return 0.0
+    return sum(v * ea["dvec"].get(w, 0.0) for w, v in vb.items()) / (nb * ea["dnorm"])
+
+
+def match_tables(elements, tt):
+    """Pair each Application A table with Application B tables of the same concept."""
+    cols = defaultdict(set)
+    concept = {}
+    for e in elements:
+        k = (e["app"], e["table"])
+        concept[k] = e["table_concept"]
+        w = " ".join(sorted(e["s2"]))
+        if e["concept"] != "Platform" and e["s2"] != ["id"]:
+            cols[k].add(w)
+    head = {k: ([w for w in tokens2(k[1]) if w not in TABLE_FILLER] or [""])[-1] for k in concept}
+    out = []
+    for ka in sorted(k for k in concept if k[0] == "A"):
+        for kb in sorted(k for k in concept if k[0] == "B"):
+            if concept[ka] != concept[kb] or concept[ka] == "Platform":
+                continue
+            sa, sb = tt[ka], tt[kb]
+            name = 0.0
+            if sa and sb:  # shared words (relative to the shorter name) plus "same last word" (the head noun)
+                name = 0.6 * len(sa & sb) / len(sa) + (0.4 if head[ka] == head[kb] else 0.0)
+            ca, cb = cols[ka], cols[kb]
+            hit = 0
+            for x in ca:
+                if x in cb or any(name_sim(x.split(), y.split()) >= 0.85 for y in cb):
+                    hit += 1
+            share = hit / min(len(ca), len(cb)) if ca and cb else 0.0
+            score = 0.5 * name + 0.5 * share
+            matched = (name >= 0.99 or score >= TABLE_MATCH_MIN) and not (hit == 0 and name < 0.99)
+            matched = matched or (name >= 0.6 and hit >= 2) or hit >= 5
+            if not matched:
+                continue
+            score = max(score, TABLE_MATCH_MIN)
+            out.append(dict(a=ka[1], b=kb[1], concept=concept[ka], name=round(name, 3), cols=round(share, 3),
+                            hits=hit, score=round(score, 3)))
+    out.sort(key=lambda r: (-r["score"], r["a"], r["b"]))
+    return out
+
+
+def type_note(fa, fb):
+    ok = types_compatible(fa, fb)
+    return "unknown" if ok is None else ("agree" if ok else "differ")
+
+
+def score_columns(elements, terms_by_id, tmatch, idf):
+    """Best combined score for every (Application A term, Application B term) pair in the same concept."""
+    tscore = {(r["a"], r["b"]): r["score"] for r in tmatch if r["score"] >= TABLE_MATCH_MIN}
+    tshare = {(r["a"], r["b"]): r["cols"] for r in tmatch}
+    side = defaultdict(lambda: ([], []))
+    for e in elements:
+        t = terms_by_id[e["term_id"]]
+        if e["concept"] == "Platform" or t["apps"] != [e["app"]]:
+            continue
+        if e["app"] == "A" and e["t2"][-1:] == ["base"]:  # "...Base": a currency-converted copy of another column
+            continue
+        side[e["concept"]][0 if e["app"] == "A" else 1].append(e)
+    pairs = {}
+    for c, (la, lb) in side.items():
+        for ea in la:
+            for eb in lb:
+                if (ea["s2"] == ["id"] or eb["s2"] == ["id"]) and ea["s2"] != eb["s2"] and ea["thead"] != eb["thead"]:
+                    continue  # a bare "id" only matches another "id", or an id of the same kind of table
+                name = name_sim(ea["s2"], eb["s2"])
+                ctx = tscore.get((ea["table"], eb["table"]), 0.0)
+                if ctx == 0 and not (set(ea["s2"]) & set(eb["s2"]) - GENERIC - WEAK) and set(ea["s2"]) != set(eb["s2"]):
+                    continue  # outside a matched table pair, sharing only a bare word such as "date" or "type" is no evidence
+                if name < 0.5 and ctx == 0:
+                    continue
+                desc = min(1.0, desc_sim(eb, ea, idf))
+                if name < 0.5 and desc < DESC_ONLY_MIN:  # a weak name needs strong description support inside a matched table pair
+                    continue
+                ok = types_compatible(ea["fam"], eb["fam"])
+                keys = "agree" if ea["is_key"] == eb["is_key"] else "differ"
+                comb = (W_NAME * name + W_DESC * desc + W_TABLE * ctx - (TYPE_PENALTY if ok is False else 0.0)
+                        - (KEY_PENALTY if keys == "differ" else 0.0))
+                if comb < SUGGEST_MIN:
+                    continue
+                k = (ea["term_id"], eb["term_id"])
+                if k not in pairs or comb > pairs[k]["comb"]:
+                    pairs[k] = dict(ta=k[0], tb=k[1], concept=c, comb=comb, name=name, desc=desc, ctx=ctx,
+                                    types=type_note(ea["fam"], eb["fam"]), keys=keys,
+                                    tcols=tshare.get((ea["table"], eb["table"]), 0.0), ea=ea, eb=eb)
+    return pairs
+
+
+def band_pairs(pairs):
+    """Split scored pairs into auto-linked, suggested and discarded."""
+    best_a, best_b = defaultdict(list), defaultdict(list)
+    for p in pairs.values():
+        best_a[p["ta"]].append(p)
+        best_b[p["tb"]].append(p)
+    for lst in list(best_a.values()) + list(best_b.values()):
+        lst.sort(key=lambda p: (-p["comb"], p["ta"], p["tb"]))
+
+    def clear_winner(p, lst):
+        return lst[0] is p and (len(lst) == 1 or p["comb"] - lst[1]["comb"] >= AUTO_GAP)
+    auto, rest = [], []
+    for p in sorted(pairs.values(), key=lambda p: (-p["comb"], p["ta"], p["tb"])):
+        only_id = p["ea"]["s2"] == ["id"] or p["eb"]["s2"] == ["id"]
+        if (p["comb"] >= AUTO_MIN and p["name"] >= AUTO_NAME and p["types"] != "differ" and p["keys"] == "agree" and p["ctx"] > 0 and p["tcols"] > 0
+                and not (only_id and p["ea"]["thead"] != p["eb"]["thead"])
+                and p["comb"] >= best_a[p["ta"]][0]["comb"] - AUTO_GAP and best_b[p["tb"]][0]["comb"] <= p["comb"]):
+            auto.append(p)
+        else:
+            rest.append(p)
+    return auto, rest
+
+
+# ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
 def main():
@@ -276,36 +532,22 @@ def main():
     for e in elements:
         key = (e["concept"], e["norm"], e["app"] if e["concept"] == "Platform" else "")
         groups[key].append(e)
-    # fuzzy merge: A-only key with B-only key, same concept, similarity >= 0.88, one-to-one
-    link = {}  # key -> (method, confidence)
+    # a bare generic name ("id", "name", "value" ...) seen in one application only is kept per table,
+    # so linking one table's "id" never drags every other table's "id" along
+    regroup = defaultdict(list)
+    for k, v in groups.items():
+        if k[0] != "Platform" and len({e["app"] for e in v}) == 1 and set(k[1].split()) <= GENERIC:
+            for e in v:
+                regroup[(k[0], "%s (%s)" % (k[1], e["table"]), "")].append(e)
+        else:
+            regroup[k] = v
+    groups = regroup
+    link = {}  # key -> (method, confidence); only exact matches are made here
     apps_of = {k: {e["app"] for e in v} for k, v in groups.items()}
     for k, a in apps_of.items():
         if k[0] != "Platform":
             link[k] = ("exact", "high") if a == {"A", "B"} else ("none", "")
-    by_c = defaultdict(lambda: ([], []))
-    for k, a in apps_of.items():
-        if k[0] != "Platform" and a == {"A"}:
-            by_c[k[0]][0].append(k)
-        elif k[0] != "Platform" and a == {"B"}:
-            by_c[k[0]][1].append(k)
-    merged = {}  # B key -> A key
-    for c, (ka, kb) in by_c.items():
-        cands = []
-        for x in ka:
-            for y in kb:
-                sm = difflib.SequenceMatcher(None, x[1], y[1])
-                if sm.real_quick_ratio() >= 0.88 and sm.quick_ratio() >= 0.88:
-                    r = sm.ratio()
-                    if r >= 0.88:
-                        cands.append((r, x, y))
-        cands.sort(key=lambda t: (-t[0], t[1], t[2]))
-        usedA, usedB = set(), set()
-        for r, x, y in cands:
-            if x not in usedA and y not in usedB:
-                usedA.add(x)
-                usedB.add(y)
-                merged[y] = x
-                link[x] = ("fuzzy", "medium")
+    merged = {}
     term_of = {}
     final = defaultdict(list)
     for k, v in groups.items():
@@ -347,30 +589,44 @@ def main():
             matches.append(dict(match_id=match_id(t["concept"], t["term"], t["term"]), concept=t["concept"],
                                 term_a=t["term"], term_b=t["term"], ta=t["term_id"], tb=t["term_id"],
                                 score=1.0, method="exact"))
-    side = defaultdict(lambda: ([], []))
-    for t in terms:
-        if t["concept"] != "Platform" and t["apps"] == ["A"]:
-            side[t["concept"]][0].append(t)
-        elif t["concept"] != "Platform" and t["apps"] == ["B"]:
-            side[t["concept"]][1].append(t)
-    cands = []
-    for c, (la, lb) in side.items():
-        for x in la:
-            sx = set(x["term"].split())
-            for y in lb:
-                sy = set(y["term"].split())
-                jac = len(sx & sy) / len(sx | sy)
-                sm = difflib.SequenceMatcher(None, x["term"], y["term"])
-                ratio = sm.ratio() if sm.real_quick_ratio() >= SUGGEST_MIN and sm.quick_ratio() >= SUGGEST_MIN else 0.0
-                score = max(ratio, jac)
-                if SUGGEST_MIN <= score < SUGGEST_MAX:
-                    cands.append(dict(match_id=match_id(c, x["term"], y["term"]), concept=c, term_a=x["term"],
-                                      term_b=y["term"], ta=x["term_id"], tb=y["term_id"],
-                                      score=round(score, 3), method="suggested"))
-    cands.sort(key=lambda m: (-m["score"], m["concept"], m["term_a"], m["term_b"]))
+    tt, idf = prepare(elements)
+    tmatch = match_tables(elements, tt)
+    with open(ROOT / "table_matches.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["app_a_table", "app_b_table", "concept", "name_score", "column_overlap", "shared_columns", "score"])
+        for r in tmatch:
+            w.writerow([r["a"], r["b"], r["concept"], "%.3f" % r["name"], "%.3f" % r["cols"], r["hits"], "%.3f" % r["score"]])
+    pairs = score_columns(elements, tbase, tmatch, idf)
+    auto, rest = band_pairs(pairs)
+
+    def make(p, method):
+        ta_, tb_ = tbase[p["ta"]], tbase[p["tb"]]
+        ctx = ("same table pair (%s / %s)" % (p["ea"]["table"], p["eb"]["table"])) if p["ctx"] > 0 else "tables not matched"
+        return dict(match_id=match_id(p["concept"], ta_["term"], tb_["term"]), concept=p["concept"],
+                    term_a=ta_["term"], term_b=tb_["term"], ta=p["ta"], tb=p["tb"], score=round(p["comb"], 3),
+                    method=method, name=round(p["name"], 3), desc=round(p["desc"], 3), table=round(p["ctx"], 3),
+                    types=p["types"],
+                    why="%s; name %.2f; description %.2f; types %s; keys %s; best pair %s.%s ~ %s.%s" % (
+                        ctx, p["name"], p["desc"], p["types"], p["keys"], p["ea"]["table"], p["ea"]["column"],
+                        p["eb"]["table"], p["eb"]["column"]))
+    cands = [make(p, "auto") for p in auto]
+    n_a, n_b = Counter(), Counter()
+    sug = []
+    for p in rest:  # best first; at most 3 suggestions per A term and 2 per B term
+        if n_a[p["ta"]] < 3 and n_b[p["tb"]] < 2:
+            n_a[p["ta"]] += 1
+            n_b[p["tb"]] += 1
+            sug.append(make(p, "suggested"))
+    cands += sug
+    for m in matches:
+        m.update(name=1.0, desc=0.0, table=0.0, types="agree",
+                 why="same normalised name in the same concept")
     known = {m["match_id"] for m in matches} | {m["match_id"] for m in cands}
-    live = [m for m in cands if decisions.get(m["match_id"], ("", ""))[0] != "rejected"]  # rejected: never suggested again
-    chosen = live[:SUGGEST_CAP] + [m for m in live[SUGGEST_CAP:] if decisions.get(m["match_id"], ("", ""))[0] == "confirmed"]
+    drec = lambda m: decisions.get(m["match_id"], ("", ""))[0]
+    live = [m for m in cands if drec(m) != "rejected"]  # rejected: never suggested or linked again
+    chosen = [m for m in live if m["method"] == "auto"]
+    sl = [m for m in live if m["method"] == "suggested"]
+    chosen += sl[:SUGGEST_CAP] + [m for m in sl[SUGGEST_CAP:] if drec(m) == "confirmed"]
     matches += chosen
     for m in matches:
         m["example_a"], m["example_b"] = examples(m["ta"], "A"), examples(m["tb"], "B")
@@ -382,10 +638,10 @@ def main():
         print("WARNING: %d decision(s) in review/decisions.csv match nothing in this build: %s" % (len(stale), ", ".join(stale)))
     with open(ROOT / "matches.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["match_id", "concept", "term_a", "term_b", "example_a", "example_b", "score", "method", "decision"])
+        w.writerow(["match_id", "concept", "term_a", "term_b", "example_a", "example_b", "score", "method", "decision", "why"])
         for m in matches:
             w.writerow([m["match_id"], m["concept"], m["term_a"], m["term_b"], m["example_a"], m["example_b"],
-                        "%.3f" % m["score"], m["method"], m["decision"]])
+                        "%.3f" % m["score"], m["method"], m["decision"], m["why"]])
 
     # --- apply decisions: confirmed suggestions join two terms; rejected exact matches split one ---
     parent, split = {}, set()
@@ -396,12 +652,16 @@ def main():
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
+    def is_linked(m):
+        return m["decision"] == "confirmed" or (m["method"] == "auto" and m["decision"] != "rejected")
     for m in matches:
-        if m["method"] == "suggested" and m["decision"] == "confirmed":
-            parent[find(m["tb"])] = find(m["ta"])
-        elif m["method"] == "exact" and m["decision"] == "rejected":
+        if m["method"] in ("suggested", "auto"):
+            if is_linked(m):
+                parent[find(m["tb"])] = find(m["ta"])
+        elif m["decision"] == "rejected":
             split.add(m["ta"])
-    confirmed_roots = {find(m["ta"]) for m in matches if m["method"] == "suggested" and m["decision"] == "confirmed"}
+    confirmed_roots = {find(m["ta"]) for m in matches if m["method"] != "exact" and m["decision"] == "confirmed"}
+    auto_roots = {find(m["ta"]) for m in matches if m["method"] == "auto" and is_linked(m)}
     eg = defaultdict(list)
     for e in elements:
         root = find(e["term_id"])
@@ -412,7 +672,12 @@ def main():
         b = tbase[root]
         apps = sorted({e["app"] for e in els})
         if len(apps) == 2:
-            method, conf = ("confirmed by reviewer", "high") if root in confirmed_roots else (b["method"], b["confidence"])
+            if root in confirmed_roots:
+                method, conf = "confirmed by reviewer", "high"
+            elif root in auto_roots:
+                method, conf = "auto-linked", "high"
+            else:
+                method, conf = b["method"], b["confidence"]
         else:
             method, conf = "none", ""
         best = max((e for e in els if e["status"] == "Defined"), key=lambda e: len(e["description"]), default=None)
@@ -459,13 +724,15 @@ def main():
     cnt = Counter(t["method"] for t in eff)
     linked = sum(1 for t in eff if len(t["apps"]) == 2)
     counts = dict(applications=2, tables=len(tables), elements=len(elements), terms=len(eff),
-                  linked_terms=linked, exact=cnt["exact"], fuzzy=cnt["fuzzy"],
+                  linked_terms=linked, exact=cnt["exact"], auto=cnt["auto-linked"],
                   confirmed=cnt["confirmed by reviewer"], per_app=per_app)
     data = dict(
         meta=dict(generated=datetime.date.today().isoformat(), counts=counts, mock_basis=MOCK_BASIS, carried=carried),
         matches=[dict(id=m["match_id"], concept=m["concept"], term_a=m["term_a"], term_b=m["term_b"], ta=m["ta"],
                       tb=m["tb"], ex_a=m["example_a"], ex_b=m["example_b"], score=m["score"], method=m["method"],
-                      decision=m["decision"], on=m["decided_on"]) for m in matches],
+                      decision=m["decision"], on=m["decided_on"], why=m["why"], name=m["name"], desc=m["desc"],
+                      table=m["table"], types=m["types"]) for m in matches],
+        table_matches=[r for r in tmatch if r["score"] >= TABLE_MATCH_MIN],
         apps=APPS, concepts=CONCEPTS, flows=[dict(source_app=s, target_app=t, concept=c, basis=MOCK_BASIS) for s, t, c in FLOWS],
         tables=sorted(tables.values(), key=lambda t: (t["app"], t["table"])),
         terms=[dict(id=t["term_id"], term=t["term"], concept=t["concept"], definition=t["definition"],
@@ -493,14 +760,15 @@ def main():
     print("tables: %d (A %d, B %d)" % (counts["tables"], per_app["A"]["tables"], per_app["B"]["tables"]))
     print("elements: %d (A %d, B %d)" % (counts["elements"], per_app["A"]["elements"], per_app["B"]["elements"]))
     print("terms: %d" % counts["terms"])
-    print("terms found in both applications: %d (exact %d, similar %d, confirmed by reviewer %d)"
-          % (linked, cnt["exact"], cnt["fuzzy"], cnt["confirmed by reviewer"]))
+    print("terms found in both applications: %d (exact %d, auto-linked %d, confirmed by reviewer %d)"
+          % (linked, cnt["exact"], cnt["auto-linked"], cnt["confirmed by reviewer"]))
     n_ex = sum(1 for m in matches if m["method"] == "exact")
+    n_au = sum(1 for m in matches if m["method"] == "auto")
     n_su = sum(1 for m in matches if m["method"] == "suggested")
     n_c = sum(1 for m in matches if m["decision"] == "confirmed")
     n_r = sum(1 for m in matches if m["decision"] == "rejected")
-    print("matches listed: exact %d, suggested %d | confirmed %d, rejected %d, waiting %d | rejected and dropped %d"
-          % (n_ex, n_su, n_c, n_r, len(matches) - n_c - n_r, len(carried)))
+    print("matches listed: exact %d, auto-linked %d, suggested %d | confirmed %d, rejected %d, waiting %d | rejected and dropped %d"
+          % (n_ex, n_au, n_su, n_c, n_r, len(matches) - n_c - n_r, len(carried)))
     for a in APPS:
         p = per_app[a["id"]]
         print("definition status %s: Defined %d, Inadequate %d, Missing %d"

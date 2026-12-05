@@ -1,147 +1,56 @@
-match_id,concept,term_a,term_b,example_a,example_b,score,method,decision
-M19f96c04,Customer,account id,account id,Company360.accountId; CompanyOnboarding.accountId,m_pocket_accounts_mapping.account_id; m_share_account_dividend_details.account_id,1.000,exact,
-Mb8532bcf,Customer,customer id,customer id,ContactOnboardingFromProspect.contactId; CustomerJourney.contactId,client_device_registration.client_id; m_client_address.client_id (+9 more),1.000,exact,
-M8c1ff84e,Customer,date of birth,date of birth,KYC.dateOfBirth,m_client.date_of_birth; m_family_members.date_of_birth,1.000,exact,
-M5448a1ad,Customer,first name,first name,KYC.firstName,m_client.firstname; m_family_members.firstname,1.000,exact,
-M098573e9,Customer,last name,last name,KYC.lastName,m_client.lastname; m_family_members.lastname,1.000,exact,
-Me432a990,Customer,middle name,middle name,KYC.middleName,m_client.middlename; m_family_members.middlename,1.000,exact,
-Md2ef6183,Customer,phone number,phone number,KYC.mobileNumber; KYC.phoneNumber,m_client.mobile_no; m_family_members.mobile_number,1.000,exact,
-M9663c1ca,Collateral,collateral id,collateral id,Collateral.collateralId,m_client_collateral_management.collateral_id,1.000,exact,
-M68b4759e,Collateral,description,description,Collateral.description,m_loan_collateral.description,1.000,exact,
-M2154262d,Collateral,name,name,Collateral.name,m_collateral_management.name,1.000,exact,
-Mb9b0bf5d,Product,overdraft limit,overdraft limit,FinancialProduct.overdraftLimit,m_savings_product.overdraft_limit,1.000,exact,
-Mf62aba78,Product,principal amount,principal amount,FinancialProduct.principalAmount,m_product_loan.principal_amount,1.000,exact,
-M2606f22b,Product,product id,product id,FinancialProduct.productId,m_product_loan_recalculation_details.product_id; m_product_mix.product_id (+2 more),1.000,exact,
-Mf433c766,Deposit account,account id,account id,BusinessCheckingAccount.accountId; CommercialDeposit.accountId,m_savings_officer_assignment_history.account_id,1.000,exact,
-Mc3e65ee8,Deposit account,customer id,customer id,CertificateOfDeposit.contactId,m_savings_account.client_id,1.000,exact,
-M0b8b644b,Deposit account,name,name,BusinessCheckingAccount.name; CertificateOfDeposit.name (+1 more),m_savings_account_interest_rate_chart.name,1.000,exact,
-M686725d8,Organisation,phone number,phone number,Branch.telephoneNo,m_staff.mobile_no,1.000,exact,
-Me9578a9d,Customer,customer type code,customer type cv id,Contact.customerTypeCode,m_client.client_type_cv_id,0.865,suggested,
-M29504ffb,Product,loan start date,start date,FinancialProduct.loanStartDate,m_product_loan.start_date; m_share_product.start_date,0.800,suggested,
-Madee042e,Product,outstanding principal amount,min principal amount,FinancialProduct.outstandingPrincipalAmount,m_product_loan.min_principal_amount,0.792,suggested,
-M3cde4725,Customer,direct deposit,parent deposit,Contact.directDeposit,gsim_accounts.parent_deposit,0.786,suggested,
-Mca2dc430,Product,principal amount base,max principal amount,FinancialProduct.principalAmountBase,m_product_loan.max_principal_amount,0.780,suggested,
-M6a552626,Product,principal amount base,min principal amount,FinancialProduct.principalAmountBase,m_product_loan.min_principal_amount,0.780,suggested,
-M1f10384d,Customer,additional nationality,additional information,KYC.additionalNationality,oauth_client_details.additional_information,0.773,suggested,
-M797105ab,Customer,default charge account id,default savings account,Contact.defaultChargeAccountId,m_client.default_savings_account,0.750,suggested,
-Me27bbbba,Product,outstanding principal amount,max principal amount,FinancialProduct.outstandingPrincipalAmount,m_product_loan.max_principal_amount,0.750,suggested,
-Md21f710a,Product,product family id,product loan id,FinancialProduct.productFamilyId,m_product_loan_rate.product_loan_id,0.750,suggested,
-Mc2ccb110,Product,total arrear,total shares,FinancialProduct.totalArrear,m_share_product.total_shares,0.750,suggested,
-Mfc6d2065,Collateral,financial product id,loan product id,Collateral.financialProductId,m_product_loan_guarantee_details.loan_product_id,0.743,suggested,
-M98129198,Product,financial product id,loan product id,FinancialProduct.financialProductId,m_product_loan_configurable_attributes.loan_product_id; m_product_loan_floating_rates.loan_product_id (+1 more),0.743,suggested,
-Mf955bf34,Product,interest rate,interest rate chart id,FinancialProduct.interestRate,m_deposit_product_interest_rate_chart.interest_rate_chart_id,0.743,suggested,
-M9e59bb1d,Product,mode of payment,number of repayments,FinancialProduct.modeOfPayment,m_product_loan.number_of_repayments,0.743,suggested,
-M636db337,Customer,id number,incorp number,KYC.IDNumber,m_client_non_person.incorp_no,0.727,suggested,
-M74a2c21a,Product,interest amount,min deposit amount,FinancialProduct.interestAmount,m_deposit_product_term_and_preclosure.min_deposit_amount,0.727,suggested,
-Mdc08abc4,Product,rate,rate id,FinancialProduct.rate,m_product_loan_rate.rate_id,0.727,suggested,
-M3120ee5e,Product,outstanding principal amount base,min principal amount,FinancialProduct.outstandingPrincipalAmountBase,m_product_loan.min_principal_amount,0.717,suggested,
-Mc512b363,Product,opening date,end date,FinancialProduct.openingDate,m_share_product.end_date,0.700,suggested,
-M88d71b69,Product,overdue date,end date,FinancialProduct.overdueDate,m_share_product.end_date,0.700,suggested,
-M4a5da75c,Customer,country of birth,country id,KYC.countryOfBirth,m_address.country_id,0.692,suggested,
-M55c28423,Product,total arrear base,total shares,FinancialProduct.totalArrearBase,m_share_product.total_shares,0.690,suggested,
-Mb6ac511c,Product,installment amount,capital amount,FinancialProduct.installmentAmount,m_share_product.capital_amount,0.688,suggested,
-M51f25a14,Product,interest amount,interest method enum,FinancialProduct.interestAmount,m_product_loan.interest_method_enum; m_product_loan_configurable_attributes.interest_method_enum,0.686,suggested,
-M3a367686,Product,financial product id,savings product id,FinancialProduct.financialProductId,m_deposit_product_recurring_detail.savings_product_id; m_deposit_product_term_and_preclosure.savings_product_id,0.684,suggested,
-M5a232977,Product,number of installments paid,number of repayments,FinancialProduct.numberOfInstallmentsPaid,m_product_loan.number_of_repayments,0.681,suggested,
-M33392eaf,Product,installment amount base,instalment amount in multiples of,FinancialProduct.installmentAmountBase,m_product_loan.instalment_amount_in_multiples_of,0.679,suggested,
-Md11f2ce7,Product,outstanding principal amount base,max principal amount,FinancialProduct.outstandingPrincipalAmountBase,m_product_loan.max_principal_amount,0.679,suggested,
-M59e3f6ba,Customer,birth date,submitted date,Contact.birthDate,m_share_account.submitted_date,0.667,suggested,
-Mdb5b76f7,Customer,churn score,currency code,Contact.churnScore,m_share_account.currency_code,0.667,suggested,
-Mab1f863a,Customer,country of residence,country id,KYC.countryOfResidence,m_address.country_id,0.667,suggested,
-M0eb51661,Customer,id type,address type id,Contact.IDType; KYC.IDType,m_client_address.address_type_id,0.667,suggested,
-M695d6184,Customer,id type,document type id,Contact.IDType; KYC.IDType,m_client_identifier.document_type_id,0.667,suggested,
-M4ef1f45f,Customer,kyc country,country id,KYC.KYCCountry,m_address.country_id,0.667,suggested,
-M41b93a40,Customer,lead id,level id,CompanyOnboarding.leadId; ContactOnboardingFromProspect.leadId,m_group.level_id,0.667,suggested,
-Ma83e104c,Loan,account id,account number,CommercialLoan.accountId,m_loan.account_no,0.667,suggested,
-Mac9ec3ba,Organisation,bank name,last name,Bank.bankName,m_appuser.lastname; m_staff.lastname,0.667,suggested,
-Mf8e8d1b7,Organisation,state,start date,Bank.state; Branch.state,m_staff_assignment_history.start_date,0.667,suggested,
-Mebd7d08b,Product,initial deposit base,min deposit term,FinancialProduct.initialDepositBase,m_deposit_product_term_and_preclosure.min_deposit_term,0.667,suggested,
-Mcb2fa0a2,Product,installment amount,instalment amount in multiples of,FinancialProduct.installmentAmount,m_product_loan.instalment_amount_in_multiples_of,0.667,suggested,
-M47c67d34,Product,interest rate,interest method enum,FinancialProduct.interestRate,m_product_loan.interest_method_enum; m_product_loan_configurable_attributes.interest_method_enum,0.667,suggested,
-Mba16d66b,Product,interest rate,interest rate differential,FinancialProduct.interestRate,m_product_loan_floating_rates.interest_rate_differential,0.667,suggested,
-Mff0fb95a,Product,last payment date,start date,FinancialProduct.lastPaymentDate,m_product_loan.start_date; m_share_product.start_date,0.667,suggested,
-Md95d2435,Product,mode of payment,max number of repayments,FinancialProduct.modeOfPayment,m_product_loan.max_number_of_repayments,0.667,suggested,
-Mdc909191,Product,mode of payment,min number of repayments,FinancialProduct.modeOfPayment,m_product_loan.min_number_of_repayments,0.667,suggested,
-M6e39be04,Product,outstanding total amount base,max outstanding loan balance,FinancialProduct.outstandingTotalAmountBase,m_product_loan.max_outstanding_loan_balance,0.667,suggested,
-Mb96d4d43,Product,outstanding total amount,max outstanding loan balance,FinancialProduct.outstandingTotalAmount,m_product_loan.max_outstanding_loan_balance,0.654,suggested,
-Ma5937ab9,Product,initial deposit source,min deposit amount,FinancialProduct.initialDepositSource,m_deposit_product_term_and_preclosure.min_deposit_amount,0.650,suggested,
-M0e3d2ecf,Product,uncleared balance,min required balance,FinancialProduct.unclearedBalance,m_savings_product.min_required_balance,0.649,suggested,
-M856d02e4,Customer,customer type code,document type id,Contact.customerTypeCode,m_client_identifier.document_type_id,0.647,suggested,
-M7819f570,Customer,country of birth,county district,KYC.countryOfBirth,m_address.county_district,0.645,suggested,
-M6d9ae797,Customer,employment status,loan status id,Contact.employmentStatus,glim_accounts.loan_status_id,0.645,suggested,
-M7907c96e,Product,initial deposit,min deposit term,FinancialProduct.initialDeposit,m_deposit_product_term_and_preclosure.min_deposit_term,0.645,suggested,
-M95f3f7f9,Customer,total deposits,parent deposit,Account.totalDeposits; Contact.totalDeposits,gsim_accounts.parent_deposit,0.643,suggested,
-Mbe992401,Product,disbursement date,sync expected with disbursement date,FinancialProduct.disbursementDate,m_product_loan.sync_expected_with_disbursement_date,0.642,suggested,
-Mb3a65702,Product,joint type,accounting type,FinancialProduct.jointType,m_product_loan.accounting_type; m_savings_product.accounting_type (+1 more),0.640,suggested,
-M752cf01f,Product,loan start date,close date,FinancialProduct.loanStartDate,m_product_loan.close_date,0.640,suggested,
-M0efc02d5,Product,opening date,close date,FinancialProduct.openingDate,m_product_loan.close_date,0.636,suggested,
-M9242a95e,Product,overdue date,close date,FinancialProduct.overdueDate,m_product_loan.close_date,0.636,suggested,
-M4f098aa0,Product,total interest paid,grace on interest periods,FinancialProduct.totalInterestPaid,m_product_loan.grace_on_interest_periods,0.636,suggested,
-M1ec37f61,Product,financial product id,restricted product id,FinancialProduct.financialProductId,m_product_mix.restricted_product_id,0.634,suggested,
-M003cf652,Product,interest rate,annual nominal interest rate,FinancialProduct.interestRate,m_product_loan.annual_nominal_interest_rate,0.634,suggested,
-M3b99696b,Product,interest rate,nominal annual interest rate,FinancialProduct.interestRate,m_savings_product.nominal_annual_interest_rate,0.634,suggested,
-Mab706a0b,Loan,account id,parent id,CommercialLoan.accountId,m_loan_term_variations.parent_id,0.632,suggested,
-M4e4097bf,Product,financial product id,deposit product id,FinancialProduct.financialProductId,m_deposit_product_interest_rate_chart.deposit_product_id,0.632,suggested,
-M33f1fa58,Product,initial deposit base,min deposit amount,FinancialProduct.initialDepositBase,m_deposit_product_term_and_preclosure.min_deposit_amount,0.632,suggested,
-M92f68a90,Product,initial deposit source,min deposit term,FinancialProduct.initialDepositSource,m_deposit_product_term_and_preclosure.min_deposit_term,0.632,suggested,
-Mf814addf,Product,interest amount base,min deposit amount,FinancialProduct.interestAmountBase,m_deposit_product_term_and_preclosure.min_deposit_amount,0.632,suggested,
-M3960c144,Product,loan type,param type,FinancialProduct.loanType,m_product_loan_variations_borrower_cycle.param_type,0.632,suggested,
-M82b77313,Product,outstanding total amount,capital amount,FinancialProduct.outstandingTotalAmount,m_share_product.capital_amount,0.632,suggested,
-M03006450,Product,average balance,min required balance,FinancialProduct.averageBalance,m_savings_product.min_required_balance,0.629,suggested,
-Mac45ed0d,Product,principal amount base,capital amount,FinancialProduct.principalAmountBase,m_share_product.capital_amount,0.629,suggested,
-Ma00dd829,Product,number of installments paid,max number of repayments,FinancialProduct.numberOfInstallmentsPaid,m_product_loan.max_number_of_repayments,0.627,suggested,
-M81e43212,Product,number of installments paid,min number of repayments,FinancialProduct.numberOfInstallmentsPaid,m_product_loan.min_number_of_repayments,0.627,suggested,
-M3c2cbb2b,Product,total interest paid,nominal interest rate per period,FinancialProduct.totalInterestPaid,m_product_loan.nominal_interest_rate_per_period,0.627,suggested,
-Mae92b2da,Loan,account id,amount,CommercialLoan.accountId,m_loan_interest_recalculation_additional_details.amount,0.625,suggested,
-M789b8563,Organisation,bank id,parent id,Bank.bankId; Branch.bankId,m_office.parent_id,0.625,suggested,
-M6aa898b4,Product,branch id,rate id,FinancialProduct.branchId,m_product_loan_rate.rate_id,0.625,suggested,
-Mef1852d7,Product,initial deposit base,in multiples of deposit term,FinancialProduct.initialDepositBase,m_deposit_product_term_and_preclosure.in_multiples_of_deposit_term,0.625,suggested,
-Mb406a574,Product,overdue date,overdue days for npa,FinancialProduct.overdueDate,m_product_loan.overdue_days_for_npa,0.625,suggested,
-M2fe08d47,Product,product family id,loan product id,FinancialProduct.productFamilyId,m_product_loan_configurable_attributes.loan_product_id; m_product_loan_floating_rates.loan_product_id (+1 more),0.625,suggested,
-M087f7135,Product,capital arrears,capital amount,FinancialProduct.capitalArrears,m_share_product.capital_amount,0.621,suggested,
-Mbe1c1ccc,Product,interest amount,capital amount,FinancialProduct.interestAmount,m_share_product.capital_amount,0.621,suggested,
-M3a342ab8,Product,interest amount,deposit amount,FinancialProduct.interestAmount,m_deposit_product_term_and_preclosure.deposit_amount,0.621,suggested,
-Mb990eb6d,Product,overdraft rate,allow overdraft,FinancialProduct.overdraftRate,m_savings_product.allow_overdraft,0.621,suggested,
-M095fef3c,Product,interest arrears,interest rate differential,FinancialProduct.interestArrears,m_product_loan_floating_rates.interest_rate_differential,0.619,suggested,
-Meace5768,Customer,business license expiry date,main business line cv id,KYC.businessLicenseExpiryDate,m_client_non_person.main_business_line_cv_id,0.615,suggested,
-Mf24c578b,Customer,churn score,customer secret,Contact.churnScore,oauth_client_details.client_secret,0.615,suggested,
-M7aba533f,Customer,name,full name,Company360.name; CompanyOnboarding.name (+3 more),m_client.fullname,0.615,suggested,
-M63af5b7f,Customer,residency status,sub status,Contact.residencyStatus,m_client.sub_status,0.615,suggested,
-M47c6231c,Customer,review frequency,lockin period frequency,KYC.reviewFrequency,m_share_account.lockin_period_frequency,0.615,suggested,
-M33f62720,Customer,risk rating,registration id,Account.riskRating,client_device_registration.registration_id,0.615,suggested,
-Mca87c6d3,Organisation,bank name,name,Bank.bankName,m_fund.name; m_office.name,0.615,suggested,
-M1efc9f2a,Product,debt type,deposit type enum,FinancialProduct.debtType,m_savings_product.deposit_type_enum,0.615,suggested,
-Maa4024b8,Product,installment amount,withdrawal fee amount,FinancialProduct.installmentAmount,m_savings_product.withdrawal_fee_amount,0.615,suggested,
-M030a4a2c,Product,overdue installment amount,allow variabe installments,FinancialProduct.overdueInstallmentAmount,m_product_loan.allow_variabe_installments,0.615,suggested,
-Md031998a,Product,rate,from date,FinancialProduct.rate,m_share_product_market_price.from_date,0.615,suggested,
-M4c4ca397,Product,total interest paid base,grace on interest periods,FinancialProduct.totalInterestPaidBase,m_product_loan.grace_on_interest_periods,0.612,suggested,
-M59d51a4f,Product,initial deposit base,max deposit term,FinancialProduct.initialDepositBase,m_deposit_product_term_and_preclosure.max_deposit_term,0.611,suggested,
-Md8b0fff2,Product,installment amount,min deposit amount,FinancialProduct.installmentAmount,m_deposit_product_term_and_preclosure.min_deposit_amount,0.611,suggested,
-M2ab456ad,Product,interest amount,withdrawal fee amount,FinancialProduct.interestAmount,m_savings_product.withdrawal_fee_amount,0.611,suggested,
-Ma2adca6b,Customer,birth date,rejected date,Contact.birthDate,m_share_account.rejected_date,0.609,suggested,
-M39b424e8,Customer,id number,account number,KYC.IDNumber,glim_accounts.account_number; gsim_accounts.account_number (+4 more),0.609,suggested,
-M7c6efd9c,Customer,kyc country,account type,KYC.KYCCountry,m_pocket_accounts_mapping.account_type,0.609,suggested,
-Mcf30b821,Product,maturity date,start date,FinancialProduct.maturityDate,m_product_loan.start_date; m_share_product.start_date,0.609,suggested,
-M1ad433d5,Product,total interest paid,grace interest free periods,FinancialProduct.totalInterestPaid,m_product_loan.grace_interest_free_periods,0.609,suggested,
-M4d1eae3a,Customer,customer type code,customer secret,Contact.customerTypeCode,oauth_client_details.client_secret,0.606,suggested,
-M80ebd6ad,Customer,residency status,savings status id,Contact.residencyStatus,gsim_accounts.savings_status_id,0.606,suggested,
-Mea636c0a,Product,initial deposit,min deposit amount,FinancialProduct.initialDeposit,m_deposit_product_term_and_preclosure.min_deposit_amount,0.606,suggested,
-Mdb235a2c,Product,next payment amount,deposit amount,FinancialProduct.nextPaymentAmount,m_deposit_product_term_and_preclosure.deposit_amount,0.606,suggested,
-M8cf159d0,Customer,default charge account id,savings account id,Contact.defaultChargeAccountId,m_portfolio_account_associations.savings_account_id; m_share_account.savings_account_id,0.605,suggested,
-M64ed9912,Product,initial deposit,in multiples of deposit term,FinancialProduct.initialDeposit,m_deposit_product_term_and_preclosure.in_multiples_of_deposit_term,0.605,suggested,
-Mefa3513e,Product,interest arrears,grace interest free periods,FinancialProduct.interestArrears,m_product_loan.grace_interest_free_periods,0.605,suggested,
-Md51b4b6a,Product,interest rate,interest recalculation enabled,FinancialProduct.interestRate,m_product_loan.interest_recalculation_enabled,0.605,suggested,
-M911d4561,Customer,default charge account id,loan account id,Contact.defaultChargeAccountId,m_portfolio_account_associations.loan_account_id,0.600,suggested,
-M8e50d400,Customer,delinquency score,currency code,Contact.delinquencyScore,m_share_account.currency_code,0.600,suggested,
-Mce82084d,Customer,enrollment branch id,role cv id,Account.enrollmentBranchId; Contact.enrollmentBranchId,m_group_roles.role_cv_id,0.600,suggested,
-M315343e1,Customer,lead id,closed userid,CompanyOnboarding.leadId; ContactOnboardingFromProspect.leadId,m_share_account.closed_userid,0.600,suggested,
-Mc33caaca,Customer,risk rating,is active,Account.riskRating,m_client_address.is_active; m_portfolio_account_associations.is_active,0.600,suggested,
-M27e4758d,Organisation,branch name,last name,Branch.branchName,m_appuser.lastname; m_staff.lastname,0.600,suggested,
-M8479383e,Product,blocked amount,amount,FinancialProduct.blockedAmount,m_share_product_dividend_pay_out.amount,0.600,suggested,
-M9c5e1121,Product,disbursed amount,deposit amount,FinancialProduct.disbursedAmount,m_deposit_product_term_and_preclosure.deposit_amount,0.600,suggested,
-Ma592d1ef,Product,initial deposit source,in multiples of deposit term,FinancialProduct.initialDepositSource,m_deposit_product_term_and_preclosure.in_multiples_of_deposit_term,0.600,suggested,
-Mdb84dc8e,Product,initial deposit source,max deposit amount,FinancialProduct.initialDepositSource,m_deposit_product_term_and_preclosure.max_deposit_amount,0.600,suggested,
-Ma653819c,Product,interest amount base,interest method enum,FinancialProduct.interestAmountBase,m_product_loan.interest_method_enum; m_product_loan_configurable_attributes.interest_method_enum,0.600,suggested,
-Mc941c268,Product,interest amount base,interest recalculation enabled,FinancialProduct.interestAmountBase,m_product_loan.interest_recalculation_enabled,0.600,suggested,
-M3c1e6a00,Product,loan start date,loan product id,FinancialProduct.loanStartDate,m_product_loan_configurable_attributes.loan_product_id; m_product_loan_floating_rates.loan_product_id (+1 more),0.600,suggested,
-Mcd1262b6,Product,number,name,FinancialProduct.number,m_product_loan.name; m_savings_product.name (+1 more),0.600,suggested,
+match_id,concept,term_a,term_b,example_a,example_b,score,method,decision,why
+M19f96c04,Customer,account id,account id,Company360.accountId; CompanyOnboarding.accountId,m_pocket_accounts_mapping.account_id; m_share_account_dividend_details.account_id,1.000,exact,,same normalised name in the same concept
+Mb8532bcf,Customer,customer id,customer id,ContactOnboardingFromProspect.contactId; CustomerJourney.contactId,client_device_registration.client_id; m_client_address.client_id (+9 more),1.000,exact,,same normalised name in the same concept
+M8c1ff84e,Customer,date of birth,date of birth,KYC.dateOfBirth,m_client.date_of_birth; m_family_members.date_of_birth,1.000,exact,,same normalised name in the same concept
+M5448a1ad,Customer,first name,first name,KYC.firstName,m_client.firstname; m_family_members.firstname,1.000,exact,,same normalised name in the same concept
+M098573e9,Customer,last name,last name,KYC.lastName,m_client.lastname; m_family_members.lastname,1.000,exact,,same normalised name in the same concept
+Me432a990,Customer,middle name,middle name,KYC.middleName,m_client.middlename; m_family_members.middlename,1.000,exact,,same normalised name in the same concept
+Md2ef6183,Customer,phone number,phone number,KYC.mobileNumber; KYC.phoneNumber,m_client.mobile_no; m_family_members.mobile_number,1.000,exact,,same normalised name in the same concept
+M9663c1ca,Collateral,collateral id,collateral id,Collateral.collateralId,m_client_collateral_management.collateral_id,1.000,exact,,same normalised name in the same concept
+M68b4759e,Collateral,description,description,Collateral.description,m_loan_collateral.description,1.000,exact,,same normalised name in the same concept
+M2154262d,Collateral,name,name,Collateral.name,m_collateral_management.name,1.000,exact,,same normalised name in the same concept
+Mb9b0bf5d,Product,overdraft limit,overdraft limit,FinancialProduct.overdraftLimit,m_savings_product.overdraft_limit,1.000,exact,,same normalised name in the same concept
+Mf62aba78,Product,principal amount,principal amount,FinancialProduct.principalAmount,m_product_loan.principal_amount,1.000,exact,,same normalised name in the same concept
+M2606f22b,Product,product id,product id,FinancialProduct.productId,m_product_loan_recalculation_details.product_id; m_product_mix.product_id (+2 more),1.000,exact,,same normalised name in the same concept
+Mf433c766,Deposit account,account id,account id,BusinessCheckingAccount.accountId; CommercialDeposit.accountId,m_savings_officer_assignment_history.account_id,1.000,exact,,same normalised name in the same concept
+Mc3e65ee8,Deposit account,customer id,customer id,CertificateOfDeposit.contactId,m_savings_account.client_id,1.000,exact,,same normalised name in the same concept
+M0b8b644b,Deposit account,name,name,BusinessCheckingAccount.name; CertificateOfDeposit.name (+1 more),m_savings_account_interest_rate_chart.name,1.000,exact,,same normalised name in the same concept
+M686725d8,Organisation,phone number,phone number,Branch.telephoneNo,m_staff.mobile_no,1.000,exact,,same normalised name in the same concept
+Ma3a29d7e,Organisation,branch id,id (m_office),Branch.branchId,m_office.id,0.900,auto,,same table pair (Branch / m_office); name 1.00; description 1.00; types agree; keys agree; best pair Branch.branchId ~ m_office.id
+M05ff303e,Organisation,branch name,name (m_office),Branch.branchName,m_office.name,0.887,auto,,same table pair (Branch / m_office); name 1.00; description 0.95; types agree; keys agree; best pair Branch.branchName ~ m_office.name
+M72495aca,Collateral,collateral value,value (m_loan_collateral),Collateral.collateralValue,m_loan_collateral.value,0.838,auto,,same table pair (Collateral / m_loan_collateral); name 1.00; description 0.52; types agree; keys agree; best pair Collateral.collateralValue ~ m_loan_collateral.value
+M2449c5b5,Collateral,collateral type,type cv id,Collateral.collateralType,m_loan_collateral.type_cv_id,0.740,auto,,same table pair (Collateral / m_loan_collateral); name 0.73; description 0.67; types agree; keys agree; best pair Collateral.collateralType ~ m_loan_collateral.type_cv_id
+M2740d8a2,Organisation,branch id,office id,Branch.branchId,m_appuser.office_id; m_holiday_office.office_id (+1 more),0.875,suggested,,same table pair (Branch / m_holiday_office); name 1.00; description 1.00; types agree; keys agree; best pair Branch.branchId ~ m_holiday_office.office_id
+M29504ffb,Product,loan start date,start date,FinancialProduct.loanStartDate,m_product_loan.start_date; m_share_product.start_date,0.725,suggested,,same table pair (FinancialProduct / m_share_product); name 0.80; description 0.80; types agree; keys agree; best pair FinancialProduct.loanStartDate ~ m_share_product.start_date
+M518fbfcc,Customer,enrollment branch id,office id,Account.enrollmentBranchId; Contact.enrollmentBranchId,m_client.office_id; m_group.office_id,0.720,suggested,,same table pair (Contact / m_client); name 0.67; description 1.00; types agree; keys agree; best pair Contact.enrollmentBranchId ~ m_client.office_id
+M2e3c7a93,Customer,preferred branch id,office id,Contact.preferredBranchId,m_client.office_id; m_group.office_id,0.720,suggested,,same table pair (Contact / m_client); name 0.67; description 1.00; types agree; keys agree; best pair Contact.preferredBranchId ~ m_client.office_id
+Md7a94766,Customer,id type (KYC),customer type cv id,KYC.IDType,m_client.client_type_cv_id,0.676,suggested,,same table pair (KYC / m_client); name 0.80; description 0.70; types agree; keys agree; best pair KYC.IDType ~ m_client.client_type_cv_id
+Mb4e825ab,Customer,id type (Contact),customer type cv id,Contact.IDType,m_client.client_type_cv_id,0.675,suggested,,same table pair (Contact / m_client); name 0.80; description 0.56; types agree; keys agree; best pair Contact.IDType ~ m_client.client_type_cv_id
+Me2064677,Collateral,collateral type,type enum,Collateral.collateralType,m_guarantor.type_enum,0.668,suggested,,tables not matched; name 1.00; description 0.67; types agree; keys agree; best pair Collateral.collateralType ~ m_guarantor.type_enum
+Md1d63d8b,Customer,preferred branch id,transfer to office id,Contact.preferredBranchId,m_client.transfer_to_office_id,0.665,suggested,,same table pair (Contact / m_client); name 0.76; description 0.60; types agree; keys agree; best pair Contact.preferredBranchId ~ m_client.transfer_to_office_id
+M13f62a68,Customer,id type (Contact),address type id,Contact.IDType,m_client_address.address_type_id,0.649,suggested,,same table pair (Contact / m_client_address); name 0.80; description 0.45; types agree; keys agree; best pair Contact.IDType ~ m_client_address.address_type_id
+M95f3f7f9,Customer,total deposits,parent deposit,Account.totalDeposits; Contact.totalDeposits,gsim_accounts.parent_deposit,0.640,suggested,,same table pair (Account / gsim_accounts); name 0.67; description 0.73; types agree; keys agree; best pair Account.totalDeposits ~ gsim_accounts.parent_deposit
+Ma83e104c,Loan,account id,account number,CommercialLoan.accountId,m_loan.account_no,0.636,suggested,,same table pair (CommercialLoan / m_loan); name 0.67; description 0.71; types agree; keys agree; best pair CommercialLoan.accountId ~ m_loan.account_no
+M1efc9f2a,Product,debt type,deposit type enum,FinancialProduct.debtType,m_savings_product.deposit_type_enum,0.632,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.76; description 0.47; types agree; keys agree; best pair FinancialProduct.debtType ~ m_savings_product.deposit_type_enum
+Mfc9a7719,Organisation,branch id,holiday id,Branch.branchId,m_holiday_office.holiday_id,0.625,suggested,,same table pair (Branch / m_holiday_office); name 1.00; description 0.00; types agree; keys agree; best pair Branch.branchId ~ m_holiday_office.holiday_id
+M087f7135,Product,capital arrears,capital amount,FinancialProduct.capitalArrears,m_share_product.capital_amount,0.624,suggested,,same table pair (FinancialProduct / m_share_product); name 0.64; description 0.71; types agree; keys agree; best pair FinancialProduct.capitalArrears ~ m_share_product.capital_amount
+Meeda7de3,Product,days past due,days to escheat,FinancialProduct.daysPastDue,m_savings_product.days_to_escheat,0.612,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.61; description 0.70; types agree; keys agree; best pair FinancialProduct.daysPastDue ~ m_savings_product.days_to_escheat
+M3b99696b,Product,interest rate,nominal annual interest rate,FinancialProduct.interestRate,m_savings_product.nominal_annual_interest_rate,0.607,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.63; description 0.63; types agree; keys agree; best pair FinancialProduct.interestRate ~ m_savings_product.nominal_annual_interest_rate
+M700a86fb,Customer,customer type code,address type id,Contact.customerTypeCode,m_client_address.address_type_id,0.607,suggested,,same table pair (Contact / m_client_address); name 0.75; description 0.38; types agree; keys agree; best pair Contact.customerTypeCode ~ m_client_address.address_type_id
+Mcb2fa0a2,Product,installment amount,instalment amount in multiples of,FinancialProduct.installmentAmount,m_product_loan.instalment_amount_in_multiples_of,0.607,suggested,,tables not matched; name 0.80; description 0.83; types agree; keys agree; best pair FinancialProduct.installmentAmount ~ m_product_loan.instalment_amount_in_multiples_of
+M06039546,Product,joint type,deposit type enum,FinancialProduct.jointType,m_savings_product.deposit_type_enum,0.604,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.73; description 0.43; types agree; keys agree; best pair FinancialProduct.jointType ~ m_savings_product.deposit_type_enum
+M0cdff5a9,Customer,kyc id,id (m_client),KYC.KYCId,m_client.id,0.600,suggested,,same table pair (KYC / m_client); name 1.00; description 0.00; types agree; keys agree; best pair KYC.KYCId ~ m_client.id
+Ma5ba81b2,Customer,kyc id,id (m_family_members),KYC.KYCId,m_family_members.id,0.600,suggested,,same table pair (KYC / m_family_members); name 1.00; description 0.00; types agree; keys agree; best pair KYC.KYCId ~ m_family_members.id
+Mb0d10810,Product,loan type,accounting type,FinancialProduct.loanType,m_product_loan.accounting_type; m_savings_product.accounting_type (+1 more),0.595,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.58; description 0.68; types agree; keys agree; best pair FinancialProduct.loanType ~ m_savings_product.accounting_type
+Mb3a65702,Product,joint type,accounting type,FinancialProduct.jointType,m_product_loan.accounting_type; m_savings_product.accounting_type (+1 more),0.595,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.64; description 0.57; types agree; keys agree; best pair FinancialProduct.jointType ~ m_savings_product.accounting_type
+M04c4f738,Customer,total loans,total approved shares,Account.totalLoans; Contact.totalLoans,m_share_account.total_approved_shares,0.592,suggested,,same table pair (Account / m_share_account); name 0.58; description 0.70; types agree; keys agree; best pair Account.totalLoans ~ m_share_account.total_approved_shares
+M2d85bbb8,Customer,employer id,staff id,Contact.employerId,m_client.staff_id; m_group.staff_id,0.591,suggested,,same table pair (Contact / m_client); name 0.91; description 0.00; types agree; keys agree; best pair Contact.employerId ~ m_client.staff_id
+M208e15f7,Customer,email,email address,KYC.email,m_client.email_address,0.590,suggested,,same table pair (KYC / m_client); name 0.56; description 0.85; types unknown; keys agree; best pair KYC.email ~ m_client.email_address
+Mc2ccb110,Product,total arrear,total shares,FinancialProduct.totalArrear,m_share_product.total_shares,0.579,suggested,,same table pair (FinancialProduct / m_share_product); name 0.59; description 0.64; types agree; keys agree; best pair FinancialProduct.totalArrear ~ m_share_product.total_shares
+M30fb6767,Product,overdraft rate,nominal annual interest rate overdraft,FinancialProduct.overdraftRate,m_savings_product.nominal_annual_interest_rate_overdraft,0.579,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.54; description 0.71; types agree; keys agree; best pair FinancialProduct.overdraftRate ~ m_savings_product.nominal_annual_interest_rate_overdraft
+M0e3d2ecf,Product,uncleared balance,min required balance,FinancialProduct.unclearedBalance,m_savings_product.min_required_balance,0.578,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.65; description 0.48; types agree; keys agree; best pair FinancialProduct.unclearedBalance ~ m_savings_product.min_required_balance
+M45560cea,Loan,account id,expense account,CommercialLoan.accountId,m_loanproduct_provisioning_entry.expense_account,0.570,suggested,,tables not matched; name 0.64; description 1.00; types agree; keys agree; best pair CommercialLoan.accountId ~ m_loanproduct_provisioning_entry.expense_account
+M4a203553,Product,projected interest amount,interest compounding period enum,FinancialProduct.projectedInterestAmount,m_savings_product.interest_compounding_period_enum,0.561,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.69; description 0.33; types agree; keys agree; best pair FinancialProduct.projectedInterestAmount ~ m_savings_product.interest_compounding_period_enum
+M14af2b8c,Product,days past due,days to dormancy,FinancialProduct.daysPastDue,m_savings_product.days_to_dormancy,0.558,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.50; description 0.70; types agree; keys agree; best pair FinancialProduct.daysPastDue ~ m_savings_product.days_to_dormancy
+M328bcbb9,Product,total interest paid,interest posting period enum,FinancialProduct.totalInterestPaid,m_savings_product.interest_posting_period_enum,0.555,suggested,,same table pair (FinancialProduct / m_savings_product); name 0.67; description 0.35; types agree; keys agree; best pair FinancialProduct.totalInterestPaid ~ m_savings_product.interest_posting_period_enum
+M9b3c18bc,Customer,id number (KYC),account number,KYC.IDNumber,glim_accounts.account_number; gsim_accounts.account_number (+4 more),0.554,suggested,,same table pair (KYC / m_client); name 0.61; description 0.60; types agree; keys agree; best pair KYC.IDNumber ~ m_client.account_no

@@ -1,0 +1,35 @@
+band,match_id,term_a,term_b,example_a,example_b,verdict,note
+auto,Ma3a29d7e,branch id,id (m_office),Branch.branchId,m_office.id,right,
+auto,M05ff303e,branch name,name (m_office),Branch.branchName,m_office.name,right,
+auto,M72495aca,collateral value,value (m_loan_collateral),Collateral.collateralValue,m_loan_collateral.value,right,
+auto,M2449c5b5,collateral type,type cv id,Collateral.collateralType,m_loan_collateral.type_cv_id,right,type code value id is the id of the collateral type
+suggested,M04c4f738,total loans,total approved shares,Account.totalLoans; Contact.totalLoans,m_share_account.total_approved_shares,wrong,
+suggested,Mb4e825ab,id type (Contact),customer type cv id,Contact.IDType,m_client.client_type_cv_id,wrong,type of ID document vs client type
+suggested,M06039546,joint type,deposit type enum,FinancialProduct.jointType,m_savings_product.deposit_type_enum,wrong,
+suggested,Mfc9a7719,branch id,holiday id,Branch.branchId,m_holiday_office.holiday_id,wrong,holiday id
+suggested,M95f3f7f9,total deposits,parent deposit,Account.totalDeposits; Contact.totalDeposits,gsim_accounts.parent_deposit,wrong,
+suggested,Meeda7de3,days past due,days to escheat,FinancialProduct.daysPastDue,m_savings_product.days_to_escheat,wrong,
+suggested,M2e3c7a93,preferred branch id,office id,Contact.preferredBranchId,m_client.office_id; m_group.office_id,unsure,preferred branch is not necessarily the client office
+suggested,M328bcbb9,total interest paid,interest posting period enum,FinancialProduct.totalInterestPaid,m_savings_product.interest_posting_period_enum,wrong,
+suggested,M518fbfcc,enrollment branch id,office id,Account.enrollmentBranchId; Contact.enrollmentBranchId,m_client.office_id; m_group.office_id,unsure,"enrolment branch vs client office: plausible, not certain"
+suggested,M13f62a68,id type (Contact),address type id,Contact.IDType,m_client_address.address_type_id,wrong,ID type vs address type
+suggested,M0cdff5a9,kyc id,id (m_client),KYC.KYCId,m_client.id,wrong,KYC record id is not the client id
+suggested,M45560cea,account id,expense account,CommercialLoan.accountId,m_loanproduct_provisioning_entry.expense_account,wrong,
+suggested,M4a203553,projected interest amount,interest compounding period enum,FinancialProduct.projectedInterestAmount,m_savings_product.interest_compounding_period_enum,wrong,
+suggested,Md1d63d8b,preferred branch id,transfer to office id,Contact.preferredBranchId,m_client.transfer_to_office_id,wrong,transfer office is not preferred branch
+suggested,M087f7135,capital arrears,capital amount,FinancialProduct.capitalArrears,m_share_product.capital_amount,wrong,
+suggested,M208e15f7,email,email address,KYC.email,m_client.email_address,right,email
+suggested,M0e3d2ecf,uncleared balance,min required balance,FinancialProduct.unclearedBalance,m_savings_product.min_required_balance,wrong,
+suggested,Md7a94766,id type (KYC),customer type cv id,KYC.IDType,m_client.client_type_cv_id,wrong,type of ID document vs client type
+suggested,Mc2ccb110,total arrear,total shares,FinancialProduct.totalArrear,m_share_product.total_shares,wrong,
+suggested,M14af2b8c,days past due,days to dormancy,FinancialProduct.daysPastDue,m_savings_product.days_to_dormancy,wrong,
+suggested,Mcb2fa0a2,installment amount,instalment amount in multiples of,FinancialProduct.installmentAmount,m_product_loan.instalment_amount_in_multiples_of,wrong,"multiples-of setting, not the instalment amount"
+suggested,M30fb6767,overdraft rate,nominal annual interest rate overdraft,FinancialProduct.overdraftRate,m_savings_product.nominal_annual_interest_rate_overdraft,right,overdraft interest rate
+suggested,Mb0d10810,loan type,accounting type,FinancialProduct.loanType,m_product_loan.accounting_type; m_savings_product.accounting_type (+1 more),wrong,
+suggested,Ma83e104c,account id,account number,CommercialLoan.accountId,m_loan.account_no,unsure,account id vs loan account number
+suggested,M2d85bbb8,employer id,staff id,Contact.employerId,m_client.staff_id; m_group.staff_id,wrong,employer vs staff
+suggested,Me2064677,collateral type,type enum,Collateral.collateralType,m_guarantor.type_enum,wrong,guarantor type
+suggested,Ma5ba81b2,kyc id,id (m_family_members),KYC.KYCId,m_family_members.id,wrong,
+suggested,Mb3a65702,joint type,accounting type,FinancialProduct.jointType,m_product_loan.accounting_type; m_savings_product.accounting_type (+1 more),wrong,
+suggested,M700a86fb,customer type code,address type id,Contact.customerTypeCode,m_client_address.address_type_id,wrong,
+suggested,M2740d8a2,branch id,office id,Branch.branchId,m_appuser.office_id; m_holiday_office.office_id (+1 more),right,branch id = office id

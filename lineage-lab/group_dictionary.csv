@@ -19,7 +19,7 @@ T0017,address line 3,Customer,,Missing
 T0018,address type id,Customer,,Missing
 T0019,age,Customer,,Missing
 T0020,allow dividends inactive clients,Customer,,Missing
-T0021,amount,Customer,,Missing
+T0021,amount (m_share_account_dividend_details),Customer,,Missing
 T0022,annual review date,Customer,The date on which the company’s relationship with the bank needs to be reviewed (i.e. account planning to be done).,Defined
 T0023,application id,Customer,,Missing
 T0024,approved date,Customer,,Missing
@@ -77,7 +77,7 @@ T0075,default savings product,Customer,,Missing
 T0076,delinquency score,Customer,The bucket number in which customer falls according to his total overdue amount and past due days.,Defined
 T0077,delinquent amount,Customer,"Total amount of payments that is overdue against the person’s existing loans and credit cards, for which he has become delinquent.",Defined
 T0078,delinquent amount base,Customer,Value of the Delinquent Amount in base currency.,Defined
-T0079,description,Customer,,Missing
+T0079,description (m_client_identifier),Customer,,Missing
 T0080,direct deposit,Customer,Flag indicating whether the person’s salary is transferred to this bank or not.,Defined
 T0081,display name,Customer,,Missing
 T0082,dividend pay out id,Customer,,Missing
@@ -94,1474 +94,1709 @@ T0092,full name,Customer,,Missing
 T0093,gender cv id,Customer,,Missing
 T0094,group id,Customer,,Missing
 T0095,hierarchy,Customer,,Missing
-T0096,id,Customer,,Missing
-T0097,id expiry date,Customer,The date of expiry of the identification document provided by the person.,Defined
-T0098,id number,Customer,The number of the identification document provided by the person such as the passport number or the national ID card number.,Defined
-T0099,id type,Customer,"The type of identification document that the prospect has provided to the bank such as passport or national ID card in case of Retail prospect, or the trade license or registration certificate, in cas",Defined
-T0100,image id,Customer,,Missing
-T0101,implemented limit,Customer,Total credit line/limit implemented in the core banking system or Limit Management System for the client to utilize.,Defined
-T0102,implemented limit base,Customer,Value of the Implemented Limit in base currency.,Defined
-T0103,incorp number,Customer,,Missing
-T0104,incorp validity till,Customer,,Missing
-T0105,is active,Customer,,Missing
-T0106,is dependent,Customer,,Missing
-T0107,is minor,Customer,Indication of whether the person is Minor.,Defined
-T0108,is staff,Customer,,Missing
-T0109,kyc country,Customer,Country for which KYC has been performed against the customer. Each country may have different set of fields for KYC. This flag drives the system to show or hide the necessary fields.,Defined
-T0110,kyc id,Customer,Unique identifier for entity instances,Defined
-T0111,kyc prepared on,Customer,Date on which KYC check was performed.,Defined
-T0112,last name,Customer,Last name of the person.,Defined
-T0113,latitude,Customer,,Missing
-T0114,lead id,Customer,Unique identifier of 'Lead'.,Defined
-T0115,legal form enum,Customer,,Missing
-T0116,level id,Customer,,Missing
-T0117,level name,Customer,,Missing
-T0118,limit review date,Customer,Date on which the company’s main credit line/limit will be expired.,Defined
-T0119,linked loan account id,Customer,,Missing
-T0120,linked savings account id,Customer,,Missing
-T0121,loan account id,Customer,,Missing
-T0122,loan status id,Customer,,Missing
-T0123,lockin period frequency,Customer,,Missing
-T0124,lockin period frequency enum,Customer,,Missing
-T0125,longitude,Customer,,Missing
-T0126,main business line cv id,Customer,,Missing
-T0127,marital status cv id,Customer,,Missing
-T0128,meeting id,Customer,,Missing
-T0129,middle name,Customer,Middle name of the person.,Defined
-T0130,minimum active period frequency,Customer,,Missing
-T0131,minimum active period frequency enum,Customer,,Missing
-T0132,monthly income,Customer,The person’s  income per month.,Defined
-T0133,monthly income base,Customer,Value of the Monthly Income in base currency.,Defined
-T0134,monthly liabilities,Customer,Monthly Liabilities of the customer including loan payments and other monthly liabilities.,Defined
-T0135,monthly liabilities base,Customer,Value of the Monthly Liabilities in base currency.,Defined
-T0136,msfsi kyc id,Customer,Unique identifier of 'KYC'.,Defined
-T0137,name,Customer,The name of the custom entity.,Defined
-T0138,nationality,Customer,The person’s primary nationality.,Defined
-T0139,nature of business,Customer,Nature of the company’s business,Defined
-T0140,office id,Customer,,Missing
-T0141,office joining date,Customer,,Missing
-T0142,parent deposit,Customer,,Missing
-T0143,parent id,Customer,,Missing
-T0144,past due since,Customer,The date on which the company missed the first payment against the borrowings.,Defined
-T0145,phone number,Customer,The primary mobile phone number for the person.,Defined
-T0146,place of birth,Customer,The person’s place of birth as per the identification document.,Defined
-T0147,pocket id,Customer,,Missing
-T0148,postal code,Customer,,Missing
-T0149,preferred branch id,Customer,Unique identifier of 'Branch'.,Defined
-T0150,prefix character,Customer,,Missing
-T0151,prefix type enum,Customer,,Missing
-T0152,primary customer id,Customer,Unique identifier of 'Contact'.,Defined
-T0153,principal amount,Customer,,Missing
-T0154,product id,Customer,,Missing
-T0155,profession cv id,Customer,,Missing
-T0156,profit tier,Customer,Internal ranking of the commercial customer based on profitability to the bank,Defined
-T0157,proposed transfer date,Customer,,Missing
-T0158,qualification,Customer,,Missing
-T0159,reactivated on date,Customer,,Missing
-T0160,reactivated on userid,Customer,,Missing
-T0161,recursable,Customer,,Missing
-T0162,refresh token validity,Customer,,Missing
-T0163,registration id,Customer,,Missing
-T0164,reject reason cv id,Customer,,Missing
-T0165,rejected date,Customer,,Missing
-T0166,rejected on date,Customer,,Missing
-T0167,rejected on userid,Customer,,Missing
-T0168,rejected userid,Customer,,Missing
-T0169,relationship cv id,Customer,,Missing
-T0170,remarks,Customer,,Missing
-T0171,reopened by userid,Customer,,Missing
-T0172,reopened on date,Customer,,Missing
-T0173,residency status,Customer,The person’s status of residency in the country where he/she has a relationship with the bank.,Defined
-T0174,resident in country since,Customer,Date from which the person has been resident of the country (if the person not a citizen and is a resident in the country where he/she has a relationship with the bank).,Defined
-T0175,resource ids,Customer,,Missing
-T0176,return on capital,Customer,The rate of risk adjusted return on capital of the company.,Defined
-T0177,review frequency,Customer,The frequency based on which customer must be reviewed.,Defined
-T0178,risk level,Customer,The general risk level of the customer.,Defined
-T0179,risk rating,Customer,The rating assigned to the client by the bank in overall risk as reported by risk rating tools such as Moody’s.,Defined
-T0180,role cv id,Customer,,Missing
-T0181,savings account id,Customer,,Missing
-T0182,savings status id,Customer,,Missing
-T0183,savings transaction id,Customer,,Missing
-T0184,scope,Customer,,Missing
-T0185,staff id,Customer,,Missing
-T0186,state province id,Customer,,Missing
-T0187,status,Customer,,Missing
-T0188,status enum,Customer,,Missing
-T0189,street,Customer,,Missing
-T0190,sub status,Customer,,Missing
-T0191,submitted date,Customer,,Missing
-T0192,submitted on date,Customer,,Missing
-T0193,submitted on userid,Customer,,Missing
-T0194,submitted userid,Customer,,Missing
-T0195,super parent,Customer,,Missing
-T0196,total approved shares,Customer,,Missing
-T0197,total deposits,Customer,The total amount of Assets Under Management for the person with the bank as of now (total deposits and investments that the customer has with the bank).,Defined
-T0198,total deposits base,Customer,Value of the Total Deposits in base currency.,Defined
-T0199,total limit,Customer,Total credit line/limit assigned to the company by our bank.,Defined
-T0200,total limit base,Customer,Value of the Total Limit in base currency.,Defined
-T0201,total loans,Customer,The total amount of Risks Under Management for the person with the bank as of now (total outstanding amount of loans and credit cards).,Defined
-T0202,total loans base,Customer,Value of the Total Loans in base currency.,Defined
-T0203,total past due,Customer,Total amount of borrowings for which the repayment by the client is overdue.,Defined
-T0204,total past due base,Customer,Value of the Total Past Due in base currency.,Defined
-T0205,total pending shares,Customer,,Missing
-T0206,town village,Customer,,Missing
-T0207,transfer to office id,Customer,,Missing
-T0208,utilized limit,Customer,Total credit that has been utilized by the company from the assigned limit (by cash based and non-cash based borrowings).,Defined
-T0209,utilized limit base,Customer,Value of the Utilized Limit in base currency.,Defined
-T0210,visa expiry,Customer,The expiry date of the person’s residence permit in the country where he/she has a relationship with the bank.,Defined
-T0211,waive charges,Customer,Indication of whether the charges against different services and transactions must be waived for the customer. Charge waiver flag would be set to Yes for specific customers by the bank based on custom,Defined
-T0212,web server redirect uri,Customer,,Missing
-T0213,withdraw on userid,Customer,,Missing
-T0214,withdraw reason cv id,Customer,,Missing
-T0215,withdrawn on date,Customer,,Missing
-T0216,account id,Loan,Unique identifier of 'Account'.,Defined
-T0217,account number,Loan,,Missing
-T0218,account transfer details id,Loan,,Missing
-T0219,accrued till,Loan,,Missing
-T0220,allow compounding on eod,Loan,,Missing
-T0221,allow partial period interest calcualtion,Loan,,Missing
-T0222,amortization method enum,Loan,,Missing
-T0223,amount,Loan,,Missing
-T0224,annual nominal interest rate,Loan,,Missing
-T0225,applicable date,Loan,,Missing
-T0226,applied on loan status,Loan,,Missing
-T0227,approved by user id,Loan,,Missing
-T0228,approved on date,Loan,,Missing
-T0229,approved on userid,Loan,,Missing
-T0230,approved principal,Loan,,Missing
-T0231,arrearstolerance amount,Loan,,Missing
-T0232,category id,Loan,,Missing
-T0233,closed on date,Loan,,Missing
-T0234,closed on userid,Loan,,Missing
-T0235,closure loan id,Loan,,Missing
-T0236,completed on,Loan,Date and time when Business Process Flow instance is completed.,Defined
-T0237,compound type enum,Loan,,Missing
-T0238,compounding frequency interval,Loan,,Missing
-T0239,compounding frequency nth day enum,Loan,,Missing
-T0240,compounding frequency on day,Loan,,Missing
-T0241,compounding frequency type enum,Loan,,Missing
-T0242,compounding frequency weekday enum,Loan,,Missing
-T0243,create standing instruction at disbursement,Loan,,Missing
-T0244,criteria id,Loan,,Missing
-T0245,currency code,Loan,,Missing
-T0246,currency digits,Loan,,Missing
-T0247,currency multiplesof,Loan,,Missing
-T0248,customer id,Loan,,Missing
-T0249,date value,Loan,,Missing
-T0250,days in month enum,Loan,,Missing
-T0251,days in year enum,Loan,,Missing
-T0252,decimal value,Loan,,Missing
-T0253,disbursed on date,Loan,,Missing
-T0254,disbursed on userid,Loan,,Missing
-T0255,effective date,Loan,,Missing
-T0256,end date,Loan,,Missing
-T0257,expected disburse date,Loan,,Missing
-T0258,expected disbursed on date,Loan,,Missing
-T0259,expected firstrepaymenton date,Loan,,Missing
-T0260,expected maturedon date,Loan,,Missing
-T0261,expense account,Loan,,Missing
-T0262,external id,Loan,,Missing
-T0263,fee charges charged derived,Loan,,Missing
-T0264,fee charges in advance derived,Loan,,Missing
-T0265,fee charges outstanding derived,Loan,,Missing
-T0266,fee charges overdue derived,Loan,,Missing
-T0267,fee charges repaid derived,Loan,,Missing
-T0268,fee charges waived derived,Loan,,Missing
-T0269,fee charges writtenoff derived,Loan,,Missing
-T0270,fixed emi amount,Loan,,Missing
-T0271,fixed principal percentage per installment,Loan,,Missing
-T0272,fund id,Loan,,Missing
-T0273,glim id,Loan,,Missing
-T0274,grace interest free periods,Loan,,Missing
-T0275,grace on arrears ageing,Loan,,Missing
-T0276,grace on interest periods,Loan,,Missing
-T0277,grace on principal periods,Loan,,Missing
-T0278,group id,Loan,,Missing
-T0279,guarantee amount derived,Loan,,Missing
-T0280,history id,Loan,,Missing
-T0281,id,Loan,,Missing
-T0282,interest calculated from date,Loan,,Missing
-T0283,interest calculated in period enum,Loan,,Missing
-T0284,interest charged derived,Loan,,Missing
-T0285,interest in advance derived,Loan,,Missing
-T0286,interest method enum,Loan,,Missing
-T0287,interest outstanding derived,Loan,,Missing
-T0288,interest overdue derived,Loan,,Missing
-T0289,interest period frequency enum,Loan,,Missing
-T0290,interest rate differential,Loan,,Missing
-T0291,interest recalcualated on,Loan,,Missing
-T0292,interest recalculation enabled,Loan,,Missing
-T0293,interest repaid derived,Loan,,Missing
-T0294,interest waived derived,Loan,,Missing
-T0295,interest writtenoff derived,Loan,,Missing
-T0296,is active,Loan,,Missing
-T0297,is compounding to be posted as transaction,Loan,,Missing
-T0298,is creditcheck mandatory,Loan,,Missing
-T0299,is equal amortization,Loan,,Missing
-T0300,is floating interest rate,Loan,,Missing
-T0301,is npa,Loan,,Missing
-T0302,is specific to installment,Loan,,Missing
-T0303,is topup,Loan,,Missing
-T0304,liability account,Loan,,Missing
-T0305,loan counter,Loan,,Missing
-T0306,loan id,Loan,,Missing
-T0307,loan officer id,Loan,,Missing
-T0308,loan product counter,Loan,,Missing
-T0309,loan product id,Loan,,Missing
-T0310,loan repayment schedule id,Loan,,Missing
-T0311,loan reschedule request id,Loan,,Missing
-T0312,loan status id,Loan,,Missing
-T0313,loan sub status id,Loan,,Missing
-T0314,loan term variations id,Loan,,Missing
-T0315,loan transaction strategy id,Loan,,Missing
-T0316,loan type enum,Loan,,Missing
-T0317,loanpurpose cv id,Loan,,Missing
-T0318,maturedon date,Loan,,Missing
-T0319,max outstanding loan balance,Loan,,Missing
-T0320,name,Loan,Description,Inadequate
-T0321,net disbursal amount,Loan,,Missing
-T0322,nominal interest rate per period,Loan,,Missing
-T0323,number of repayments,Loan,,Missing
-T0324,office id,Loan,,Missing
-T0325,opportunity id,Loan,Unique identifier of 'Opportunity'.,Defined
-T0326,organisation creditbureau id,Loan,,Missing
-T0327,overdue in days,Loan,,Missing
-T0328,overdue since date derived,Loan,,Missing
-T0329,parent id,Loan,,Missing
-T0330,penalty charges charged derived,Loan,,Missing
-T0331,penalty charges in advance derived,Loan,,Missing
-T0332,penalty charges outstanding derived,Loan,,Missing
-T0333,penalty charges overdue derived,Loan,,Missing
-T0334,penalty charges repaid derived,Loan,,Missing
-T0335,penalty charges waived derived,Loan,,Missing
-T0336,penalty charges writtenoff derived,Loan,,Missing
-T0337,principal,Loan,,Missing
-T0338,principal amount,Loan,,Missing
-T0339,principal amount proposed,Loan,,Missing
-T0340,principal disbursed derived,Loan,,Missing
-T0341,principal in advance derived,Loan,,Missing
-T0342,principal outstanding derived,Loan,,Missing
-T0343,principal overdue derived,Loan,,Missing
-T0344,principal repaid derived,Loan,,Missing
-T0345,principal writtenoff derived,Loan,,Missing
-T0346,product id,Loan,,Missing
-T0347,rate id,Loan,,Missing
-T0348,recalculate interest,Loan,"If set to 1, interest will be recalculated starting from the reschedule period.",Defined
-T0349,recurring moratorium principal periods,Loan,,Missing
-T0350,rejected by user id,Loan,,Missing
-T0351,rejected on date,Loan,,Missing
-T0352,rejected on userid,Loan,,Missing
-T0353,repay every,Loan,,Missing
-T0354,repayment period frequency enum,Loan,,Missing
-T0355,reschedule from date,Loan,Rescheduling will start from the installment with due date similar to this date.,Defined
-T0356,reschedule from installment,Loan,Rescheduling will start from this installment,Defined
-T0357,reschedule reason comment,Loan,Text provided in addition to the reason code value,Defined
-T0358,reschedule reason cv id,Loan,ID of code value of reason for rescheduling,Defined
-T0359,reschedule strategy enum,Loan,,Missing
-T0360,rescheduledon date,Loan,,Missing
-T0361,rescheduledon userid,Loan,,Missing
-T0362,reseve amount,Loan,,Missing
-T0363,rest frequency interval,Loan,,Missing
-T0364,rest frequency nth day enum,Loan,,Missing
-T0365,rest frequency on day,Loan,,Missing
-T0366,rest frequency type enum,Loan,,Missing
-T0367,rest frequency weekday enum,Loan,,Missing
-T0368,skip creditcheck in failure,Loan,,Missing
-T0369,stale period,Loan,,Missing
-T0370,start date,Loan,,Missing
-T0371,status enum,Loan,,Missing
-T0372,submitted on date,Loan,,Missing
-T0373,submitted on userid,Loan,,Missing
-T0374,sync disbursement with meeting,Loan,,Missing
-T0375,term frequency,Loan,,Missing
-T0376,term period frequency enum,Loan,,Missing
-T0377,term type,Loan,,Missing
-T0378,topup amount,Loan,,Missing
-T0379,total charges due at disbursement derived,Loan,,Missing
-T0380,total costofloan derived,Loan,,Missing
-T0381,total expected costofloan derived,Loan,,Missing
-T0382,total expected repayment derived,Loan,,Missing
-T0383,total in advance derived,Loan,,Missing
-T0384,total outstanding derived,Loan,,Missing
-T0385,total overdue derived,Loan,,Missing
-T0386,total overpaid derived,Loan,,Missing
-T0387,total recovered derived,Loan,,Missing
-T0388,total repayment derived,Loan,,Missing
-T0389,total waived derived,Loan,,Missing
-T0390,total writtenoff derived,Loan,,Missing
-T0391,withdrawn on date,Loan,,Missing
-T0392,withdrawn on userid,Loan,,Missing
-T0393,writeoff reason cv id,Loan,,Missing
-T0394,writtenoffon date,Loan,,Missing
-T0395,completed on,Loan application,Date and time when Business Process Flow instance is completed.,Defined
-T0396,cost of property,Loan application,The price of the property for which customer is applying for the loan.,Defined
-T0397,cost of property base,Loan application,Value of the Cost of Property in base currency.,Defined
-T0398,customer id,Loan application,Unique identifier of 'Contact'.,Defined
-T0399,down payment,Loan application,The total down payment that customer has made against the car or property for which he is applying for the loan.,Defined
-T0400,down payment base,Loan application,Value of the Down Payment in base currency.,Defined
-T0401,employer,Loan application,"The name of the company where the prospect is employed, for retail prospects.",Defined
-T0402,id number,Loan application,The number of the identification document provided by the person or company.,Defined
-T0403,interest rate,Loan application,The rate of interest applicable to the product. The applicable rate must be fetched from the product catalog based on the requested amount.,Defined
-T0404,interested product id,Loan application,Unique identifier of 'Product'.,Defined
-T0405,lead id,Loan application,Unique identifier of the workflow associated to the Business Process Flow instance.,Defined
-T0406,name,Loan application,Description,Inadequate
-T0407,opportunity id,Loan application,Unique identifier of the workflow associated to the Business Process Flow instance.,Defined
-T0408,preferred follow up time,Loan application,Convenient time for the customer to be contacted.,Defined
-T0409,product id,Loan application,Unique identifier of 'Product'.,Defined
-T0410,prospect type,Loan application,Flag indicating the type of the prospect.,Defined
-T0411,purpose of loan,Loan application,The reason or purpose for which customer is applying for the loan.,Defined
-T0412,referred by ext id,Loan application,Unique identifier of 'Contact'.,Defined
-T0413,referred by internal id,Loan application,Unique identifier of 'User'.,Defined
-T0414,requested amount,Loan application,The amount of the product that customer is applying for such as the loan amount or card limit.,Defined
-T0415,requested amount base,Loan application,Value of the Requested Amount in base currency.,Defined
-T0416,term of loan,Loan application,The number of months that customer is requesting as term of the loan.,Defined
-T0417,account associations id,Collateral,,Missing
-T0418,address line 1,Collateral,,Missing
-T0419,address line 2,Collateral,,Missing
-T0420,amount,Collateral,,Missing
-T0421,amount released derived,Collateral,,Missing
-T0422,amount remaining derived,Collateral,,Missing
-T0423,amount transfered derived,Collateral,,Missing
-T0424,base price,Collateral,,Missing
-T0425,city,Collateral,,Missing
-T0426,collateral id,Collateral,Unique identifier for entity instances,Defined
-T0427,collateral type,Collateral,Type of collateral provided by the client as security against the loan.,Defined
-T0428,collateral value,Collateral,The value of the collateral as per the evaluation done.,Defined
-T0429,collateral value base,Collateral,Value of the Collateral Value in base currency.,Defined
-T0430,comment,Collateral,,Missing
-T0431,country,Collateral,,Missing
-T0432,coverage,Collateral,The amount of the loan that is secured/covered by the specified collateral.,Defined
-T0433,currency,Collateral,,Missing
-T0434,customer collateral id,Collateral,,Missing
-T0435,customer id,Collateral,,Missing
-T0436,customer reln cv id,Collateral,,Missing
-T0437,date of valuation,Collateral,The date on which the collateral was evaluated/appraised.,Defined
-T0438,deposit on hold transaction id,Collateral,,Missing
-T0439,description,Collateral,Description of the collateral.,Defined
-T0440,dob,Collateral,,Missing
-T0441,entity id,Collateral,,Missing
-T0442,evaluated by,Collateral,The name of the firm that evaluated/appraised the collateral.,Defined
-T0443,financial product id,Collateral,Unique identifier of 'FinancialProduct'.,Defined
-T0444,first name,Collateral,,Missing
-T0445,guarantor fund detail id,Collateral,,Missing
-T0446,guarantor id,Collateral,,Missing
-T0447,house phone number,Collateral,,Missing
-T0448,id,Collateral,,Missing
-T0449,is active,Collateral,,Missing
-T0450,is released,Collateral,,Missing
-T0451,is reversed,Collateral,,Missing
-T0452,last name,Collateral,,Missing
-T0453,loan id,Collateral,,Missing
-T0454,loan product id,Collateral,,Missing
-T0455,loan transaction id,Collateral,,Missing
-T0456,mandatory guarantee,Collateral,,Missing
-T0457,minimum guarantee from guarantor funds,Collateral,,Missing
-T0458,minimum guarantee from own funds,Collateral,,Missing
-T0459,name,Collateral,The name of the custom entity.,Defined
-T0460,next date of valuation,Collateral,The date on which the collateral needs to be re-evaluated.,Defined
-T0461,percent to base,Collateral,,Missing
-T0462,phone number,Collateral,,Missing
-T0463,quality,Collateral,,Missing
-T0464,quantity,Collateral,,Missing
-T0465,state,Collateral,,Missing
-T0466,status enum,Collateral,,Missing
-T0467,transaction id,Collateral,,Missing
-T0468,type cv id,Collateral,,Missing
-T0469,type enum,Collateral,,Missing
-T0470,unit type,Collateral,,Missing
-T0471,value,Collateral,,Missing
-T0472,zip,Collateral,,Missing
-T0473,amount,Limit and facility,The amount of the facility that customer is applying for under the requested line of credit such as the bank guarantee amount or term loan amount.,Defined
-T0474,amount base,Limit and facility,Value of the Amount in base currency.,Defined
-T0475,available limit,Limit and facility,,Missing
-T0476,available limit base,Limit and facility,Value of the Available Limit in base currency.,Defined
-T0477,bank id,Limit and facility,Unique identifier of 'Bank'.,Defined
-T0478,company id,Limit and facility,Unique identifier of 'Account'.,Defined
-T0479,contribution,Limit and facility,Percentage of the contribution of the syndicate.,Defined
-T0480,funding event,Limit and facility,"Indication of when the client needs the funding of this facility to be done; immediately upon implementation of the line of credit, or at a later time.",Defined
-T0481,implemented limit,Limit and facility,Total amount implemented in the limit management/core banking/treasury/ trade finance system.,Defined
-T0482,implemented limit base,Limit and facility,Value of the Implemented Amount in base currency.,Defined
-T0483,interest rate,Limit and facility,The rate of interest applicable to the selected facility. The applicable rate must be fetched from the product catalog based on the requested amount.,Defined
-T0484,limit expiry,Limit and facility,The date on which the limit will expiry and will require review/renewal by the bank.,Defined
-T0485,limit id,Limit and facility,Unique identifier for entity instances,Defined
-T0486,limit name,Limit and facility,Name of the limit implemented for the client.,Defined
-T0487,limit type,Limit and facility,The type of limit implemented for the client.,Defined
-T0488,loan id,Limit and facility,Unique identifier of 'FinancialProduct'.,Defined
-T0489,name,Limit and facility,The name of the custom entity.,Defined
-T0490,opportunity id,Limit and facility,Unique identifier of 'Opportunity'.,Defined
-T0491,processing charges,Limit and facility,The processing charges applicable to the selected facility. The applicable rate must be fetched from the product catalog based on the requested amount.,Defined
-T0492,product id,Limit and facility,Unique identifier of 'Product'.,Defined
-T0493,purpose,Limit and facility,The purpose of the facility requested under the credit line.,Defined
-T0494,requested facility id,Limit and facility,Unique identifier for entity instances,Defined
-T0495,syndicates id,Limit and facility,Unique identifier for entity instances,Defined
-T0496,utilized limit,Limit and facility,Total amount utilized by the client so far through different products of the bank such as loans and guarantees.,Defined
-T0497,utilized limit base,Limit and facility,Value of the Utilized Amount in base currency.,Defined
-T0498,account moves out of npa only on arrears completion,Product,,Missing
-T0499,accounting type,Product,,Missing
-T0500,adjust advance towards future payments,Product,,Missing
-T0501,allow compounding on eod,Product,,Missing
-T0502,allow dividends inactive clients,Product,,Missing
-T0503,allow multiple disbursals,Product,,Missing
-T0504,allow overdraft,Product,,Missing
-T0505,allow partial period interest calcualtion,Product,,Missing
-T0506,allow variabe installments,Product,,Missing
-T0507,allow withdrawal,Product,,Missing
-T0508,amortization method enum,Product,,Missing
-T0509,amount,Product,,Missing
-T0510,annual nominal interest rate,Product,,Missing
-T0511,arrears based on original schedule,Product,,Missing
-T0512,arrearstolerance amount,Product,,Missing
-T0513,available balance,Product,The balance of the product at the time that the information is imported to D365 or when the information is retrieved in real-time form the backend system (such as the account balance). This is the amo,Defined
-T0514,available balance base,Product,Value of the Available Balance in base currency.,Defined
-T0515,average balance,Product,The average balance in the account calculated over a chosen period of time by the bank.,Defined
-T0516,average balance base,Product,Value of the Average Balance in base currency.,Defined
-T0517,balance at maturity,Product,"The total amount that will be available in the account at the time of deposit maturity, which would include the principal deposit amount and the interest earned.",Defined
-T0518,balance at maturity base,Product,Value of the Balance at Maturity in base currency.,Defined
-T0519,blocked amount,Product,The amount of the account’s balance that has been blocked/reserved by the bank for a specific purpose or a as a security measure.,Defined
-T0520,blocked amount base,Product,Value of the Blocked Amount in base currency.,Defined
-T0521,book balance,Product,"The balance available on the account (excluding the cheques pending clearing, deposits in transit, or any other deductions on the account).",Defined
-T0522,book balance base,Product,Value of the Book Balance in base currency.,Defined
-T0523,branch id,Product,Unique identifier of 'Branch'.,Defined
-T0524,can define fixed emi amount,Product,,Missing
-T0525,can use for topup,Product,,Missing
-T0526,capital amount,Product,,Missing
-T0527,capital arrears,Product,Total overdue principal amount on the loan.,Defined
-T0528,capital arrears base,Product,Value of the Capital Arrears in base currency.,Defined
-T0529,close date,Product,,Missing
-T0530,collection risk,Product,The risk of collection/repayment by the customer.,Defined
-T0531,compound type enum,Product,,Missing
-T0532,compounding frequency interval,Product,,Missing
-T0533,compounding frequency nth day enum,Product,,Missing
-T0534,compounding frequency on day,Product,,Missing
-T0535,compounding frequency type enum,Product,,Missing
-T0536,compounding frequency weekday enum,Product,,Missing
-T0537,currency code,Product,,Missing
-T0538,currency digits,Product,,Missing
-T0539,currency multiplesof,Product,,Missing
-T0540,customer cycle number,Product,,Missing
-T0541,days in month enum,Product,,Missing
-T0542,days in year enum,Product,,Missing
-T0543,days past due,Product,The number of days that the customer has been in overdue status for this loan account.,Defined
-T0544,days to dormancy,Product,,Missing
-T0545,days to escheat,Product,,Missing
-T0546,days to inactive,Product,,Missing
-T0547,debt type,Product,Debt type of the loan.,Defined
-T0548,default differential lending rate,Product,,Missing
-T0549,default value,Product,,Missing
-T0550,delinquency status,Product,Indication of whether the customer’s loan is delinquent or not (i.e. whether any payments are overdue or not).,Defined
-T0551,deposit amount,Product,,Missing
-T0552,deposit product id,Product,,Missing
-T0553,deposit type enum,Product,,Missing
-T0554,description,Product,,Missing
-T0555,disbursed amount,Product,The amount of loan that has been disbursed to the customer so far.,Defined
-T0556,disbursed amount base,Product,Value of the Disbursed Amount in base currency.,Defined
-T0557,disbursement date,Product,The date on which the loan was disbursed to the customer’s account.,Defined
-T0558,dividend period end date,Product,,Missing
-T0559,dividend period start date,Product,,Missing
-T0560,end date,Product,,Missing
-T0561,enforce min required balance,Product,,Missing
-T0562,external id,Product,,Missing
-T0563,financial product id,Product,Unique identifier for entity instances,Defined
-T0564,fixed principal percentage per installment,Product,,Missing
-T0565,floating rates id,Product,,Missing
-T0566,from date,Product,,Missing
-T0567,fund id,Product,,Missing
-T0568,grace interest free periods,Product,,Missing
-T0569,grace on arrears ageing,Product,,Missing
-T0570,grace on interest periods,Product,,Missing
-T0571,grace on principal periods,Product,,Missing
-T0572,hold guarantee funds,Product,,Missing
-T0573,id,Product,,Missing
-T0574,in multiples of deposit term,Product,,Missing
-T0575,in multiples of deposit term type enum,Product,,Missing
-T0576,include in customer cycle,Product,,Missing
-T0577,initial deposit,Product,The amount that was initially deposited by the customer in to the account when the account was first opened. This information is part of the Account Opening KYC.,Defined
-T0578,initial deposit base,Product,Value of the Initial Deposit in base currency.,Defined
-T0579,initial deposit source,Product,The source of funds that was initially deposited in to the account. This information is part of the Account Opening KYC.,Defined
-T0580,installment amount,Product,The equal installment amounts that the customer pays back to the bank towards the loan on a monthly basis (EMI).,Defined
-T0581,installment amount base,Product,Value of the Installment Amount in base currency.,Defined
-T0582,instalment amount in multiples of,Product,,Missing
-T0583,interest amount,Product,The total amount of interest to be paid by the customer on the amount borrowed from the bank.,Defined
-T0584,interest amount base,Product,Value of the Interest Amount in base currency.,Defined
-T0585,interest arrears,Product,Total overdue interest amount on the loan.,Defined
-T0586,interest arrears base,Product,Value of the Interest Arrears in base currency.,Defined
-T0587,interest calculated in period enum,Product,,Missing
-T0588,interest calculation days in year type enum,Product,,Missing
-T0589,interest calculation type enum,Product,,Missing
-T0590,interest compounding period enum,Product,,Missing
-T0591,interest method enum,Product,,Missing
-T0592,interest period frequency enum,Product,,Missing
-T0593,interest posting period enum,Product,,Missing
-T0594,interest rate,Product,"The rate of interest applied to the loan, based on which the customer will pay interest on the loan for the duration of the loan.",Defined
-T0595,interest rate chart id,Product,,Missing
-T0596,interest rate differential,Product,,Missing
-T0597,interest recalculation enabled,Product,,Missing
-T0598,is compounding to be posted as transaction,Product,,Missing
-T0599,is dormancy tracking active,Product,,Missing
-T0600,is equal amortization,Product,,Missing
-T0601,is floating interest rate calculation allowed,Product,,Missing
-T0602,is linked to floating interest rates,Product,,Missing
-T0603,is mandatory,Product,,Missing
-T0604,is syndicated,Product,Flag indicating the loan is syndicated or not,Defined
-T0605,issued shares,Product,,Missing
-T0606,joint type,Product,Indication of the account’s operation type as single or joint.,Defined
-T0607,last payment amount,Product,The amount that was paid by the customer towards the loan in the last repayment.,Defined
-T0608,last payment amount base,Product,Value of the Last Payment Amount in base currency.,Defined
-T0609,last payment date,Product,The date on which the last repayment towards the loan was made by the customer.,Defined
-T0610,limit id,Product,Unique identifier of 'Limit'.,Defined
-T0611,loan maturity date,Product,"The date on which the last repayment towards the loan will be made, and the customer’s full borrowing will be paid back.",Defined
-T0612,loan product id,Product,,Missing
-T0613,loan start date,Product,The date on which the first repayment on the loan is made.,Defined
-T0614,loan transaction strategy id,Product,,Missing
-T0615,loan type,Product,The type of loan that the customer has availed from the bank such as a new loan or a top up.,Defined
-T0616,lockin period frequency,Product,,Missing
-T0617,lockin period frequency enum,Product,,Missing
-T0618,maturity date,Product,The date on which the fixed deposit will reach maturity and customer can withdraw from the account.,Defined
-T0619,maturity instructions details,Product,"The instructions given by the customer to be taken on the account upon maturity such as transfer of interest to another account, or transfer of principal and interest amount to another account, or rol",Defined
-T0620,max deposit amount,Product,,Missing
-T0621,max deposit term,Product,,Missing
-T0622,max deposit term type enum,Product,,Missing
-T0623,max differential lending rate,Product,,Missing
-T0624,max disbursals,Product,,Missing
-T0625,max nominal interest rate per period,Product,,Missing
-T0626,max number of repayments,Product,,Missing
-T0627,max outstanding loan balance,Product,,Missing
-T0628,max principal amount,Product,,Missing
-T0629,max value,Product,,Missing
-T0630,maximum customer shares,Product,,Missing
-T0631,min balance for interest calculation,Product,,Missing
-T0632,min days between disbursal and first repayment,Product,,Missing
-T0633,min deposit amount,Product,,Missing
-T0634,min deposit term,Product,,Missing
-T0635,min deposit term type enum,Product,,Missing
-T0636,min differential lending rate,Product,,Missing
-T0637,min nominal interest rate per period,Product,,Missing
-T0638,min number of repayments,Product,,Missing
-T0639,min overdraft for interest calculation,Product,,Missing
-T0640,min principal amount,Product,,Missing
-T0641,min required balance,Product,,Missing
-T0642,min required opening balance,Product,,Missing
-T0643,min value,Product,,Missing
-T0644,minimum active period frequency,Product,,Missing
-T0645,minimum active period frequency enum,Product,,Missing
-T0646,minimum customer shares,Product,,Missing
-T0647,mode of payment,Product,The method that customer is making repayments towards the loan.,Defined
-T0648,moratorium,Product,,Missing
-T0649,name,Product,,Missing
-T0650,next payment amount,Product,The amount that needs to be paid by the customer towards the loan in the next installment.,Defined
-T0651,next payment amount base,Product,Value of the Next Payment Amount in base currency.,Defined
-T0652,next payment date,Product,The date on which the next repayment towards the loan is due.,Defined
-T0653,nominal annual interest rate,Product,,Missing
-T0654,nominal annual interest rate overdraft,Product,,Missing
-T0655,nominal customer shares,Product,,Missing
-T0656,nominal interest rate per period,Product,,Missing
-T0657,number,Product,The name of the custom entity.,Defined
-T0658,number of deferrals made,Product,Total number of installment deferrals made by the customer (i.e. number of times customer has taken a loan repayment holiday from the bank).,Defined
-T0659,number of installments paid,Product,Total number of installments that have been paid back by the customer so far.,Defined
-T0660,number of repayments,Product,,Missing
-T0661,opening date,Product,The date on which the account was opened.,Defined
-T0662,outstanding principal amount,Product,The total amount remaining to be paid back by the customer towards the loan’s principal amount.,Defined
-T0663,outstanding principal amount base,Product,Value of the Outstanding Principal Amount in base currency.,Defined
-T0664,outstanding total amount,Product,The total amount remaining to be paid back by the customer towards the loan’s principal amount and the interest amount.,Defined
-T0665,outstanding total amount base,Product,Value of the Outstanding Total Amount in base currency.,Defined
-T0666,overdraft limit,Product,"The overdraft limit given by the bank to the customer on this account. This is the amount that customer can withdraw from the account, when the account reaches zero balance.",Defined
-T0667,overdraft limit base,Product,Value of the Overdraft Limit in base currency.,Defined
-T0668,overdraft rate,Product,"The interest rate that will be applied to the customer for repayment, if the account falls into overdraft.",Defined
-T0669,overdue date,Product,The date on which the repayment was missed and the loan became overdue.,Defined
-T0670,overdue days for npa,Product,,Missing
-T0671,overdue installment amount,Product,The total amount of repayments towards the loan which have been missed by the customer and are overdue.,Defined
-T0672,overdue installment amount base,Product,Value of the Overdue Installment Amount in base currency.,Defined
-T0673,param type,Product,,Missing
-T0674,pre close interest calculation strategy,Product,,Missing
-T0675,pre closure penal applicable,Product,,Missing
-T0676,pre closure penal interest,Product,,Missing
-T0677,pre closure penal interest on enum,Product,,Missing
-T0678,principal amount,Product,The amount that the customer has borrowed from the bank.,Defined
-T0679,principal amount base,Product,Value of the Principal Amount in base currency.,Defined
-T0680,principal threshold for last installment,Product,,Missing
-T0681,product family id,Product,Unique identifier of 'Product'.,Defined
-T0682,product id,Product,Unique identifier of 'Product'.,Defined
-T0683,product loan id,Product,,Missing
-T0684,projected interest amount,Product,The amount of interested expected to be earned on the account based on the interest rate.,Defined
-T0685,projected interest amount base,Product,Value of the Projected Interest Amount in base currency.,Defined
-T0686,purpose of loan,Product,The customer’s purpose in borrowing from the bank such as holidays or home renovation.,Defined
-T0687,rate,Product,The rate of interest applied to the deposit account based on which interest will be earned during the defined period/term.,Defined
-T0688,rate id,Product,,Missing
-T0689,recurring moratorium principal periods,Product,,Missing
-T0690,repay every,Product,,Missing
-T0691,repayment period frequency enum,Product,,Missing
-T0692,reschedule strategy enum,Product,,Missing
-T0693,rest frequency interval,Product,,Missing
-T0694,rest frequency nth day enum,Product,,Missing
-T0695,rest frequency on day,Product,,Missing
-T0696,rest frequency type enum,Product,,Missing
-T0697,rest frequency weekday enum,Product,,Missing
-T0698,restricted product id,Product,,Missing
-T0699,savings product id,Product,,Missing
-T0700,share value,Product,,Missing
-T0701,short name,Product,,Missing
-T0702,source of funds,Product,The source of funds that will be deposited into the account throughout the account’s lifecycle. This information is part of the Account Opening KYC.,Defined
-T0703,start date,Product,,Missing
-T0704,status,Product,,Missing
-T0705,sync expected with disbursement date,Product,,Missing
-T0706,tax group id,Product,,Missing
-T0707,term,Product,The number of months that the deposit account has been set up for.,Defined
-T0708,total arrear,Product,Total overdue amount on the loan.,Defined
-T0709,total arrear base,Product,Value of the Total Arrear in base currency.,Defined
-T0710,total interest paid,Product,Total amount of payments made towards interest of the loan to date.,Defined
-T0711,total interest paid base,Product,Value of the Total Interest Paid in base currency.,Defined
-T0712,total shares,Product,,Missing
-T0713,totalsubscribed shares,Product,,Missing
-T0714,uncleared balance,Product,"The amount of funds yes to be credited to the account, pending to be cleared, (such as cheques favouring the account).",Defined
-T0715,uncleared balance base,Product,Value of the Uncleared Balance in base currency.,Defined
-T0716,unit price,Product,,Missing
-T0717,unsecured amount,Product,Total amount of the loan that is not secured.,Defined
-T0718,unsecured amount base,Product,Value of the Unsecured Amount in base currency.,Defined
-T0719,use customer cycle,Product,,Missing
-T0720,value condition,Product,,Missing
-T0721,withdrawal fee amount,Product,,Missing
-T0722,withdrawal fee for transfer,Product,,Missing
-T0723,withdrawal fee type enum,Product,,Missing
-T0724,withhold tax,Product,,Missing
-T0725,account balance derived,Deposit account,,Missing
-T0726,account id,Deposit account,Unique identifier of 'Account'.,Defined
-T0727,account number,Deposit account,,Missing
-T0728,account type enum,Deposit account,,Missing
-T0729,activated on date,Deposit account,,Missing
-T0730,activated on userid,Deposit account,,Missing
-T0731,adjust advance towards future payments,Deposit account,,Missing
-T0732,allow overdraft,Deposit account,,Missing
-T0733,allow withdrawal,Deposit account,,Missing
-T0734,amount,Deposit account,,Missing
-T0735,amount range from,Deposit account,,Missing
-T0736,amount range to,Deposit account,,Missing
-T0737,annual interest rate,Deposit account,,Missing
-T0738,approved on date,Deposit account,,Missing
-T0739,approved on userid,Deposit account,,Missing
-T0740,attribute name,Deposit account,,Missing
-T0741,attribute value,Deposit account,,Missing
-T0742,closed on date,Deposit account,,Missing
-T0743,closed on userid,Deposit account,,Missing
-T0744,completed on,Deposit account,Date and time when Business Process Flow instance is completed.,Defined
-T0745,condition type,Deposit account,,Missing
-T0746,currency code,Deposit account,,Missing
-T0747,currency digits,Deposit account,,Missing
-T0748,currency multiplesof,Deposit account,,Missing
-T0749,customer id,Deposit account,Unique identifier of 'Contact'.,Defined
-T0750,deposit account interest rate slab id,Deposit account,,Missing
-T0751,deposit amount,Deposit account,,Missing
-T0752,deposit period,Deposit account,,Missing
-T0753,deposit period frequency enum,Deposit account,,Missing
-T0754,deposit type enum,Deposit account,,Missing
-T0755,description,Deposit account,,Missing
-T0756,end date,Deposit account,,Missing
-T0757,enforce min required balance,Deposit account,,Missing
-T0758,entiry type,Deposit account,,Missing
-T0759,expected firstdepositon date,Deposit account,,Missing
-T0760,external id,Deposit account,,Missing
-T0761,field officer id,Deposit account,,Missing
-T0762,from date,Deposit account,,Missing
-T0763,from period,Deposit account,,Missing
-T0764,group id,Deposit account,,Missing
-T0765,gsim id,Deposit account,,Missing
-T0766,id,Deposit account,,Missing
-T0767,in multiples of deposit term,Deposit account,,Missing
-T0768,in multiples of deposit term type enum,Deposit account,,Missing
-T0769,incentive type,Deposit account,,Missing
-T0770,interest calculation days in year type enum,Deposit account,,Missing
-T0771,interest calculation type enum,Deposit account,,Missing
-T0772,interest compounding period enum,Deposit account,,Missing
-T0773,interest posted till date,Deposit account,,Missing
-T0774,interest posting period enum,Deposit account,,Missing
-T0775,is calendar inherited,Deposit account,,Missing
-T0776,is mandatory,Deposit account,,Missing
-T0777,is primary grouping by amount,Deposit account,,Missing
-T0778,last interest calculation date,Deposit account,,Missing
-T0779,lockedin until date derived,Deposit account,,Missing
-T0780,lockin period frequency,Deposit account,,Missing
-T0781,lockin period frequency enum,Deposit account,,Missing
-T0782,mandatory recommended deposit amount,Deposit account,,Missing
-T0783,maturity amount,Deposit account,,Missing
-T0784,maturity date,Deposit account,,Missing
-T0785,max deposit term,Deposit account,,Missing
-T0786,max deposit term type enum,Deposit account,,Missing
-T0787,min balance for interest calculation,Deposit account,,Missing
-T0788,min deposit term,Deposit account,,Missing
-T0789,min deposit term type enum,Deposit account,,Missing
-T0790,min overdraft for interest calculation,Deposit account,,Missing
-T0791,min required balance,Deposit account,,Missing
-T0792,min required opening balance,Deposit account,,Missing
-T0793,name,Deposit account,Description,Inadequate
-T0794,nominal annual interest rate,Deposit account,,Missing
-T0795,nominal annual interest rate overdraft,Deposit account,,Missing
-T0796,number of overdue installments,Deposit account,,Missing
-T0797,on account closure enum,Deposit account,,Missing
-T0798,on hold funds derived,Deposit account,,Missing
-T0799,opportunity id,Deposit account,Unique identifier of 'Opportunity'.,Defined
-T0800,overdraft limit,Deposit account,,Missing
-T0801,period type enum,Deposit account,,Missing
-T0802,pre closure penal applicable,Deposit account,,Missing
-T0803,pre closure penal interest,Deposit account,,Missing
-T0804,pre closure penal interest on enum,Deposit account,,Missing
-T0805,product id,Deposit account,,Missing
-T0806,rejected on date,Deposit account,,Missing
-T0807,rejected on userid,Deposit account,,Missing
-T0808,savings account id,Deposit account,,Missing
-T0809,savings account interest rate chart id,Deposit account,,Missing
-T0810,savings officer id,Deposit account,,Missing
-T0811,start date,Deposit account,,Missing
-T0812,start interest calculation date,Deposit account,,Missing
-T0813,status enum,Deposit account,,Missing
-T0814,sub status enum,Deposit account,,Missing
-T0815,submitted on date,Deposit account,,Missing
-T0816,submitted on userid,Deposit account,,Missing
-T0817,tax group id,Deposit account,,Missing
-T0818,to period,Deposit account,,Missing
-T0819,total annual fees derived,Deposit account,,Missing
-T0820,total deposits derived,Deposit account,,Missing
-T0821,total fees charge derived,Deposit account,,Missing
-T0822,total interest earned derived,Deposit account,,Missing
-T0823,total interest posted derived,Deposit account,,Missing
-T0824,total overdraft interest derived,Deposit account,,Missing
-T0825,total overdue amount,Deposit account,,Missing
-T0826,total penalty charge derived,Deposit account,,Missing
-T0827,total savings amount on hold,Deposit account,,Missing
-T0828,total withdrawal fees derived,Deposit account,,Missing
-T0829,total withdrawals derived,Deposit account,,Missing
-T0830,total withhold tax derived,Deposit account,,Missing
-T0831,transfer interest to linked account,Deposit account,,Missing
-T0832,transfer to savings account id,Deposit account,,Missing
-T0833,withdrawal fee for transfer,Deposit account,,Missing
-T0834,withdrawn on date,Deposit account,,Missing
-T0835,withdrawn on userid,Deposit account,,Missing
-T0836,withhold tax,Deposit account,,Missing
-T0837,account id,Repayment and transaction,,Missing
-T0838,account number,Repayment and transaction,,Missing
-T0839,account transfer details id,Repayment and transaction,,Missing
-T0840,accrual fee charges derived,Repayment and transaction,,Missing
-T0841,accrual interest derived,Repayment and transaction,,Missing
-T0842,accrual penalty charges derived,Repayment and transaction,,Missing
-T0843,amount,Repayment and transaction,,Missing
-T0844,amount paid,Repayment and transaction,,Missing
-T0845,appuser id,Repayment and transaction,,Missing
-T0846,balance end date derived,Repayment and transaction,,Missing
-T0847,balance number of days derived,Repayment and transaction,,Missing
-T0848,bank name,Repayment and transaction,,Missing
-T0849,bank number,Repayment and transaction,,Missing
-T0850,cashier id,Repayment and transaction,,Missing
-T0851,charge amount,Repayment and transaction,,Missing
-T0852,check number,Repayment and transaction,,Missing
-T0853,code,Repayment and transaction,,Missing
-T0854,completed derived,Repayment and transaction,,Missing
-T0855,cumulative balance derived,Repayment and transaction,,Missing
-T0856,currency code,Repayment and transaction,,Missing
-T0857,currency digits,Repayment and transaction,,Missing
-T0858,currency multiplesof,Repayment and transaction,,Missing
-T0859,customer id,Repayment and transaction,,Missing
-T0860,deposit amount,Repayment and transaction,,Missing
-T0861,deposit amount completed derived,Repayment and transaction,,Missing
-T0862,description,Repayment and transaction,,Missing
-T0863,duedate,Repayment and transaction,,Missing
-T0864,entity id,Repayment and transaction,,Missing
-T0865,entity type,Repayment and transaction,,Missing
-T0866,error log,Repayment and transaction,,Missing
-T0867,execution time,Repayment and transaction,,Missing
-T0868,external id,Repayment and transaction,,Missing
-T0869,fee charges amount,Repayment and transaction,,Missing
-T0870,fee charges completed derived,Repayment and transaction,,Missing
-T0871,fee charges portion derived,Repayment and transaction,,Missing
-T0872,fee charges waived derived,Repayment and transaction,,Missing
-T0873,fee charges writtenoff derived,Repayment and transaction,,Missing
-T0874,from customer id,Repayment and transaction,,Missing
-T0875,from loan account id,Repayment and transaction,,Missing
-T0876,from loan transaction id,Repayment and transaction,,Missing
-T0877,from office id,Repayment and transaction,,Missing
-T0878,from savings account id,Repayment and transaction,,Missing
-T0879,from savings transaction id,Repayment and transaction,,Missing
-T0880,fromdate,Repayment and transaction,,Missing
-T0881,id,Repayment and transaction,,Missing
-T0882,installment,Repayment and transaction,,Missing
-T0883,instruction type,Repayment and transaction,,Missing
-T0884,interest amount,Repayment and transaction,,Missing
-T0885,interest completed derived,Repayment and transaction,,Missing
-T0886,interest portion derived,Repayment and transaction,,Missing
-T0887,interest waived derived,Repayment and transaction,,Missing
-T0888,interest writtenoff derived,Repayment and transaction,,Missing
-T0889,is active,Repayment and transaction,,Missing
-T0890,is cash payment,Repayment and transaction,,Missing
-T0891,is loan disbursement,Repayment and transaction,,Missing
-T0892,is manual,Repayment and transaction,,Missing
-T0893,is reversed,Repayment and transaction,,Missing
-T0894,last run date,Repayment and transaction,,Missing
-T0895,loan id,Repayment and transaction,,Missing
-T0896,loan product id,Repayment and transaction,,Missing
-T0897,loan repayment schedule id,Repayment and transaction,,Missing
-T0898,loan reschedule request id,Repayment and transaction,,Missing
-T0899,loan transaction id,Repayment and transaction,,Missing
-T0900,manually adjusted or reversed,Repayment and transaction,,Missing
-T0901,maximum gap,Repayment and transaction,,Missing
-T0902,minimum gap,Repayment and transaction,,Missing
-T0903,name,Repayment and transaction,,Missing
-T0904,obligations met on date,Repayment and transaction,,Missing
-T0905,office id,Repayment and transaction,,Missing
-T0906,order position,Repayment and transaction,,Missing
-T0907,outstanding loan balance derived,Repayment and transaction,,Missing
-T0908,overdraft amount derived,Repayment and transaction,,Missing
-T0909,overpayment portion derived,Repayment and transaction,,Missing
-T0910,payment detail id,Repayment and transaction,,Missing
-T0911,payment type id,Repayment and transaction,,Missing
-T0912,penalty charges amount,Repayment and transaction,,Missing
-T0913,penalty charges completed derived,Repayment and transaction,,Missing
-T0914,penalty charges portion derived,Repayment and transaction,,Missing
-T0915,penalty charges waived derived,Repayment and transaction,,Missing
-T0916,penalty charges writtenoff derived,Repayment and transaction,,Missing
-T0917,principal amount,Repayment and transaction,,Missing
-T0918,principal completed derived,Repayment and transaction,,Missing
-T0919,principal portion derived,Repayment and transaction,,Missing
-T0920,principal writtenoff derived,Repayment and transaction,,Missing
-T0921,priority,Repayment and transaction,,Missing
-T0922,proposed transfer date,Repayment and transaction,,Missing
-T0923,recalculated interest component,Repayment and transaction,,Missing
-T0924,receipt number,Repayment and transaction,,Missing
-T0925,recurrence frequency,Repayment and transaction,,Missing
-T0926,recurrence interval,Repayment and transaction,,Missing
-T0927,recurrence on day,Repayment and transaction,,Missing
-T0928,recurrence on month,Repayment and transaction,,Missing
-T0929,recurrence type,Repayment and transaction,,Missing
-T0930,ref number,Repayment and transaction,,Missing
-T0931,release id of hold amount,Repayment and transaction,,Missing
-T0932,repayment date,Repayment and transaction,,Missing
-T0933,repayment id,Repayment and transaction,,Missing
-T0934,reschedule interest portion,Repayment and transaction,,Missing
-T0935,routing code,Repayment and transaction,,Missing
-T0936,running balance derived,Repayment and transaction,,Missing
-T0937,savings account id,Repayment and transaction,,Missing
-T0938,sort order,Repayment and transaction,,Missing
-T0939,standing instruction id,Repayment and transaction,,Missing
-T0940,status,Repayment and transaction,,Missing
-T0941,status enum,Repayment and transaction,,Missing
-T0942,submitted on,Repayment and transaction,,Missing
-T0943,submitted on date,Repayment and transaction,,Missing
-T0944,to customer id,Repayment and transaction,,Missing
-T0945,to loan account id,Repayment and transaction,,Missing
-T0946,to loan transaction id,Repayment and transaction,,Missing
-T0947,to office id,Repayment and transaction,,Missing
-T0948,to savings account id,Repayment and transaction,,Missing
-T0949,to savings transaction id,Repayment and transaction,,Missing
-T0950,total paid in advance derived,Repayment and transaction,,Missing
-T0951,total paid late derived,Repayment and transaction,,Missing
-T0952,total shares,Repayment and transaction,,Missing
-T0953,transaction amount,Repayment and transaction,,Missing
-T0954,transaction date,Repayment and transaction,,Missing
-T0955,transaction note,Repayment and transaction,,Missing
-T0956,transaction type,Repayment and transaction,,Missing
-T0957,transaction type enum,Repayment and transaction,,Missing
-T0958,transfer type,Repayment and transaction,,Missing
-T0959,type enum,Repayment and transaction,,Missing
-T0960,unit price,Repayment and transaction,,Missing
-T0961,unrecognized income portion,Repayment and transaction,,Missing
-T0962,valid from,Repayment and transaction,,Missing
-T0963,valid till,Repayment and transaction,,Missing
-T0964,value,Repayment and transaction,,Missing
-T0965,account id,Charge and fee,,Missing
-T0966,amount,Charge and fee,,Missing
-T0967,amount outstanding derived,Charge and fee,,Missing
-T0968,amount paid derived,Charge and fee,,Missing
-T0969,amount through charge payment,Charge and fee,,Missing
-T0970,amount waived derived,Charge and fee,,Missing
-T0971,amount writtenoff derived,Charge and fee,,Missing
-T0972,calculation on amount,Charge and fee,,Missing
-T0973,calculation percentage,Charge and fee,,Missing
-T0974,charge amount or percentage,Charge and fee,,Missing
-T0975,charge applies to enum,Charge and fee,,Missing
-T0976,charge calculation enum,Charge and fee,,Missing
-T0977,charge due date,Charge and fee,,Missing
-T0978,charge id,Charge and fee,,Missing
-T0979,charge payment mode enum,Charge and fee,,Missing
-T0980,charge reset date,Charge and fee,,Missing
-T0981,charge time enum,Charge and fee,,Missing
-T0982,charge transaction id,Charge and fee,,Missing
-T0983,credit account id,Charge and fee,,Missing
-T0984,credit account type enum,Charge and fee,,Missing
-T0985,currency code,Charge and fee,,Missing
-T0986,customer charge id,Charge and fee,,Missing
-T0987,customer id,Charge and fee,,Missing
-T0988,customer transaction id,Charge and fee,,Missing
-T0989,debit account id,Charge and fee,,Missing
-T0990,debit account type enum,Charge and fee,,Missing
-T0991,disbursement detail id,Charge and fee,,Missing
-T0992,due date,Charge and fee,,Missing
-T0993,due for collection as of date,Charge and fee,,Missing
-T0994,end date,Charge and fee,,Missing
-T0995,fee frequency,Charge and fee,,Missing
-T0996,fee interval,Charge and fee,,Missing
-T0997,fee on day,Charge and fee,,Missing
-T0998,fee on month,Charge and fee,,Missing
-T0999,free withdrawal charge frequency,Charge and fee,,Missing
-T1000,free withdrawal count,Charge and fee,,Missing
-T1001,frequency number,Charge and fee,,Missing
-T1002,id,Charge and fee,,Missing
-T1003,inactivated on date,Charge and fee,,Missing
-T1004,income or liability account id,Charge and fee,,Missing
-T1005,installment number,Charge and fee,,Missing
-T1006,is active,Charge and fee,,Missing
-T1007,is deleted,Charge and fee,,Missing
-T1008,is free withdrawal,Charge and fee,,Missing
-T1009,is paid derived,Charge and fee,,Missing
-T1010,is payment type,Charge and fee,,Missing
-T1011,is penalty,Charge and fee,,Missing
-T1012,loan charge id,Charge and fee,,Missing
-T1013,loan id,Charge and fee,,Missing
-T1014,loan schedule id,Charge and fee,,Missing
-T1015,loan transaction id,Charge and fee,,Missing
-T1016,max cap,Charge and fee,,Missing
-T1017,min cap,Charge and fee,,Missing
-T1018,name,Charge and fee,,Missing
-T1019,payment type id,Charge and fee,,Missing
-T1020,percentage,Charge and fee,,Missing
-T1021,product id,Charge and fee,,Missing
-T1022,product loan id,Charge and fee,,Missing
-T1023,restart frequency,Charge and fee,,Missing
-T1024,restart frequency enum,Charge and fee,,Missing
-T1025,savings account charge id,Charge and fee,,Missing
-T1026,savings account id,Charge and fee,,Missing
-T1027,savings account transaction id,Charge and fee,,Missing
-T1028,savings product id,Charge and fee,,Missing
-T1029,savings transaction id,Charge and fee,,Missing
-T1030,share transaction id,Charge and fee,,Missing
-T1031,start date,Charge and fee,,Missing
-T1032,tax component id,Charge and fee,,Missing
-T1033,tax group id,Charge and fee,,Missing
-T1034,waived,Charge and fee,,Missing
-T1035,address line 1,Organisation,,Missing
-T1036,address line 2,Organisation,,Missing
-T1037,address line 3,Organisation,,Missing
-T1038,appuser id,Organisation,,Missing
-T1039,bank code,Organisation,Bank Code,Inadequate
-T1040,bank id,Organisation,Unique identifier for entity instances,Defined
-T1041,bank name,Organisation,The name of the custom entity,Defined
-T1042,branch code,Organisation,Imported as part of daily data import to D365,Defined
-T1043,branch id,Organisation,Unique identifier for entity instances,Defined
-T1044,branch manager id,Organisation,Unique identifier of 'User'.,Defined
-T1045,branch name,Organisation,The name of the custom entity,Defined
-T1046,cannot change password,Organisation,,Missing
-T1047,centre id,Organisation,,Missing
-T1048,country,Organisation,,Missing
-T1049,display name,Organisation,,Missing
-T1050,email,Organisation,,Missing
-T1051,email address,Organisation,,Missing
-T1052,enabled,Organisation,,Missing
-T1053,end date,Organisation,,Missing
-T1054,external id,Organisation,,Missing
-T1055,first name,Organisation,,Missing
-T1056,firsttime login remaining,Organisation,,Missing
-T1057,hierarchy,Organisation,,Missing
-T1058,holiday id,Organisation,,Missing
-T1059,id,Organisation,,Missing
-T1060,image id,Organisation,,Missing
-T1061,is active,Organisation,,Missing
-T1062,is deleted,Organisation,,Missing
-T1063,is loan officer,Organisation,,Missing
-T1064,is self service user,Organisation,,Missing
-T1065,joining date,Organisation,,Missing
-T1066,last name,Organisation,,Missing
-T1067,last time password updated,Organisation,,Missing
-T1068,name,Organisation,,Missing
-T1069,nonexpired,Organisation,,Missing
-T1070,nonexpired credentials,Organisation,,Missing
-T1071,nonlocked,Organisation,,Missing
-T1072,office id,Organisation,,Missing
-T1073,opening date,Organisation,,Missing
-T1074,organisational role enum,Organisation,,Missing
-T1075,organisational role parent staff id,Organisation,,Missing
-T1076,parent id,Organisation,,Missing
-T1077,password,Organisation,,Missing
-T1078,password never expires,Organisation,"define if the password, should be check for validity period or not",Defined
-T1079,phone number,Organisation,,Missing
-T1080,removal date,Organisation,,Missing
-T1081,role id,Organisation,,Missing
-T1082,staff id,Organisation,,Missing
-T1083,start date,Organisation,,Missing
-T1084,state,Organisation,,Missing
-T1085,telelphone number,Organisation,,Missing
-T1086,user id,Organisation,,Missing
-T1087,username,Organisation,,Missing
-T1088,zip codes,Organisation,,Missing
-T1089,acc rule id,Accounting,,Missing
-T1090,acc type enum,Accounting,,Missing
-T1091,account id,Accounting,,Missing
-T1092,account usage,Accounting,,Missing
-T1093,allow multiple credits,Accounting,,Missing
-T1094,allow multiple debits,Accounting,,Missing
-T1095,amount,Accounting,,Missing
-T1096,charge id,Accounting,,Missing
-T1097,classification enum,Accounting,,Missing
-T1098,closing date,Accounting,,Missing
-T1099,comments,Accounting,,Missing
-T1100,credit account id,Accounting,,Missing
-T1101,currency code,Accounting,,Missing
-T1102,customer transaction id,Accounting,,Missing
-T1103,debit account id,Accounting,,Missing
-T1104,description,Accounting,,Missing
-T1105,disabled,Accounting,,Missing
-T1106,entity id,Accounting,,Missing
-T1107,entity type enum,Accounting,,Missing
-T1108,entry date,Accounting,,Missing
-T1109,financial account type,Accounting,,Missing
-T1110,financial activity type,Accounting,,Missing
-T1111,gl account id,Accounting,,Missing
-T1112,gl code,Accounting,,Missing
-T1113,hierarchy,Accounting,,Missing
-T1114,id,Accounting,,Missing
-T1115,is deleted,Accounting,,Missing
-T1116,is running balance calculated,Accounting,,Missing
-T1117,loan transaction id,Accounting,,Missing
-T1118,manual entry,Accounting,,Missing
-T1119,manual journal entries allowed,Accounting,,Missing
-T1120,name,Accounting,,Missing
-T1121,office id,Accounting,,Missing
-T1122,office running balance,Accounting,,Missing
-T1123,organisation running balance,Accounting,,Missing
-T1124,parent id,Accounting,,Missing
-T1125,payment details id,Accounting,,Missing
-T1126,payment type,Accounting,,Missing
-T1127,product id,Accounting,,Missing
-T1128,product type,Accounting,,Missing
-T1129,ref number,Accounting,,Missing
-T1130,reversal id,Accounting,,Missing
-T1131,reversed,Accounting,,Missing
-T1132,savings transaction id,Accounting,,Missing
-T1133,share transaction id,Accounting,,Missing
-T1134,system defined,Accounting,,Missing
-T1135,tag id,Accounting,,Missing
-T1136,transaction date,Accounting,,Missing
-T1137,transaction id,Accounting,,Missing
-T1138,type enum,Accounting,,Missing
-T1139,a key,Reference and configuration,,Missing
-T1140,a name,Reference and configuration,,Missing
-T1141,a text,Reference and configuration,,Missing
-T1142,a value,Reference and configuration,,Missing
-T1143,action name,Reference and configuration,,Missing
-T1144,active,Reference and configuration,,Missing
-T1145,amount range from,Reference and configuration,,Missing
-T1146,amount range to,Reference and configuration,,Missing
-T1147,annual interest rate,Reference and configuration,,Missing
-T1148,approve user,Reference and configuration,,Missing
-T1149,calendar id,Reference and configuration,,Missing
-T1150,calendar type enum,Reference and configuration,,Missing
-T1151,can maker checker,Reference and configuration,,Missing
-T1152,code,Reference and configuration,,Missing
-T1153,code description,Reference and configuration,,Missing
-T1154,code id,Reference and configuration,,Missing
-T1155,code name,Reference and configuration,,Missing
-T1156,code score,Reference and configuration,,Missing
-T1157,code value,Reference and configuration,,Missing
-T1158,column alias name,Reference and configuration,,Missing
-T1159,component key,Reference and configuration,,Missing
-T1160,configkey,Reference and configuration,,Missing
-T1161,country code,Reference and configuration,,Missing
-T1162,currency code,Reference and configuration,,Missing
-T1163,currency multiplesof,Reference and configuration,,Missing
-T1164,customer id,Reference and configuration,,Missing
-T1165,date value,Reference and configuration,,Missing
-T1166,decimal places,Reference and configuration,,Missing
-T1167,description,Reference and configuration,,Missing
-T1168,display symbol,Reference and configuration,,Missing
-T1169,duration,Reference and configuration,,Missing
-T1170,enabled,Reference and configuration,,Missing
-T1171,end date,Reference and configuration,,Missing
-T1172,entity,Reference and configuration,,Missing
-T1173,entity id,Reference and configuration,,Missing
-T1174,entity name,Reference and configuration,,Missing
-T1175,entity type enum,Reference and configuration,,Missing
-T1176,enum id,Reference and configuration,,Missing
-T1177,enum message property,Reference and configuration,,Missing
-T1178,enum name,Reference and configuration,,Missing
-T1179,enum type,Reference and configuration,,Missing
-T1180,enum value,Reference and configuration,,Missing
-T1181,extend term daily repayments,Reference and configuration,,Missing
-T1182,extend term holiday repayment,Reference and configuration,,Missing
-T1183,field,Reference and configuration,,Missing
-T1184,first reminder,Reference and configuration,,Missing
-T1185,floating rates id,Reference and configuration,,Missing
-T1186,from date,Reference and configuration,,Missing
-T1187,from period,Reference and configuration,,Missing
-T1188,grouping,Reference and configuration,,Missing
-T1189,id,Reference and configuration,,Missing
-T1190,interest rate,Reference and configuration,,Missing
-T1191,interest rate chart id,Reference and configuration,,Missing
-T1192,internationalized name code,Reference and configuration,,Missing
-T1193,is active,Reference and configuration,,Missing
-T1194,is base lending rate,Reference and configuration,,Missing
-T1195,is differential to base lending rate,Reference and configuration,,Missing
-T1196,is disabled,Reference and configuration,,Missing
-T1197,is enabled,Reference and configuration,,Missing
-T1198,is mandatory,Reference and configuration,,Missing
-T1199,is primary grouping by amount,Reference and configuration,,Missing
-T1200,is system defined,Reference and configuration,,Missing
-T1201,is trap door,Reference and configuration,,Missing
-T1202,location,Reference and configuration,,Missing
-T1203,mapperkey,Reference and configuration,,Missing
-T1204,mapperorder,Reference and configuration,,Missing
-T1205,mappers id,Reference and configuration,,Missing
-T1206,mappervalue,Reference and configuration,,Missing
-T1207,meeting time,Reference and configuration,,Missing
-T1208,name,Reference and configuration,,Missing
-T1209,order position,Reference and configuration,,Missing
-T1210,organisation creditbureau id,Reference and configuration,,Missing
-T1211,percentage,Reference and configuration,,Missing
-T1212,period type enum,Reference and configuration,,Missing
-T1213,permission id,Reference and configuration,,Missing
-T1214,processed,Reference and configuration,,Missing
-T1215,product apply,Reference and configuration,,Missing
-T1216,question id,Reference and configuration,,Missing
-T1217,recurrence,Reference and configuration,,Missing
-T1218,remind by enum,Reference and configuration,,Missing
-T1219,repayment rescheduling enum,Reference and configuration,,Missing
-T1220,repayments rescheduled to,Reference and configuration,,Missing
-T1221,repeating,Reference and configuration,,Missing
-T1222,rescheduling type,Reference and configuration,,Missing
-T1223,response id,Reference and configuration,,Missing
-T1224,role id,Reference and configuration,,Missing
-T1225,score,Reference and configuration,,Missing
-T1226,second reminder,Reference and configuration,,Missing
-T1227,sequence number,Reference and configuration,,Missing
-T1228,start date,Reference and configuration,,Missing
-T1229,status enum,Reference and configuration,,Missing
-T1230,string value,Reference and configuration,,Missing
-T1231,subentity,Reference and configuration,,Missing
-T1232,survey id,Reference and configuration,,Missing
-T1233,template id,Reference and configuration,,Missing
-T1234,text,Reference and configuration,,Missing
-T1235,title,Reference and configuration,,Missing
-T1236,to date,Reference and configuration,,Missing
-T1237,to period,Reference and configuration,,Missing
-T1238,type,Reference and configuration,,Missing
-T1239,user id,Reference and configuration,,Missing
-T1240,valid from,Reference and configuration,,Missing
-T1241,valid to,Reference and configuration,,Missing
-T1242,validation regex,Reference and configuration,,Missing
-T1243,value,Reference and configuration,,Missing
-T1244,value from,Reference and configuration,,Missing
-T1245,value to,Reference and configuration,,Missing
-T1246,access type code value id,Other,,Missing
-T1247,account id,Other,,Missing
-T1248,account type,Other,,Missing
-T1249,active,Other,,Missing
-T1250,alias,Other,,Missing
-T1251,amount,Other,,Missing
-T1252,app user id,Other,,Missing
-T1253,appuser id,Other,,Missing
-T1254,attribute name,Other,,Missing
-T1255,attribute value,Other,,Missing
-T1256,authentication,Other,,Missing
-T1257,authentication id,Other,,Missing
-T1258,calendar instance id,Other,,Missing
-T1259,category id,Other,,Missing
-T1260,category name,Other,,Missing
-T1261,closing balance,Other,,Missing
-T1262,code,Other,,Missing
-T1263,code name,Other,,Missing
-T1264,condition type,Other,,Missing
-T1265,config,Other,,Missing
-T1266,country,Other,,Missing
-T1267,credit account id,Other,,Missing
-T1268,credit bureau id,Other,,Missing
-T1269,credit reports,Other,,Missing
-T1270,creditbureau id,Other,,Missing
-T1271,criteria id,Other,,Missing
-T1272,criteria name,Other,,Missing
-T1273,currency,Other,,Missing
-T1274,customer id,Other,,Missing
-T1275,debit account id,Other,,Missing
-T1276,description,Other,,Missing
-T1277,dimension,Other,,Missing
-T1278,email,Other,,Missing
-T1279,enabled,Other,,Missing
-T1280,end date,Other,,Missing
-T1281,end time,Other,,Missing
-T1282,entiry type,Other,,Missing
-T1283,entity id,Other,,Missing
-T1284,entity type,Other,,Missing
-T1285,entry date,Other,,Missing
-T1286,expense account,Other,,Missing
-T1287,expires in,Other,,Missing
-T1288,expiry date,Other,,Missing
-T1289,file name,Other,,Missing
-T1290,from entity type,Other,,Missing
-T1291,from id,Other,,Missing
-T1292,full day,Other,,Missing
-T1293,group id,Other,,Missing
-T1294,id,Other,,Missing
-T1295,identifier,Other,,Missing
-T1296,implementation key,Other,,Missing
-T1297,incentive type,Other,,Missing
-T1298,interest rate slab id,Other,,Missing
-T1299,is active,Other,,Missing
-T1300,issued,Other,,Missing
-T1301,key,Other,,Missing
-T1302,last run,Other,,Missing
-T1303,last update date,Other,,Missing
-T1304,liability account,Other,,Missing
-T1305,likelihood id,Other,,Missing
-T1306,loan id,Other,,Missing
-T1307,loan transaction id,Other,,Missing
-T1308,location,Other,,Missing
-T1309,max age,Other,,Missing
-T1310,meeting date,Other,,Missing
-T1311,min age,Other,,Missing
-T1312,name,Other,,Missing
-T1313,namespace id,Other,,Missing
-T1314,national id,Other,,Missing
-T1315,need mapping,Other,,Missing
-T1316,note,Other,,Missing
-T1317,note type enum,Other,,Missing
-T1318,office id,Other,,Missing
-T1319,parameter default,Other,,Missing
-T1320,parameter display type,Other,,Missing
-T1321,parameter format type,Other,,Missing
-T1322,parameter label,Other,,Missing
-T1323,parameter name,Other,,Missing
-T1324,parameter sql,Other,,Missing
-T1325,parameter variable,Other,,Missing
-T1326,parent entity id,Other,,Missing
-T1327,parent entity type,Other,,Missing
-T1328,parent id,Other,,Missing
-T1329,ppi name,Other,,Missing
-T1330,prefix,Other,,Missing
-T1331,product,Other,,Missing
-T1332,provision percentage,Other,,Missing
-T1333,query,Other,,Missing
-T1334,refresh token,Other,,Missing
-T1335,regex,Other,,Missing
-T1336,rel id,Other,,Missing
-T1337,report run every,Other,,Missing
-T1338,report run frequency code,Other,,Missing
-T1339,savings account id,Other,,Missing
-T1340,savings account transaction id,Other,,Missing
-T1341,score from,Other,,Missing
-T1342,score to,Other,,Missing
-T1343,second entity id,Other,,Missing
-T1344,second entity type,Other,,Missing
-T1345,select all,Other,,Missing
-T1346,select one,Other,,Missing
-T1347,share account id,Other,,Missing
-T1348,size,Other,,Missing
-T1349,special,Other,,Missing
-T1350,staff id,Other,,Missing
-T1351,start date,Other,,Missing
-T1352,start time,Other,,Missing
-T1353,state,Other,,Missing
-T1354,storage type enum,Other,,Missing
-T1355,table fields,Other,,Missing
-T1356,table name,Other,,Missing
-T1357,teller id,Other,,Missing
-T1358,to entity type,Other,,Missing
-T1359,to id,Other,,Missing
-T1360,token,Other,,Missing
-T1361,token id,Other,,Missing
-T1362,token type,Other,,Missing
-T1363,transfer limit,Other,,Missing
-T1364,type,Other,,Missing
-T1365,url,Other,,Missing
-T1366,user name,Other,,Missing
-T1367,username,Other,,Missing
-T1368,valid from,Other,,Missing
-T1369,valid to,Other,,Missing
-T1370,a value,Platform,,Missing
-T1371,account id,Platform,,Missing
-T1372,account number,Platform,,Missing
-T1373,action,Platform,,Missing
-T1374,action name,Platform,,Missing
-T1375,active stage started on,Platform,Date and time when current active stage is started,Defined
-T1376,actor,Platform,,Missing
-T1377,api get url,Platform,,Missing
-T1378,application table name,Platform,,Missing
-T1379,approved on date,Platform,,Missing
-T1380,approved on userid,Platform,,Missing
-T1381,authentication token,Platform,,Missing
-T1382,bpf duration,Platform,Duration of Business Process Flow,Defined
-T1383,business process flow instance id,Platform,Unique identifier for entity instances,Defined
-T1384,business rule id,Platform,,Missing
-T1385,cache type enum,Platform,,Missing
-T1386,campaign id,Platform,,Missing
-T1387,campaign name,Platform,,Missing
-T1388,campaign trigger type,Platform,,Missing
-T1389,campaign type,Platform,,Missing
-T1390,category,Platform,,Missing
-T1391,checked on date,Platform,,Missing
-T1392,checker id,Platform,,Missing
-T1393,closed on date,Platform,,Missing
-T1394,closed on userid,Platform,,Missing
-T1395,command as json,Platform,,Missing
-T1396,completed,Platform,,Missing
-T1397,completed on,Platform,Date and time when Business Process Flow instance is completed.,Defined
-T1398,core report,Platform,,Missing
-T1399,create time,Platform,,Missing
-T1400,created at,Platform,,Missing
-T1401,created by,Platform,Unique identifier of 'User'.,Defined
-T1402,created by,Platform,,Missing
-T1403,created by id,Platform,,Missing
-T1404,created date,Platform,,Missing
-T1405,created on,Platform,Date and time when the record was created.,Defined
-T1406,created on,Platform,,Missing
-T1407,created on behalf by,Platform,Unique identifier of the delegate user who created the record.,Defined
-T1408,creditbureau id,Platform,,Missing
-T1409,cron expression,Platform,,Missing
-T1410,currently running,Platform,,Missing
-T1411,customer id,Platform,Unique identifier of 'Contact'.,Defined
-T1412,customer id,Platform,,Missing
-T1413,delivered on date,Platform,,Missing
-T1414,deprecated stage id,Platform,Contains the id of the stage where the entity is located.,Defined
-T1415,deprecated traversed path,Platform,A comma separated list of string values representing the unique identifiers of stages in a Business Process Flow Instance in the order that they occur.,Defined
-T1416,description,Platform,,Missing
-T1417,display name,Platform,,Missing
-T1418,document id,Platform,,Missing
-T1419,email,Platform,,Missing
-T1420,email address,Platform,,Missing
-T1421,email attachment file format,Platform,,Missing
-T1422,email campaign id,Platform,,Missing
-T1423,email message,Platform,,Missing
-T1424,email recipients,Platform,,Missing
-T1425,email subject,Platform,,Missing
-T1426,enabled,Platform,,Missing
-T1427,end datetime,Platform,,Missing
-T1428,end time,Platform,,Missing
-T1429,entity id,Platform,,Missing
-T1430,entity image,Platform,Shows the default image for the record.,Defined
-T1431,entity name,Platform,,Missing
-T1432,entity subtype,Platform,,Missing
-T1433,entity type,Platform,,Missing
-T1434,error log,Platform,,Missing
-T1435,error message,Platform,,Missing
-T1436,exchange rate,Platform,Shows the conversion rate of the record's currency. The exchange rate is used to convert all money fields in the record from the local currency to the system's default currency.,Defined
-T1437,execute misfired jobs,Platform,,Missing
-T1438,external id,Platform,,Missing
-T1439,external service id,Platform,,Missing
-T1440,failure count,Platform,,Missing
-T1441,field name,Platform,,Missing
-T1442,field type,Platform,,Missing
-T1443,field value,Platform,,Missing
-T1444,first name,Platform,,Missing
-T1445,group id,Platform,,Missing
-T1446,group name,Platform,,Missing
-T1447,hook id,Platform,,Missing
-T1448,hook template id,Platform,,Missing
-T1449,id,Platform,,Missing
-T1450,import sequence number,Platform,Sequence number of the import that created this record.,Defined
-T1451,import time,Platform,,Missing
-T1452,initializing errorlog,Platform,,Missing
-T1453,is active,Platform,,Missing
-T1454,is deleted,Platform,,Missing
-T1455,is misfired,Platform,,Missing
-T1456,is mismatched job,Platform,,Missing
-T1457,is notification,Platform,,Missing
-T1458,is read,Platform,,Missing
-T1459,is suspended,Platform,,Missing
-T1460,is system generated,Platform,,Missing
-T1461,is visible,Platform,,Missing
-T1462,job id,Platform,,Missing
-T1463,job key,Platform,,Missing
-T1464,journal entry created,Platform,,Missing
-T1465,last modified date,Platform,,Missing
-T1466,last name,Platform,,Missing
-T1467,last trigger date,Platform,,Missing
-T1468,lastmodifiedby id,Platform,,Missing
-T1469,loan id,Platform,,Missing
-T1470,made on date,Platform,,Missing
-T1471,maker id,Platform,,Missing
-T1472,member type,Platform,,Missing
-T1473,message,Platform,,Missing
-T1474,modified by,Platform,Unique identifier of 'User'.,Defined
-T1475,modified by,Platform,,Missing
-T1476,modified on,Platform,Date and time when the record was modified.,Defined
-T1477,modified on,Platform,,Missing
-T1478,modified on behalf by,Platform,Unique identifier of the delegate user who modified the record.,Defined
-T1479,name,Platform,Description,Inadequate
-T1480,name,Platform,,Missing
-T1481,next run datetime,Platform,,Missing
-T1482,next run time,Platform,,Missing
-T1483,next trigger date,Platform,,Missing
-T1484,node id,Platform,,Missing
-T1485,notification content,Platform,,Missing
-T1486,notification id,Platform,,Missing
-T1487,number of runs,Platform,,Missing
-T1488,object identifier,Platform,,Missing
-T1489,object type,Platform,,Missing
-T1490,office id,Platform,,Missing
-T1491,optional,Platform,,Missing
-T1492,organisation creditbureau id,Platform,,Missing
-T1493,organisation id,Platform,Unique identifier of 'Organization'.,Defined
-T1494,overridden created on,Platform,Date and time that the record was migrated.,Defined
-T1495,param value,Platform,,Missing
-T1496,parameter id,Platform,,Missing
-T1497,parameter name,Platform,,Missing
-T1498,parameter value,Platform,,Missing
-T1499,password,Platform,,Missing
-T1500,phone number,Platform,,Missing
-T1501,placeholder,Platform,,Missing
-T1502,previous run datetime,Platform,,Missing
-T1503,previous run error log,Platform,,Missing
-T1504,previous run error message,Platform,,Missing
-T1505,previous run start time,Platform,,Missing
-T1506,previous run status,Platform,,Missing
-T1507,process id,Platform,Contains the id of the process associated with the entity.,Defined
-T1508,processing result enum,Platform,,Missing
-T1509,product id,Platform,,Missing
-T1510,provider id,Platform,,Missing
-T1511,recurrence,Platform,,Missing
-T1512,recurrence start date,Platform,,Missing
-T1513,registered table name,Platform,,Missing
-T1514,report category,Platform,,Missing
-T1515,report id,Platform,,Missing
-T1516,report name,Platform,,Missing
-T1517,report parameter name,Platform,,Missing
-T1518,report sql,Platform,,Missing
-T1519,report subtype,Platform,,Missing
-T1520,report type,Platform,,Missing
-T1521,reset scheduler on bootup,Platform,,Missing
-T1522,resource id,Platform,,Missing
-T1523,run as userid,Platform,,Missing
-T1524,savings account id,Platform,,Missing
-T1525,scheduler group,Platform,,Missing
-T1526,self service user report,Platform,,Missing
-T1527,staff id,Platform,,Missing
-T1528,start datetime,Platform,,Missing
-T1529,start time,Platform,,Missing
-T1530,state code,Platform,"Shows whether the opportunity is open, won, or lost. Won and lost opportunities are read-only and can't be edited until they are reactivated.",Defined
-T1531,status,Platform,,Missing
-T1532,status code,Platform,Reason for the status of the Mortgage Application w/ Financial Product,Defined
-T1533,status enum,Platform,,Missing
-T1534,stretchy report id,Platform,,Missing
-T1535,stretchy report param map,Platform,,Missing
-T1536,sub value or type,Platform,,Missing
-T1537,submitted by,Platform,,Missing
-T1538,submitted by user id,Platform,,Missing
-T1539,submitted on date,Platform,,Missing
-T1540,submitted on userid,Platform,,Missing
-T1541,subresource id,Platform,,Missing
-T1542,subscription date,Platform,,Missing
-T1543,success count,Platform,,Missing
-T1544,system defined,Platform,,Missing
-T1545,task priority,Platform,,Missing
-T1546,template id,Platform,,Missing
-T1547,time zone rule version number,Platform,For internal use only.,Defined
-T1548,title,Platform,,Missing
-T1549,topic id,Platform,,Missing
-T1550,total records,Platform,,Missing
-T1551,transaction currency id,Platform,Unique identifier of 'Currency'.,Defined
-T1552,transaction id,Platform,,Missing
-T1553,traversed path,Platform,Comma delimited string of process stage ids that represent visited stages of the Business Process Flow instance.,Defined
-T1554,trigger type,Platform,,Missing
-T1555,type,Platform,,Missing
-T1556,ugd template id,Platform,,Missing
-T1557,updated by,Platform,,Missing
-T1558,updated on,Platform,,Missing
-T1559,updatedon date,Platform,,Missing
-T1560,updates allowed,Platform,,Missing
-T1561,use report,Platform,,Missing
-T1562,user id,Platform,,Missing
-T1563,username,Platform,,Missing
-T1564,utc conversion time zone code,Platform,Time zone code that was in use when the record was created.,Defined
-T1565,value,Platform,,Missing
-T1566,version,Platform,,Missing
+T0096,id (c_account_number_format),Customer,,Missing
+T0097,id (client_device_registration),Customer,,Missing
+T0098,id (glim_accounts),Customer,,Missing
+T0099,id (gsim_accounts),Customer,,Missing
+T0100,id (m_address),Customer,,Missing
+T0101,id (m_client),Customer,,Missing
+T0102,id (m_client_address),Customer,,Missing
+T0103,id (m_client_attendance),Customer,,Missing
+T0104,id (m_client_identifier),Customer,,Missing
+T0105,id (m_client_non_person),Customer,,Missing
+T0106,id (m_family_members),Customer,,Missing
+T0107,id (m_group),Customer,,Missing
+T0108,id (m_group_level),Customer,,Missing
+T0109,id (m_group_roles),Customer,,Missing
+T0110,id (m_pocket_accounts_mapping),Customer,,Missing
+T0111,id (m_portfolio_account_associations),Customer,,Missing
+T0112,id (m_selfservice_user_client_mapping),Customer,,Missing
+T0113,id (m_share_account),Customer,,Missing
+T0114,id (m_share_account_dividend_details),Customer,,Missing
+T0115,id expiry date,Customer,The date of expiry of the identification document provided by the person.,Defined
+T0116,id number (KYC),Customer,The number of the identification document provided by the person such as the passport number or the national ID card number.,Defined
+T0117,id type (Contact),Customer,"The type of identification document that the prospect has provided to the bank such as passport or national ID card in case of Retail prospect, or the trade license or registration certificate, in cas",Defined
+T0118,id type (KYC),Customer,The type of identification document that the person has provided to the bank such as passport or national ID card.,Defined
+T0119,image id,Customer,,Missing
+T0120,implemented limit,Customer,Total credit line/limit implemented in the core banking system or Limit Management System for the client to utilize.,Defined
+T0121,implemented limit base,Customer,Value of the Implemented Limit in base currency.,Defined
+T0122,incorp number,Customer,,Missing
+T0123,incorp validity till,Customer,,Missing
+T0124,is active,Customer,,Missing
+T0125,is dependent,Customer,,Missing
+T0126,is minor,Customer,Indication of whether the person is Minor.,Defined
+T0127,is staff,Customer,,Missing
+T0128,kyc country,Customer,Country for which KYC has been performed against the customer. Each country may have different set of fields for KYC. This flag drives the system to show or hide the necessary fields.,Defined
+T0129,kyc id,Customer,Unique identifier for entity instances,Defined
+T0130,kyc prepared on,Customer,Date on which KYC check was performed.,Defined
+T0131,last name,Customer,Last name of the person.,Defined
+T0132,latitude,Customer,,Missing
+T0133,lead id,Customer,Unique identifier of 'Lead'.,Defined
+T0134,legal form enum,Customer,,Missing
+T0135,level id,Customer,,Missing
+T0136,level name,Customer,,Missing
+T0137,limit review date,Customer,Date on which the company’s main credit line/limit will be expired.,Defined
+T0138,linked loan account id,Customer,,Missing
+T0139,linked savings account id,Customer,,Missing
+T0140,loan account id,Customer,,Missing
+T0141,loan status id,Customer,,Missing
+T0142,lockin period frequency,Customer,,Missing
+T0143,lockin period frequency enum,Customer,,Missing
+T0144,longitude,Customer,,Missing
+T0145,main business line cv id,Customer,,Missing
+T0146,marital status cv id,Customer,,Missing
+T0147,meeting id,Customer,,Missing
+T0148,middle name,Customer,Middle name of the person.,Defined
+T0149,minimum active period frequency,Customer,,Missing
+T0150,minimum active period frequency enum,Customer,,Missing
+T0151,monthly income,Customer,The person’s  income per month.,Defined
+T0152,monthly income base,Customer,Value of the Monthly Income in base currency.,Defined
+T0153,monthly liabilities,Customer,Monthly Liabilities of the customer including loan payments and other monthly liabilities.,Defined
+T0154,monthly liabilities base,Customer,Value of the Monthly Liabilities in base currency.,Defined
+T0155,msfsi kyc id,Customer,Unique identifier of 'KYC'.,Defined
+T0156,name (Company360),Customer,Description,Inadequate
+T0157,name (CompanyOnboarding),Customer,Description,Inadequate
+T0158,name (ContactOnboardingFromProspect),Customer,Description,Inadequate
+T0159,name (CustomerJourney),Customer,Description,Inadequate
+T0160,name (KYC),Customer,The name of the custom entity.,Defined
+T0161,nationality,Customer,The person’s primary nationality.,Defined
+T0162,nature of business,Customer,Nature of the company’s business,Defined
+T0163,office id,Customer,,Missing
+T0164,office joining date,Customer,,Missing
+T0165,parent deposit,Customer,,Missing
+T0166,parent id,Customer,,Missing
+T0167,past due since,Customer,The date on which the company missed the first payment against the borrowings.,Defined
+T0168,phone number,Customer,The primary mobile phone number for the person.,Defined
+T0169,place of birth,Customer,The person’s place of birth as per the identification document.,Defined
+T0170,pocket id,Customer,,Missing
+T0171,postal code,Customer,,Missing
+T0172,preferred branch id,Customer,Unique identifier of 'Branch'.,Defined
+T0173,prefix character,Customer,,Missing
+T0174,prefix type enum,Customer,,Missing
+T0175,primary customer id,Customer,Unique identifier of 'Contact'.,Defined
+T0176,principal amount,Customer,,Missing
+T0177,product id,Customer,,Missing
+T0178,profession cv id,Customer,,Missing
+T0179,profit tier,Customer,Internal ranking of the commercial customer based on profitability to the bank,Defined
+T0180,proposed transfer date,Customer,,Missing
+T0181,qualification,Customer,,Missing
+T0182,reactivated on date,Customer,,Missing
+T0183,reactivated on userid,Customer,,Missing
+T0184,recursable,Customer,,Missing
+T0185,refresh token validity,Customer,,Missing
+T0186,registration id,Customer,,Missing
+T0187,reject reason cv id,Customer,,Missing
+T0188,rejected date,Customer,,Missing
+T0189,rejected on date,Customer,,Missing
+T0190,rejected on userid,Customer,,Missing
+T0191,rejected userid,Customer,,Missing
+T0192,relationship cv id,Customer,,Missing
+T0193,remarks,Customer,,Missing
+T0194,reopened by userid,Customer,,Missing
+T0195,reopened on date,Customer,,Missing
+T0196,residency status,Customer,The person’s status of residency in the country where he/she has a relationship with the bank.,Defined
+T0197,resident in country since,Customer,Date from which the person has been resident of the country (if the person not a citizen and is a resident in the country where he/she has a relationship with the bank).,Defined
+T0198,resource ids,Customer,,Missing
+T0199,return on capital,Customer,The rate of risk adjusted return on capital of the company.,Defined
+T0200,review frequency,Customer,The frequency based on which customer must be reviewed.,Defined
+T0201,risk level,Customer,The general risk level of the customer.,Defined
+T0202,risk rating,Customer,The rating assigned to the client by the bank in overall risk as reported by risk rating tools such as Moody’s.,Defined
+T0203,role cv id,Customer,,Missing
+T0204,savings account id,Customer,,Missing
+T0205,savings status id,Customer,,Missing
+T0206,savings transaction id,Customer,,Missing
+T0207,scope,Customer,,Missing
+T0208,staff id,Customer,,Missing
+T0209,state province id,Customer,,Missing
+T0210,status (m_client_identifier),Customer,,Missing
+T0211,status (m_share_account_dividend_details),Customer,,Missing
+T0212,status enum,Customer,,Missing
+T0213,street,Customer,,Missing
+T0214,sub status,Customer,,Missing
+T0215,submitted date,Customer,,Missing
+T0216,submitted on date,Customer,,Missing
+T0217,submitted on userid,Customer,,Missing
+T0218,submitted userid,Customer,,Missing
+T0219,super parent,Customer,,Missing
+T0220,total approved shares,Customer,,Missing
+T0221,total deposits,Customer,The total amount of Assets Under Management for the person with the bank as of now (total deposits and investments that the customer has with the bank).,Defined
+T0222,total deposits base,Customer,Value of the Total Deposits in base currency.,Defined
+T0223,total limit,Customer,Total credit line/limit assigned to the company by our bank.,Defined
+T0224,total limit base,Customer,Value of the Total Limit in base currency.,Defined
+T0225,total loans,Customer,The total amount of Risks Under Management for the person with the bank as of now (total outstanding amount of loans and credit cards).,Defined
+T0226,total loans base,Customer,Value of the Total Loans in base currency.,Defined
+T0227,total past due,Customer,Total amount of borrowings for which the repayment by the client is overdue.,Defined
+T0228,total past due base,Customer,Value of the Total Past Due in base currency.,Defined
+T0229,total pending shares,Customer,,Missing
+T0230,town village,Customer,,Missing
+T0231,transfer to office id,Customer,,Missing
+T0232,utilized limit,Customer,Total credit that has been utilized by the company from the assigned limit (by cash based and non-cash based borrowings).,Defined
+T0233,utilized limit base,Customer,Value of the Utilized Limit in base currency.,Defined
+T0234,visa expiry,Customer,The expiry date of the person’s residence permit in the country where he/she has a relationship with the bank.,Defined
+T0235,waive charges,Customer,Indication of whether the charges against different services and transactions must be waived for the customer. Charge waiver flag would be set to Yes for specific customers by the bank based on custom,Defined
+T0236,web server redirect uri,Customer,,Missing
+T0237,withdraw on userid,Customer,,Missing
+T0238,withdraw reason cv id,Customer,,Missing
+T0239,withdrawn on date,Customer,,Missing
+T0240,account id,Loan,Unique identifier of 'Account'.,Defined
+T0241,account number,Loan,,Missing
+T0242,account transfer details id,Loan,,Missing
+T0243,accrued till,Loan,,Missing
+T0244,allow compounding on eod,Loan,,Missing
+T0245,allow partial period interest calcualtion,Loan,,Missing
+T0246,amortization method enum,Loan,,Missing
+T0247,amount (m_loan_interest_recalculation_additional_details),Loan,,Missing
+T0248,annual nominal interest rate,Loan,,Missing
+T0249,applicable date,Loan,,Missing
+T0250,applied on loan status,Loan,,Missing
+T0251,approved by user id,Loan,,Missing
+T0252,approved on date,Loan,,Missing
+T0253,approved on userid,Loan,,Missing
+T0254,approved principal,Loan,,Missing
+T0255,arrearstolerance amount,Loan,,Missing
+T0256,category id,Loan,,Missing
+T0257,closed on date,Loan,,Missing
+T0258,closed on userid,Loan,,Missing
+T0259,closure loan id,Loan,,Missing
+T0260,completed on,Loan,Date and time when Business Process Flow instance is completed.,Defined
+T0261,compound type enum,Loan,,Missing
+T0262,compounding frequency interval,Loan,,Missing
+T0263,compounding frequency nth day enum,Loan,,Missing
+T0264,compounding frequency on day,Loan,,Missing
+T0265,compounding frequency type enum,Loan,,Missing
+T0266,compounding frequency weekday enum,Loan,,Missing
+T0267,create standing instruction at disbursement,Loan,,Missing
+T0268,criteria id,Loan,,Missing
+T0269,currency code,Loan,,Missing
+T0270,currency digits,Loan,,Missing
+T0271,currency multiplesof,Loan,,Missing
+T0272,customer id,Loan,,Missing
+T0273,date value (m_loan_term_variations),Loan,,Missing
+T0274,days in month enum,Loan,,Missing
+T0275,days in year enum,Loan,,Missing
+T0276,decimal value,Loan,,Missing
+T0277,disbursed on date,Loan,,Missing
+T0278,disbursed on userid,Loan,,Missing
+T0279,effective date,Loan,,Missing
+T0280,end date,Loan,,Missing
+T0281,expected disburse date,Loan,,Missing
+T0282,expected disbursed on date,Loan,,Missing
+T0283,expected firstrepaymenton date,Loan,,Missing
+T0284,expected maturedon date,Loan,,Missing
+T0285,expense account,Loan,,Missing
+T0286,external id,Loan,,Missing
+T0287,fee charges charged derived,Loan,,Missing
+T0288,fee charges in advance derived,Loan,,Missing
+T0289,fee charges outstanding derived,Loan,,Missing
+T0290,fee charges overdue derived,Loan,,Missing
+T0291,fee charges repaid derived,Loan,,Missing
+T0292,fee charges waived derived,Loan,,Missing
+T0293,fee charges writtenoff derived,Loan,,Missing
+T0294,fixed emi amount,Loan,,Missing
+T0295,fixed principal percentage per installment,Loan,,Missing
+T0296,fund id,Loan,,Missing
+T0297,glim id,Loan,,Missing
+T0298,grace interest free periods,Loan,,Missing
+T0299,grace on arrears ageing,Loan,,Missing
+T0300,grace on interest periods,Loan,,Missing
+T0301,grace on principal periods,Loan,,Missing
+T0302,group id,Loan,,Missing
+T0303,guarantee amount derived,Loan,,Missing
+T0304,history id,Loan,,Missing
+T0305,id (m_creditbureau_loanproduct_mapping),Loan,,Missing
+T0306,id (m_loan),Loan,,Missing
+T0307,id (m_loan_disbursement_detail),Loan,,Missing
+T0308,id (m_loan_interest_recalculation_additional_details),Loan,,Missing
+T0309,id (m_loan_officer_assignment_history),Loan,,Missing
+T0310,id (m_loan_recalculation_details),Loan,,Missing
+T0311,id (m_loan_reschedule_request),Loan,,Missing
+T0312,id (m_loan_reschedule_request_term_variations_mapping),Loan,,Missing
+T0313,id (m_loan_term_variations),Loan,,Missing
+T0314,id (m_loan_topup),Loan,,Missing
+T0315,id (m_loanproduct_provisioning_entry),Loan,,Missing
+T0316,id (m_loanproduct_provisioning_mapping),Loan,,Missing
+T0317,interest calculated from date,Loan,,Missing
+T0318,interest calculated in period enum,Loan,,Missing
+T0319,interest charged derived,Loan,,Missing
+T0320,interest in advance derived,Loan,,Missing
+T0321,interest method enum,Loan,,Missing
+T0322,interest outstanding derived,Loan,,Missing
+T0323,interest overdue derived,Loan,,Missing
+T0324,interest period frequency enum,Loan,,Missing
+T0325,interest rate differential,Loan,,Missing
+T0326,interest recalcualated on,Loan,,Missing
+T0327,interest recalculation enabled,Loan,,Missing
+T0328,interest repaid derived,Loan,,Missing
+T0329,interest waived derived,Loan,,Missing
+T0330,interest writtenoff derived,Loan,,Missing
+T0331,is active,Loan,,Missing
+T0332,is compounding to be posted as transaction,Loan,,Missing
+T0333,is creditcheck mandatory,Loan,,Missing
+T0334,is equal amortization,Loan,,Missing
+T0335,is floating interest rate,Loan,,Missing
+T0336,is npa,Loan,,Missing
+T0337,is specific to installment,Loan,,Missing
+T0338,is topup,Loan,,Missing
+T0339,liability account,Loan,,Missing
+T0340,loan counter,Loan,,Missing
+T0341,loan id,Loan,,Missing
+T0342,loan officer id,Loan,,Missing
+T0343,loan product counter,Loan,,Missing
+T0344,loan product id,Loan,,Missing
+T0345,loan repayment schedule id,Loan,,Missing
+T0346,loan reschedule request id,Loan,,Missing
+T0347,loan status id,Loan,,Missing
+T0348,loan sub status id,Loan,,Missing
+T0349,loan term variations id,Loan,,Missing
+T0350,loan transaction strategy id,Loan,,Missing
+T0351,loan type enum,Loan,,Missing
+T0352,loanpurpose cv id,Loan,,Missing
+T0353,maturedon date,Loan,,Missing
+T0354,max outstanding loan balance,Loan,,Missing
+T0355,name (CommercialLoan),Loan,Description,Inadequate
+T0356,net disbursal amount,Loan,,Missing
+T0357,nominal interest rate per period,Loan,,Missing
+T0358,number of repayments,Loan,,Missing
+T0359,office id,Loan,,Missing
+T0360,opportunity id,Loan,Unique identifier of 'Opportunity'.,Defined
+T0361,organisation creditbureau id,Loan,,Missing
+T0362,overdue in days,Loan,,Missing
+T0363,overdue since date derived,Loan,,Missing
+T0364,parent id,Loan,,Missing
+T0365,penalty charges charged derived,Loan,,Missing
+T0366,penalty charges in advance derived,Loan,,Missing
+T0367,penalty charges outstanding derived,Loan,,Missing
+T0368,penalty charges overdue derived,Loan,,Missing
+T0369,penalty charges repaid derived,Loan,,Missing
+T0370,penalty charges waived derived,Loan,,Missing
+T0371,penalty charges writtenoff derived,Loan,,Missing
+T0372,principal,Loan,,Missing
+T0373,principal amount,Loan,,Missing
+T0374,principal amount proposed,Loan,,Missing
+T0375,principal disbursed derived,Loan,,Missing
+T0376,principal in advance derived,Loan,,Missing
+T0377,principal outstanding derived,Loan,,Missing
+T0378,principal overdue derived,Loan,,Missing
+T0379,principal repaid derived,Loan,,Missing
+T0380,principal writtenoff derived,Loan,,Missing
+T0381,product id,Loan,,Missing
+T0382,rate id,Loan,,Missing
+T0383,recalculate interest,Loan,"If set to 1, interest will be recalculated starting from the reschedule period.",Defined
+T0384,recurring moratorium principal periods,Loan,,Missing
+T0385,rejected by user id,Loan,,Missing
+T0386,rejected on date,Loan,,Missing
+T0387,rejected on userid,Loan,,Missing
+T0388,repay every,Loan,,Missing
+T0389,repayment period frequency enum,Loan,,Missing
+T0390,reschedule from date,Loan,Rescheduling will start from the installment with due date similar to this date.,Defined
+T0391,reschedule from installment,Loan,Rescheduling will start from this installment,Defined
+T0392,reschedule reason comment,Loan,Text provided in addition to the reason code value,Defined
+T0393,reschedule reason cv id,Loan,ID of code value of reason for rescheduling,Defined
+T0394,reschedule strategy enum,Loan,,Missing
+T0395,rescheduledon date,Loan,,Missing
+T0396,rescheduledon userid,Loan,,Missing
+T0397,reseve amount,Loan,,Missing
+T0398,rest frequency interval,Loan,,Missing
+T0399,rest frequency nth day enum,Loan,,Missing
+T0400,rest frequency on day,Loan,,Missing
+T0401,rest frequency type enum,Loan,,Missing
+T0402,rest frequency weekday enum,Loan,,Missing
+T0403,skip creditcheck in failure,Loan,,Missing
+T0404,stale period,Loan,,Missing
+T0405,start date,Loan,,Missing
+T0406,status enum,Loan,,Missing
+T0407,submitted on date,Loan,,Missing
+T0408,submitted on userid,Loan,,Missing
+T0409,sync disbursement with meeting,Loan,,Missing
+T0410,term frequency,Loan,,Missing
+T0411,term period frequency enum,Loan,,Missing
+T0412,term type,Loan,,Missing
+T0413,topup amount,Loan,,Missing
+T0414,total charges due at disbursement derived,Loan,,Missing
+T0415,total costofloan derived,Loan,,Missing
+T0416,total expected costofloan derived,Loan,,Missing
+T0417,total expected repayment derived,Loan,,Missing
+T0418,total in advance derived,Loan,,Missing
+T0419,total outstanding derived,Loan,,Missing
+T0420,total overdue derived,Loan,,Missing
+T0421,total overpaid derived,Loan,,Missing
+T0422,total recovered derived,Loan,,Missing
+T0423,total repayment derived,Loan,,Missing
+T0424,total waived derived,Loan,,Missing
+T0425,total writtenoff derived,Loan,,Missing
+T0426,withdrawn on date,Loan,,Missing
+T0427,withdrawn on userid,Loan,,Missing
+T0428,writeoff reason cv id,Loan,,Missing
+T0429,writtenoffon date,Loan,,Missing
+T0430,completed on,Loan application,Date and time when Business Process Flow instance is completed.,Defined
+T0431,cost of property,Loan application,The price of the property for which customer is applying for the loan.,Defined
+T0432,cost of property base,Loan application,Value of the Cost of Property in base currency.,Defined
+T0433,customer id,Loan application,Unique identifier of 'Contact'.,Defined
+T0434,down payment,Loan application,The total down payment that customer has made against the car or property for which he is applying for the loan.,Defined
+T0435,down payment base,Loan application,Value of the Down Payment in base currency.,Defined
+T0436,employer,Loan application,"The name of the company where the prospect is employed, for retail prospects.",Defined
+T0437,id number (Lead),Loan application,The number of the identification document provided by the person or company.,Defined
+T0438,interest rate,Loan application,The rate of interest applicable to the product. The applicable rate must be fetched from the product catalog based on the requested amount.,Defined
+T0439,interested product id,Loan application,Unique identifier of 'Product'.,Defined
+T0440,lead id,Loan application,Unique identifier of the workflow associated to the Business Process Flow instance.,Defined
+T0441,name (MortgageApplication),Loan application,Description,Inadequate
+T0442,opportunity id,Loan application,Unique identifier of the workflow associated to the Business Process Flow instance.,Defined
+T0443,preferred follow up time,Loan application,Convenient time for the customer to be contacted.,Defined
+T0444,product id,Loan application,Unique identifier of 'Product'.,Defined
+T0445,prospect type,Loan application,Flag indicating the type of the prospect.,Defined
+T0446,purpose of loan,Loan application,The reason or purpose for which customer is applying for the loan.,Defined
+T0447,referred by ext id,Loan application,Unique identifier of 'Contact'.,Defined
+T0448,referred by internal id,Loan application,Unique identifier of 'User'.,Defined
+T0449,requested amount,Loan application,The amount of the product that customer is applying for such as the loan amount or card limit.,Defined
+T0450,requested amount base,Loan application,Value of the Requested Amount in base currency.,Defined
+T0451,term of loan,Loan application,The number of months that customer is requesting as term of the loan.,Defined
+T0452,account associations id,Collateral,,Missing
+T0453,address line 1,Collateral,,Missing
+T0454,address line 2,Collateral,,Missing
+T0455,amount (m_guarantor_funding_details),Collateral,,Missing
+T0456,amount released derived,Collateral,,Missing
+T0457,amount remaining derived,Collateral,,Missing
+T0458,amount transfered derived,Collateral,,Missing
+T0459,base price,Collateral,,Missing
+T0460,city,Collateral,,Missing
+T0461,collateral id,Collateral,Unique identifier for entity instances,Defined
+T0462,collateral type,Collateral,Type of collateral provided by the client as security against the loan.,Defined
+T0463,collateral value,Collateral,The value of the collateral as per the evaluation done.,Defined
+T0464,collateral value base,Collateral,Value of the Collateral Value in base currency.,Defined
+T0465,comment,Collateral,,Missing
+T0466,country,Collateral,,Missing
+T0467,coverage,Collateral,The amount of the loan that is secured/covered by the specified collateral.,Defined
+T0468,currency,Collateral,,Missing
+T0469,customer collateral id,Collateral,,Missing
+T0470,customer id,Collateral,,Missing
+T0471,customer reln cv id,Collateral,,Missing
+T0472,date of valuation,Collateral,The date on which the collateral was evaluated/appraised.,Defined
+T0473,deposit on hold transaction id,Collateral,,Missing
+T0474,description,Collateral,Description of the collateral.,Defined
+T0475,dob,Collateral,,Missing
+T0476,entity id,Collateral,,Missing
+T0477,evaluated by,Collateral,The name of the firm that evaluated/appraised the collateral.,Defined
+T0478,financial product id,Collateral,Unique identifier of 'FinancialProduct'.,Defined
+T0479,first name,Collateral,,Missing
+T0480,guarantor fund detail id,Collateral,,Missing
+T0481,guarantor id,Collateral,,Missing
+T0482,house phone number,Collateral,,Missing
+T0483,id (m_client_collateral_management),Collateral,,Missing
+T0484,id (m_collateral_management),Collateral,,Missing
+T0485,id (m_guarantor),Collateral,,Missing
+T0486,id (m_guarantor_funding_details),Collateral,,Missing
+T0487,id (m_guarantor_transaction),Collateral,,Missing
+T0488,id (m_loan_collateral),Collateral,,Missing
+T0489,id (m_loan_collateral_management),Collateral,,Missing
+T0490,id (m_product_loan_guarantee_details),Collateral,,Missing
+T0491,is active,Collateral,,Missing
+T0492,is released,Collateral,,Missing
+T0493,is reversed,Collateral,,Missing
+T0494,last name,Collateral,,Missing
+T0495,loan id,Collateral,,Missing
+T0496,loan product id,Collateral,,Missing
+T0497,loan transaction id,Collateral,,Missing
+T0498,mandatory guarantee,Collateral,,Missing
+T0499,minimum guarantee from guarantor funds,Collateral,,Missing
+T0500,minimum guarantee from own funds,Collateral,,Missing
+T0501,name,Collateral,The name of the custom entity.,Defined
+T0502,next date of valuation,Collateral,The date on which the collateral needs to be re-evaluated.,Defined
+T0503,percent to base,Collateral,,Missing
+T0504,phone number,Collateral,,Missing
+T0505,quality,Collateral,,Missing
+T0506,quantity,Collateral,,Missing
+T0507,state,Collateral,,Missing
+T0508,status enum,Collateral,,Missing
+T0509,transaction id,Collateral,,Missing
+T0511,type enum,Collateral,,Missing
+T0512,unit type,Collateral,,Missing
+T0514,zip,Collateral,,Missing
+T0515,amount (RequestedFacility),Limit and facility,The amount of the facility that customer is applying for under the requested line of credit such as the bank guarantee amount or term loan amount.,Defined
+T0516,amount (Syndicates),Limit and facility,The amount contributed by the syndicate towards the client’s loan.,Defined
+T0517,amount base,Limit and facility,Value of the Amount in base currency.,Defined
+T0518,available limit,Limit and facility,,Missing
+T0519,available limit base,Limit and facility,Value of the Available Limit in base currency.,Defined
+T0520,bank id,Limit and facility,Unique identifier of 'Bank'.,Defined
+T0521,company id,Limit and facility,Unique identifier of 'Account'.,Defined
+T0522,contribution,Limit and facility,Percentage of the contribution of the syndicate.,Defined
+T0523,funding event,Limit and facility,"Indication of when the client needs the funding of this facility to be done; immediately upon implementation of the line of credit, or at a later time.",Defined
+T0524,implemented limit,Limit and facility,Total amount implemented in the limit management/core banking/treasury/ trade finance system.,Defined
+T0525,implemented limit base,Limit and facility,Value of the Implemented Amount in base currency.,Defined
+T0526,interest rate,Limit and facility,The rate of interest applicable to the selected facility. The applicable rate must be fetched from the product catalog based on the requested amount.,Defined
+T0527,limit expiry,Limit and facility,The date on which the limit will expiry and will require review/renewal by the bank.,Defined
+T0528,limit id,Limit and facility,Unique identifier for entity instances,Defined
+T0529,limit name,Limit and facility,Name of the limit implemented for the client.,Defined
+T0530,limit type,Limit and facility,The type of limit implemented for the client.,Defined
+T0531,loan id,Limit and facility,Unique identifier of 'FinancialProduct'.,Defined
+T0532,name (RequestedFacility),Limit and facility,The name of the custom entity.,Defined
+T0533,name (Syndicates),Limit and facility,The name of the custom entity.,Defined
+T0534,opportunity id,Limit and facility,Unique identifier of 'Opportunity'.,Defined
+T0535,processing charges,Limit and facility,The processing charges applicable to the selected facility. The applicable rate must be fetched from the product catalog based on the requested amount.,Defined
+T0536,product id,Limit and facility,Unique identifier of 'Product'.,Defined
+T0537,purpose,Limit and facility,The purpose of the facility requested under the credit line.,Defined
+T0538,requested facility id,Limit and facility,Unique identifier for entity instances,Defined
+T0539,syndicates id,Limit and facility,Unique identifier for entity instances,Defined
+T0540,utilized limit,Limit and facility,Total amount utilized by the client so far through different products of the bank such as loans and guarantees.,Defined
+T0541,utilized limit base,Limit and facility,Value of the Utilized Amount in base currency.,Defined
+T0542,account moves out of npa only on arrears completion,Product,,Missing
+T0543,accounting type,Product,,Missing
+T0544,adjust advance towards future payments,Product,,Missing
+T0545,allow compounding on eod,Product,,Missing
+T0546,allow dividends inactive clients,Product,,Missing
+T0547,allow multiple disbursals,Product,,Missing
+T0548,allow overdraft,Product,,Missing
+T0549,allow partial period interest calcualtion,Product,,Missing
+T0550,allow variabe installments,Product,,Missing
+T0551,allow withdrawal,Product,,Missing
+T0552,amortization method enum,Product,,Missing
+T0553,amount (m_share_product_dividend_pay_out),Product,,Missing
+T0554,annual nominal interest rate,Product,,Missing
+T0555,arrears based on original schedule,Product,,Missing
+T0556,arrearstolerance amount,Product,,Missing
+T0557,available balance,Product,The balance of the product at the time that the information is imported to D365 or when the information is retrieved in real-time form the backend system (such as the account balance). This is the amo,Defined
+T0558,available balance base,Product,Value of the Available Balance in base currency.,Defined
+T0559,average balance,Product,The average balance in the account calculated over a chosen period of time by the bank.,Defined
+T0560,average balance base,Product,Value of the Average Balance in base currency.,Defined
+T0561,balance at maturity,Product,"The total amount that will be available in the account at the time of deposit maturity, which would include the principal deposit amount and the interest earned.",Defined
+T0562,balance at maturity base,Product,Value of the Balance at Maturity in base currency.,Defined
+T0563,blocked amount,Product,The amount of the account’s balance that has been blocked/reserved by the bank for a specific purpose or a as a security measure.,Defined
+T0564,blocked amount base,Product,Value of the Blocked Amount in base currency.,Defined
+T0565,book balance,Product,"The balance available on the account (excluding the cheques pending clearing, deposits in transit, or any other deductions on the account).",Defined
+T0566,book balance base,Product,Value of the Book Balance in base currency.,Defined
+T0567,branch id,Product,Unique identifier of 'Branch'.,Defined
+T0568,can define fixed emi amount,Product,,Missing
+T0569,can use for topup,Product,,Missing
+T0570,capital amount,Product,,Missing
+T0571,capital arrears,Product,Total overdue principal amount on the loan.,Defined
+T0572,capital arrears base,Product,Value of the Capital Arrears in base currency.,Defined
+T0573,close date,Product,,Missing
+T0574,collection risk,Product,The risk of collection/repayment by the customer.,Defined
+T0575,compound type enum,Product,,Missing
+T0576,compounding frequency interval,Product,,Missing
+T0577,compounding frequency nth day enum,Product,,Missing
+T0578,compounding frequency on day,Product,,Missing
+T0579,compounding frequency type enum,Product,,Missing
+T0580,compounding frequency weekday enum,Product,,Missing
+T0581,currency code,Product,,Missing
+T0582,currency digits,Product,,Missing
+T0583,currency multiplesof,Product,,Missing
+T0584,customer cycle number,Product,,Missing
+T0585,days in month enum,Product,,Missing
+T0586,days in year enum,Product,,Missing
+T0587,days past due,Product,The number of days that the customer has been in overdue status for this loan account.,Defined
+T0588,days to dormancy,Product,,Missing
+T0589,days to escheat,Product,,Missing
+T0590,days to inactive,Product,,Missing
+T0591,debt type,Product,Debt type of the loan.,Defined
+T0592,default differential lending rate,Product,,Missing
+T0593,default value,Product,,Missing
+T0594,delinquency status,Product,Indication of whether the customer’s loan is delinquent or not (i.e. whether any payments are overdue or not).,Defined
+T0595,deposit amount,Product,,Missing
+T0596,deposit product id,Product,,Missing
+T0597,deposit type enum,Product,,Missing
+T0598,description (m_product_loan),Product,,Missing
+T0599,description (m_savings_product),Product,,Missing
+T0600,description (m_share_product),Product,,Missing
+T0601,disbursed amount,Product,The amount of loan that has been disbursed to the customer so far.,Defined
+T0602,disbursed amount base,Product,Value of the Disbursed Amount in base currency.,Defined
+T0603,disbursement date,Product,The date on which the loan was disbursed to the customer’s account.,Defined
+T0604,dividend period end date,Product,,Missing
+T0605,dividend period start date,Product,,Missing
+T0606,end date,Product,,Missing
+T0607,enforce min required balance,Product,,Missing
+T0608,external id,Product,,Missing
+T0609,financial product id,Product,Unique identifier for entity instances,Defined
+T0610,fixed principal percentage per installment,Product,,Missing
+T0611,floating rates id,Product,,Missing
+T0612,from date,Product,,Missing
+T0613,fund id,Product,,Missing
+T0614,grace interest free periods,Product,,Missing
+T0615,grace on arrears ageing,Product,,Missing
+T0616,grace on interest periods,Product,,Missing
+T0617,grace on principal periods,Product,,Missing
+T0618,hold guarantee funds,Product,,Missing
+T0619,id (m_deposit_product_recurring_detail),Product,,Missing
+T0620,id (m_deposit_product_term_and_preclosure),Product,,Missing
+T0621,id (m_product_loan),Product,,Missing
+T0622,id (m_product_loan_configurable_attributes),Product,,Missing
+T0623,id (m_product_loan_floating_rates),Product,,Missing
+T0624,id (m_product_loan_recalculation_details),Product,,Missing
+T0625,id (m_product_loan_variations_borrower_cycle),Product,,Missing
+T0626,id (m_product_mix),Product,,Missing
+T0627,id (m_savings_product),Product,,Missing
+T0628,id (m_share_product),Product,,Missing
+T0629,id (m_share_product_dividend_pay_out),Product,,Missing
+T0630,id (m_share_product_market_price),Product,,Missing
+T0631,in multiples of deposit term,Product,,Missing
+T0632,in multiples of deposit term type enum,Product,,Missing
+T0633,include in customer cycle,Product,,Missing
+T0634,initial deposit,Product,The amount that was initially deposited by the customer in to the account when the account was first opened. This information is part of the Account Opening KYC.,Defined
+T0635,initial deposit base,Product,Value of the Initial Deposit in base currency.,Defined
+T0636,initial deposit source,Product,The source of funds that was initially deposited in to the account. This information is part of the Account Opening KYC.,Defined
+T0637,installment amount,Product,The equal installment amounts that the customer pays back to the bank towards the loan on a monthly basis (EMI).,Defined
+T0638,installment amount base,Product,Value of the Installment Amount in base currency.,Defined
+T0639,instalment amount in multiples of,Product,,Missing
+T0640,interest amount,Product,The total amount of interest to be paid by the customer on the amount borrowed from the bank.,Defined
+T0641,interest amount base,Product,Value of the Interest Amount in base currency.,Defined
+T0642,interest arrears,Product,Total overdue interest amount on the loan.,Defined
+T0643,interest arrears base,Product,Value of the Interest Arrears in base currency.,Defined
+T0644,interest calculated in period enum,Product,,Missing
+T0645,interest calculation days in year type enum,Product,,Missing
+T0646,interest calculation type enum,Product,,Missing
+T0647,interest compounding period enum,Product,,Missing
+T0648,interest method enum,Product,,Missing
+T0649,interest period frequency enum,Product,,Missing
+T0650,interest posting period enum,Product,,Missing
+T0651,interest rate,Product,"The rate of interest applied to the loan, based on which the customer will pay interest on the loan for the duration of the loan.",Defined
+T0652,interest rate chart id,Product,,Missing
+T0653,interest rate differential,Product,,Missing
+T0654,interest recalculation enabled,Product,,Missing
+T0655,is compounding to be posted as transaction,Product,,Missing
+T0656,is dormancy tracking active,Product,,Missing
+T0657,is equal amortization,Product,,Missing
+T0658,is floating interest rate calculation allowed,Product,,Missing
+T0659,is linked to floating interest rates,Product,,Missing
+T0660,is mandatory,Product,,Missing
+T0661,is syndicated,Product,Flag indicating the loan is syndicated or not,Defined
+T0662,issued shares,Product,,Missing
+T0663,joint type,Product,Indication of the account’s operation type as single or joint.,Defined
+T0664,last payment amount,Product,The amount that was paid by the customer towards the loan in the last repayment.,Defined
+T0665,last payment amount base,Product,Value of the Last Payment Amount in base currency.,Defined
+T0666,last payment date,Product,The date on which the last repayment towards the loan was made by the customer.,Defined
+T0667,limit id,Product,Unique identifier of 'Limit'.,Defined
+T0668,loan maturity date,Product,"The date on which the last repayment towards the loan will be made, and the customer’s full borrowing will be paid back.",Defined
+T0669,loan product id,Product,,Missing
+T0670,loan start date,Product,The date on which the first repayment on the loan is made.,Defined
+T0671,loan transaction strategy id,Product,,Missing
+T0672,loan type,Product,The type of loan that the customer has availed from the bank such as a new loan or a top up.,Defined
+T0673,lockin period frequency,Product,,Missing
+T0674,lockin period frequency enum,Product,,Missing
+T0675,maturity date,Product,The date on which the fixed deposit will reach maturity and customer can withdraw from the account.,Defined
+T0676,maturity instructions details,Product,"The instructions given by the customer to be taken on the account upon maturity such as transfer of interest to another account, or transfer of principal and interest amount to another account, or rol",Defined
+T0677,max deposit amount,Product,,Missing
+T0678,max deposit term,Product,,Missing
+T0679,max deposit term type enum,Product,,Missing
+T0680,max differential lending rate,Product,,Missing
+T0681,max disbursals,Product,,Missing
+T0682,max nominal interest rate per period,Product,,Missing
+T0683,max number of repayments,Product,,Missing
+T0684,max outstanding loan balance,Product,,Missing
+T0685,max principal amount,Product,,Missing
+T0686,max value,Product,,Missing
+T0687,maximum customer shares,Product,,Missing
+T0688,min balance for interest calculation,Product,,Missing
+T0689,min days between disbursal and first repayment,Product,,Missing
+T0690,min deposit amount,Product,,Missing
+T0691,min deposit term,Product,,Missing
+T0692,min deposit term type enum,Product,,Missing
+T0693,min differential lending rate,Product,,Missing
+T0694,min nominal interest rate per period,Product,,Missing
+T0695,min number of repayments,Product,,Missing
+T0696,min overdraft for interest calculation,Product,,Missing
+T0697,min principal amount,Product,,Missing
+T0698,min required balance,Product,,Missing
+T0699,min required opening balance,Product,,Missing
+T0700,min value,Product,,Missing
+T0701,minimum active period frequency,Product,,Missing
+T0702,minimum active period frequency enum,Product,,Missing
+T0703,minimum customer shares,Product,,Missing
+T0704,mode of payment,Product,The method that customer is making repayments towards the loan.,Defined
+T0705,moratorium,Product,,Missing
+T0706,name (m_product_loan),Product,,Missing
+T0707,name (m_savings_product),Product,,Missing
+T0708,name (m_share_product),Product,,Missing
+T0709,next payment amount,Product,The amount that needs to be paid by the customer towards the loan in the next installment.,Defined
+T0710,next payment amount base,Product,Value of the Next Payment Amount in base currency.,Defined
+T0711,next payment date,Product,The date on which the next repayment towards the loan is due.,Defined
+T0712,nominal annual interest rate,Product,,Missing
+T0713,nominal annual interest rate overdraft,Product,,Missing
+T0714,nominal customer shares,Product,,Missing
+T0715,nominal interest rate per period,Product,,Missing
+T0716,number (FinancialProduct),Product,The name of the custom entity.,Defined
+T0717,number of deferrals made,Product,Total number of installment deferrals made by the customer (i.e. number of times customer has taken a loan repayment holiday from the bank).,Defined
+T0718,number of installments paid,Product,Total number of installments that have been paid back by the customer so far.,Defined
+T0719,number of repayments,Product,,Missing
+T0720,opening date,Product,The date on which the account was opened.,Defined
+T0721,outstanding principal amount,Product,The total amount remaining to be paid back by the customer towards the loan’s principal amount.,Defined
+T0722,outstanding principal amount base,Product,Value of the Outstanding Principal Amount in base currency.,Defined
+T0723,outstanding total amount,Product,The total amount remaining to be paid back by the customer towards the loan’s principal amount and the interest amount.,Defined
+T0724,outstanding total amount base,Product,Value of the Outstanding Total Amount in base currency.,Defined
+T0725,overdraft limit,Product,"The overdraft limit given by the bank to the customer on this account. This is the amount that customer can withdraw from the account, when the account reaches zero balance.",Defined
+T0726,overdraft limit base,Product,Value of the Overdraft Limit in base currency.,Defined
+T0727,overdraft rate,Product,"The interest rate that will be applied to the customer for repayment, if the account falls into overdraft.",Defined
+T0728,overdue date,Product,The date on which the repayment was missed and the loan became overdue.,Defined
+T0729,overdue days for npa,Product,,Missing
+T0730,overdue installment amount,Product,The total amount of repayments towards the loan which have been missed by the customer and are overdue.,Defined
+T0731,overdue installment amount base,Product,Value of the Overdue Installment Amount in base currency.,Defined
+T0732,param type,Product,,Missing
+T0733,pre close interest calculation strategy,Product,,Missing
+T0734,pre closure penal applicable,Product,,Missing
+T0735,pre closure penal interest,Product,,Missing
+T0736,pre closure penal interest on enum,Product,,Missing
+T0737,principal amount,Product,The amount that the customer has borrowed from the bank.,Defined
+T0738,principal amount base,Product,Value of the Principal Amount in base currency.,Defined
+T0739,principal threshold for last installment,Product,,Missing
+T0740,product family id,Product,Unique identifier of 'Product'.,Defined
+T0741,product id,Product,Unique identifier of 'Product'.,Defined
+T0742,product loan id,Product,,Missing
+T0743,projected interest amount,Product,The amount of interested expected to be earned on the account based on the interest rate.,Defined
+T0744,projected interest amount base,Product,Value of the Projected Interest Amount in base currency.,Defined
+T0745,purpose of loan,Product,The customer’s purpose in borrowing from the bank such as holidays or home renovation.,Defined
+T0746,rate,Product,The rate of interest applied to the deposit account based on which interest will be earned during the defined period/term.,Defined
+T0747,rate id,Product,,Missing
+T0748,recurring moratorium principal periods,Product,,Missing
+T0749,repay every,Product,,Missing
+T0750,repayment period frequency enum,Product,,Missing
+T0751,reschedule strategy enum,Product,,Missing
+T0752,rest frequency interval,Product,,Missing
+T0753,rest frequency nth day enum,Product,,Missing
+T0754,rest frequency on day,Product,,Missing
+T0755,rest frequency type enum,Product,,Missing
+T0756,rest frequency weekday enum,Product,,Missing
+T0757,restricted product id,Product,,Missing
+T0758,savings product id,Product,,Missing
+T0759,share value,Product,,Missing
+T0760,short name,Product,,Missing
+T0761,source of funds,Product,The source of funds that will be deposited into the account throughout the account’s lifecycle. This information is part of the Account Opening KYC.,Defined
+T0762,start date,Product,,Missing
+T0763,status (m_share_product_dividend_pay_out),Product,,Missing
+T0764,sync expected with disbursement date,Product,,Missing
+T0765,tax group id,Product,,Missing
+T0766,term,Product,The number of months that the deposit account has been set up for.,Defined
+T0767,total arrear,Product,Total overdue amount on the loan.,Defined
+T0768,total arrear base,Product,Value of the Total Arrear in base currency.,Defined
+T0769,total interest paid,Product,Total amount of payments made towards interest of the loan to date.,Defined
+T0770,total interest paid base,Product,Value of the Total Interest Paid in base currency.,Defined
+T0771,total shares,Product,,Missing
+T0772,totalsubscribed shares,Product,,Missing
+T0773,uncleared balance,Product,"The amount of funds yes to be credited to the account, pending to be cleared, (such as cheques favouring the account).",Defined
+T0774,uncleared balance base,Product,Value of the Uncleared Balance in base currency.,Defined
+T0775,unit price,Product,,Missing
+T0776,unsecured amount,Product,Total amount of the loan that is not secured.,Defined
+T0777,unsecured amount base,Product,Value of the Unsecured Amount in base currency.,Defined
+T0778,use customer cycle,Product,,Missing
+T0779,value condition,Product,,Missing
+T0780,withdrawal fee amount,Product,,Missing
+T0781,withdrawal fee for transfer,Product,,Missing
+T0782,withdrawal fee type enum,Product,,Missing
+T0783,withhold tax,Product,,Missing
+T0784,account balance derived,Deposit account,,Missing
+T0785,account id,Deposit account,Unique identifier of 'Account'.,Defined
+T0786,account number,Deposit account,,Missing
+T0787,account type enum,Deposit account,,Missing
+T0788,activated on date,Deposit account,,Missing
+T0789,activated on userid,Deposit account,,Missing
+T0790,adjust advance towards future payments,Deposit account,,Missing
+T0791,allow overdraft,Deposit account,,Missing
+T0792,allow withdrawal,Deposit account,,Missing
+T0793,amount (m_savings_interest_incentives),Deposit account,,Missing
+T0794,amount range from,Deposit account,,Missing
+T0795,amount range to,Deposit account,,Missing
+T0796,annual interest rate,Deposit account,,Missing
+T0797,approved on date,Deposit account,,Missing
+T0798,approved on userid,Deposit account,,Missing
+T0799,attribute name,Deposit account,,Missing
+T0800,attribute value,Deposit account,,Missing
+T0801,closed on date,Deposit account,,Missing
+T0802,closed on userid,Deposit account,,Missing
+T0803,completed on,Deposit account,Date and time when Business Process Flow instance is completed.,Defined
+T0804,condition type,Deposit account,,Missing
+T0805,currency code,Deposit account,,Missing
+T0806,currency digits,Deposit account,,Missing
+T0807,currency multiplesof,Deposit account,,Missing
+T0808,customer id,Deposit account,Unique identifier of 'Contact'.,Defined
+T0809,deposit account interest rate slab id,Deposit account,,Missing
+T0810,deposit amount,Deposit account,,Missing
+T0811,deposit period,Deposit account,,Missing
+T0812,deposit period frequency enum,Deposit account,,Missing
+T0813,deposit type enum,Deposit account,,Missing
+T0814,description (m_savings_account_interest_rate_chart),Deposit account,,Missing
+T0815,description (m_savings_account_interest_rate_slab),Deposit account,,Missing
+T0816,end date,Deposit account,,Missing
+T0817,enforce min required balance,Deposit account,,Missing
+T0818,entiry type,Deposit account,,Missing
+T0819,expected firstdepositon date,Deposit account,,Missing
+T0820,external id,Deposit account,,Missing
+T0821,field officer id,Deposit account,,Missing
+T0822,from date,Deposit account,,Missing
+T0823,from period,Deposit account,,Missing
+T0824,group id,Deposit account,,Missing
+T0825,gsim id,Deposit account,,Missing
+T0826,id (m_deposit_account_recurring_detail),Deposit account,,Missing
+T0827,id (m_deposit_account_term_and_preclosure),Deposit account,,Missing
+T0828,id (m_savings_account),Deposit account,,Missing
+T0829,id (m_savings_account_interest_rate_chart),Deposit account,,Missing
+T0830,id (m_savings_account_interest_rate_slab),Deposit account,,Missing
+T0831,id (m_savings_interest_incentives),Deposit account,,Missing
+T0832,id (m_savings_officer_assignment_history),Deposit account,,Missing
+T0833,in multiples of deposit term,Deposit account,,Missing
+T0834,in multiples of deposit term type enum,Deposit account,,Missing
+T0835,incentive type,Deposit account,,Missing
+T0836,interest calculation days in year type enum,Deposit account,,Missing
+T0837,interest calculation type enum,Deposit account,,Missing
+T0838,interest compounding period enum,Deposit account,,Missing
+T0839,interest posted till date,Deposit account,,Missing
+T0840,interest posting period enum,Deposit account,,Missing
+T0841,is calendar inherited,Deposit account,,Missing
+T0842,is mandatory,Deposit account,,Missing
+T0843,is primary grouping by amount,Deposit account,,Missing
+T0844,last interest calculation date,Deposit account,,Missing
+T0845,lockedin until date derived,Deposit account,,Missing
+T0846,lockin period frequency,Deposit account,,Missing
+T0847,lockin period frequency enum,Deposit account,,Missing
+T0848,mandatory recommended deposit amount,Deposit account,,Missing
+T0849,maturity amount,Deposit account,,Missing
+T0850,maturity date,Deposit account,,Missing
+T0851,max deposit term,Deposit account,,Missing
+T0852,max deposit term type enum,Deposit account,,Missing
+T0853,min balance for interest calculation,Deposit account,,Missing
+T0854,min deposit term,Deposit account,,Missing
+T0855,min deposit term type enum,Deposit account,,Missing
+T0856,min overdraft for interest calculation,Deposit account,,Missing
+T0857,min required balance,Deposit account,,Missing
+T0858,min required opening balance,Deposit account,,Missing
+T0859,name,Deposit account,Description,Inadequate
+T0860,nominal annual interest rate,Deposit account,,Missing
+T0861,nominal annual interest rate overdraft,Deposit account,,Missing
+T0862,number of overdue installments,Deposit account,,Missing
+T0863,on account closure enum,Deposit account,,Missing
+T0864,on hold funds derived,Deposit account,,Missing
+T0865,opportunity id,Deposit account,Unique identifier of 'Opportunity'.,Defined
+T0866,overdraft limit,Deposit account,,Missing
+T0867,period type enum,Deposit account,,Missing
+T0868,pre closure penal applicable,Deposit account,,Missing
+T0869,pre closure penal interest,Deposit account,,Missing
+T0870,pre closure penal interest on enum,Deposit account,,Missing
+T0871,product id,Deposit account,,Missing
+T0872,rejected on date,Deposit account,,Missing
+T0873,rejected on userid,Deposit account,,Missing
+T0874,savings account id,Deposit account,,Missing
+T0875,savings account interest rate chart id,Deposit account,,Missing
+T0876,savings officer id,Deposit account,,Missing
+T0877,start date,Deposit account,,Missing
+T0878,start interest calculation date,Deposit account,,Missing
+T0879,status enum,Deposit account,,Missing
+T0880,sub status enum,Deposit account,,Missing
+T0881,submitted on date,Deposit account,,Missing
+T0882,submitted on userid,Deposit account,,Missing
+T0883,tax group id,Deposit account,,Missing
+T0884,to period,Deposit account,,Missing
+T0885,total annual fees derived,Deposit account,,Missing
+T0886,total deposits derived,Deposit account,,Missing
+T0887,total fees charge derived,Deposit account,,Missing
+T0888,total interest earned derived,Deposit account,,Missing
+T0889,total interest posted derived,Deposit account,,Missing
+T0890,total overdraft interest derived,Deposit account,,Missing
+T0891,total overdue amount,Deposit account,,Missing
+T0892,total penalty charge derived,Deposit account,,Missing
+T0893,total savings amount on hold,Deposit account,,Missing
+T0894,total withdrawal fees derived,Deposit account,,Missing
+T0895,total withdrawals derived,Deposit account,,Missing
+T0896,total withhold tax derived,Deposit account,,Missing
+T0897,transfer interest to linked account,Deposit account,,Missing
+T0898,transfer to savings account id,Deposit account,,Missing
+T0899,withdrawal fee for transfer,Deposit account,,Missing
+T0900,withdrawn on date,Deposit account,,Missing
+T0901,withdrawn on userid,Deposit account,,Missing
+T0902,withhold tax,Deposit account,,Missing
+T0903,account id,Repayment and transaction,,Missing
+T0904,account number,Repayment and transaction,,Missing
+T0905,account transfer details id,Repayment and transaction,,Missing
+T0906,accrual fee charges derived,Repayment and transaction,,Missing
+T0907,accrual interest derived,Repayment and transaction,,Missing
+T0908,accrual penalty charges derived,Repayment and transaction,,Missing
+T0909,amount (m_account_transfer_standing_instructions),Repayment and transaction,,Missing
+T0910,amount (m_account_transfer_standing_instructions_history),Repayment and transaction,,Missing
+T0911,amount (m_account_transfer_transaction),Repayment and transaction,,Missing
+T0912,amount (m_client_transaction),Repayment and transaction,,Missing
+T0913,amount (m_deposit_account_on_hold_transaction),Repayment and transaction,,Missing
+T0914,amount (m_loan_transaction),Repayment and transaction,,Missing
+T0915,amount (m_loan_transaction_repayment_schedule_mapping),Repayment and transaction,,Missing
+T0916,amount (m_repayment_with_post_dated_checks),Repayment and transaction,,Missing
+T0917,amount (m_savings_account_transaction),Repayment and transaction,,Missing
+T0918,amount (m_share_account_transactions),Repayment and transaction,,Missing
+T0919,amount paid,Repayment and transaction,,Missing
+T0920,appuser id,Repayment and transaction,,Missing
+T0921,balance end date derived,Repayment and transaction,,Missing
+T0922,balance number of days derived,Repayment and transaction,,Missing
+T0923,bank name,Repayment and transaction,,Missing
+T0924,bank number,Repayment and transaction,,Missing
+T0925,cashier id,Repayment and transaction,,Missing
+T0926,charge amount,Repayment and transaction,,Missing
+T0927,check number,Repayment and transaction,,Missing
+T0928,code (ref_loan_transaction_processing_strategy),Repayment and transaction,,Missing
+T0929,completed derived,Repayment and transaction,,Missing
+T0930,cumulative balance derived,Repayment and transaction,,Missing
+T0931,currency code,Repayment and transaction,,Missing
+T0932,currency digits,Repayment and transaction,,Missing
+T0933,currency multiplesof,Repayment and transaction,,Missing
+T0934,customer id,Repayment and transaction,,Missing
+T0935,deposit amount,Repayment and transaction,,Missing
+T0936,deposit amount completed derived,Repayment and transaction,,Missing
+T0937,description (m_account_transfer_transaction),Repayment and transaction,,Missing
+T0938,description (m_office_transaction),Repayment and transaction,,Missing
+T0939,description (m_payment_type),Repayment and transaction,,Missing
+T0940,duedate,Repayment and transaction,,Missing
+T0941,entity id,Repayment and transaction,,Missing
+T0942,entity type,Repayment and transaction,,Missing
+T0943,error log,Repayment and transaction,,Missing
+T0944,execution time,Repayment and transaction,,Missing
+T0945,external id,Repayment and transaction,,Missing
+T0946,fee charges amount,Repayment and transaction,,Missing
+T0947,fee charges completed derived,Repayment and transaction,,Missing
+T0948,fee charges portion derived,Repayment and transaction,,Missing
+T0949,fee charges waived derived,Repayment and transaction,,Missing
+T0950,fee charges writtenoff derived,Repayment and transaction,,Missing
+T0951,from customer id,Repayment and transaction,,Missing
+T0952,from loan account id,Repayment and transaction,,Missing
+T0953,from loan transaction id,Repayment and transaction,,Missing
+T0954,from office id,Repayment and transaction,,Missing
+T0955,from savings account id,Repayment and transaction,,Missing
+T0956,from savings transaction id,Repayment and transaction,,Missing
+T0957,fromdate,Repayment and transaction,,Missing
+T0958,id (m_account_transfer_details),Repayment and transaction,,Missing
+T0959,id (m_account_transfer_standing_instructions),Repayment and transaction,,Missing
+T0960,id (m_account_transfer_standing_instructions_history),Repayment and transaction,,Missing
+T0961,id (m_account_transfer_transaction),Repayment and transaction,,Missing
+T0962,id (m_cashier_transactions),Repayment and transaction,,Missing
+T0963,id (m_client_transaction),Repayment and transaction,,Missing
+T0964,id (m_client_transfer_details),Repayment and transaction,,Missing
+T0965,id (m_deposit_account_on_hold_transaction),Repayment and transaction,,Missing
+T0966,id (m_loan_repayment_schedule),Repayment and transaction,,Missing
+T0967,id (m_loan_repayment_schedule_history),Repayment and transaction,,Missing
+T0968,id (m_loan_transaction),Repayment and transaction,,Missing
+T0969,id (m_loan_transaction_repayment_schedule_mapping),Repayment and transaction,,Missing
+T0970,id (m_mandatory_savings_schedule),Repayment and transaction,,Missing
+T0971,id (m_office_transaction),Repayment and transaction,,Missing
+T0972,id (m_payment_detail),Repayment and transaction,,Missing
+T0973,id (m_payment_type),Repayment and transaction,,Missing
+T0974,id (m_product_loan_variable_installment_config),Repayment and transaction,,Missing
+T0975,id (m_repayment_with_post_dated_checks),Repayment and transaction,,Missing
+T0976,id (m_savings_account_transaction),Repayment and transaction,,Missing
+T0977,id (m_share_account_transactions),Repayment and transaction,,Missing
+T0978,id (ref_loan_transaction_processing_strategy),Repayment and transaction,,Missing
+T0979,installment,Repayment and transaction,,Missing
+T0980,instruction type,Repayment and transaction,,Missing
+T0981,interest amount,Repayment and transaction,,Missing
+T0982,interest completed derived,Repayment and transaction,,Missing
+T0983,interest portion derived,Repayment and transaction,,Missing
+T0984,interest waived derived,Repayment and transaction,,Missing
+T0985,interest writtenoff derived,Repayment and transaction,,Missing
+T0986,is active,Repayment and transaction,,Missing
+T0987,is cash payment,Repayment and transaction,,Missing
+T0988,is loan disbursement,Repayment and transaction,,Missing
+T0989,is manual,Repayment and transaction,,Missing
+T0990,is reversed,Repayment and transaction,,Missing
+T0991,last run date,Repayment and transaction,,Missing
+T0992,loan id,Repayment and transaction,,Missing
+T0993,loan product id,Repayment and transaction,,Missing
+T0994,loan repayment schedule id,Repayment and transaction,,Missing
+T0995,loan reschedule request id,Repayment and transaction,,Missing
+T0996,loan transaction id,Repayment and transaction,,Missing
+T0997,manually adjusted or reversed,Repayment and transaction,,Missing
+T0998,maximum gap,Repayment and transaction,,Missing
+T0999,minimum gap,Repayment and transaction,,Missing
+T1000,name (m_account_transfer_standing_instructions),Repayment and transaction,,Missing
+T1001,name (ref_loan_transaction_processing_strategy),Repayment and transaction,,Missing
+T1002,obligations met on date,Repayment and transaction,,Missing
+T1003,office id,Repayment and transaction,,Missing
+T1004,order position,Repayment and transaction,,Missing
+T1005,outstanding loan balance derived,Repayment and transaction,,Missing
+T1006,overdraft amount derived,Repayment and transaction,,Missing
+T1007,overpayment portion derived,Repayment and transaction,,Missing
+T1008,payment detail id,Repayment and transaction,,Missing
+T1009,payment type id,Repayment and transaction,,Missing
+T1010,penalty charges amount,Repayment and transaction,,Missing
+T1011,penalty charges completed derived,Repayment and transaction,,Missing
+T1012,penalty charges portion derived,Repayment and transaction,,Missing
+T1013,penalty charges waived derived,Repayment and transaction,,Missing
+T1014,penalty charges writtenoff derived,Repayment and transaction,,Missing
+T1015,principal amount,Repayment and transaction,,Missing
+T1016,principal completed derived,Repayment and transaction,,Missing
+T1017,principal portion derived,Repayment and transaction,,Missing
+T1018,principal writtenoff derived,Repayment and transaction,,Missing
+T1019,priority,Repayment and transaction,,Missing
+T1020,proposed transfer date,Repayment and transaction,,Missing
+T1021,recalculated interest component,Repayment and transaction,,Missing
+T1022,receipt number,Repayment and transaction,,Missing
+T1023,recurrence frequency,Repayment and transaction,,Missing
+T1024,recurrence interval,Repayment and transaction,,Missing
+T1025,recurrence on day,Repayment and transaction,,Missing
+T1026,recurrence on month,Repayment and transaction,,Missing
+T1027,recurrence type,Repayment and transaction,,Missing
+T1028,ref number,Repayment and transaction,,Missing
+T1029,release id of hold amount,Repayment and transaction,,Missing
+T1030,repayment date,Repayment and transaction,,Missing
+T1031,repayment id,Repayment and transaction,,Missing
+T1032,reschedule interest portion,Repayment and transaction,,Missing
+T1033,routing code,Repayment and transaction,,Missing
+T1034,running balance derived,Repayment and transaction,,Missing
+T1035,savings account id,Repayment and transaction,,Missing
+T1036,sort order,Repayment and transaction,,Missing
+T1037,standing instruction id,Repayment and transaction,,Missing
+T1038,status (m_account_transfer_standing_instructions),Repayment and transaction,,Missing
+T1039,status (m_account_transfer_standing_instructions_history),Repayment and transaction,,Missing
+T1040,status (m_repayment_with_post_dated_checks),Repayment and transaction,,Missing
+T1041,status enum,Repayment and transaction,,Missing
+T1042,submitted on,Repayment and transaction,,Missing
+T1043,submitted on date,Repayment and transaction,,Missing
+T1044,to customer id,Repayment and transaction,,Missing
+T1045,to loan account id,Repayment and transaction,,Missing
+T1046,to loan transaction id,Repayment and transaction,,Missing
+T1047,to office id,Repayment and transaction,,Missing
+T1048,to savings account id,Repayment and transaction,,Missing
+T1049,to savings transaction id,Repayment and transaction,,Missing
+T1050,total paid in advance derived,Repayment and transaction,,Missing
+T1051,total paid late derived,Repayment and transaction,,Missing
+T1052,total shares,Repayment and transaction,,Missing
+T1053,transaction amount,Repayment and transaction,,Missing
+T1054,transaction date,Repayment and transaction,,Missing
+T1055,transaction note,Repayment and transaction,,Missing
+T1056,transaction type,Repayment and transaction,,Missing
+T1057,transaction type enum,Repayment and transaction,,Missing
+T1058,transfer type,Repayment and transaction,,Missing
+T1059,type enum,Repayment and transaction,,Missing
+T1060,unit price,Repayment and transaction,,Missing
+T1061,unrecognized income portion,Repayment and transaction,,Missing
+T1062,valid from,Repayment and transaction,,Missing
+T1063,valid till,Repayment and transaction,,Missing
+T1064,value (m_payment_type),Repayment and transaction,,Missing
+T1065,account id,Charge and fee,,Missing
+T1066,amount (m_charge),Charge and fee,,Missing
+T1067,amount (m_client_charge),Charge and fee,,Missing
+T1068,amount (m_client_charge_paid_by),Charge and fee,,Missing
+T1069,amount (m_loan_charge),Charge and fee,,Missing
+T1070,amount (m_loan_charge_paid_by),Charge and fee,,Missing
+T1071,amount (m_loan_installment_charge),Charge and fee,,Missing
+T1072,amount (m_savings_account_charge),Charge and fee,,Missing
+T1073,amount (m_savings_account_charge_paid_by),Charge and fee,,Missing
+T1074,amount (m_savings_account_transaction_tax_details),Charge and fee,,Missing
+T1075,amount (m_share_account_charge),Charge and fee,,Missing
+T1076,amount (m_share_account_charge_paid_by),Charge and fee,,Missing
+T1077,amount outstanding derived,Charge and fee,,Missing
+T1078,amount paid derived,Charge and fee,,Missing
+T1079,amount through charge payment,Charge and fee,,Missing
+T1080,amount waived derived,Charge and fee,,Missing
+T1081,amount writtenoff derived,Charge and fee,,Missing
+T1082,calculation on amount,Charge and fee,,Missing
+T1083,calculation percentage,Charge and fee,,Missing
+T1084,charge amount or percentage,Charge and fee,,Missing
+T1085,charge applies to enum,Charge and fee,,Missing
+T1086,charge calculation enum,Charge and fee,,Missing
+T1087,charge due date,Charge and fee,,Missing
+T1088,charge id,Charge and fee,,Missing
+T1089,charge payment mode enum,Charge and fee,,Missing
+T1090,charge reset date,Charge and fee,,Missing
+T1091,charge time enum,Charge and fee,,Missing
+T1092,charge transaction id,Charge and fee,,Missing
+T1093,credit account id,Charge and fee,,Missing
+T1094,credit account type enum,Charge and fee,,Missing
+T1095,currency code,Charge and fee,,Missing
+T1096,customer charge id,Charge and fee,,Missing
+T1097,customer id,Charge and fee,,Missing
+T1098,customer transaction id,Charge and fee,,Missing
+T1099,debit account id,Charge and fee,,Missing
+T1100,debit account type enum,Charge and fee,,Missing
+T1101,disbursement detail id,Charge and fee,,Missing
+T1102,due date,Charge and fee,,Missing
+T1103,due for collection as of date,Charge and fee,,Missing
+T1104,end date,Charge and fee,,Missing
+T1105,fee frequency,Charge and fee,,Missing
+T1106,fee interval,Charge and fee,,Missing
+T1107,fee on day,Charge and fee,,Missing
+T1108,fee on month,Charge and fee,,Missing
+T1109,free withdrawal charge frequency,Charge and fee,,Missing
+T1110,free withdrawal count,Charge and fee,,Missing
+T1111,frequency number,Charge and fee,,Missing
+T1112,id (m_charge),Charge and fee,,Missing
+T1113,id (m_client_charge),Charge and fee,,Missing
+T1114,id (m_client_charge_paid_by),Charge and fee,,Missing
+T1115,id (m_loan_charge),Charge and fee,,Missing
+T1116,id (m_loan_charge_paid_by),Charge and fee,,Missing
+T1117,id (m_loan_installment_charge),Charge and fee,,Missing
+T1118,id (m_loan_overdue_installment_charge),Charge and fee,,Missing
+T1119,id (m_loan_tranche_charges),Charge and fee,,Missing
+T1120,id (m_loan_tranche_disbursement_charge),Charge and fee,,Missing
+T1121,id (m_savings_account_charge),Charge and fee,,Missing
+T1122,id (m_savings_account_charge_paid_by),Charge and fee,,Missing
+T1123,id (m_savings_account_transaction_tax_details),Charge and fee,,Missing
+T1124,id (m_share_account_charge),Charge and fee,,Missing
+T1125,id (m_share_account_charge_paid_by),Charge and fee,,Missing
+T1126,id (m_tax_component),Charge and fee,,Missing
+T1127,id (m_tax_component_history),Charge and fee,,Missing
+T1128,id (m_tax_group),Charge and fee,,Missing
+T1129,id (m_tax_group_mappings),Charge and fee,,Missing
+T1130,inactivated on date,Charge and fee,,Missing
+T1131,income or liability account id,Charge and fee,,Missing
+T1132,installment number,Charge and fee,,Missing
+T1133,is active,Charge and fee,,Missing
+T1134,is deleted,Charge and fee,,Missing
+T1135,is free withdrawal,Charge and fee,,Missing
+T1136,is paid derived,Charge and fee,,Missing
+T1137,is payment type,Charge and fee,,Missing
+T1138,is penalty,Charge and fee,,Missing
+T1139,loan charge id,Charge and fee,,Missing
+T1140,loan id,Charge and fee,,Missing
+T1141,loan schedule id,Charge and fee,,Missing
+T1142,loan transaction id,Charge and fee,,Missing
+T1143,max cap,Charge and fee,,Missing
+T1144,min cap,Charge and fee,,Missing
+T1145,name (m_charge),Charge and fee,,Missing
+T1146,name (m_tax_component),Charge and fee,,Missing
+T1147,name (m_tax_group),Charge and fee,,Missing
+T1148,payment type id,Charge and fee,,Missing
+T1149,percentage,Charge and fee,,Missing
+T1150,product id,Charge and fee,,Missing
+T1151,product loan id,Charge and fee,,Missing
+T1152,restart frequency,Charge and fee,,Missing
+T1153,restart frequency enum,Charge and fee,,Missing
+T1154,savings account charge id,Charge and fee,,Missing
+T1155,savings account id,Charge and fee,,Missing
+T1156,savings account transaction id,Charge and fee,,Missing
+T1157,savings product id,Charge and fee,,Missing
+T1158,savings transaction id,Charge and fee,,Missing
+T1159,share transaction id,Charge and fee,,Missing
+T1160,start date,Charge and fee,,Missing
+T1161,tax component id,Charge and fee,,Missing
+T1162,tax group id,Charge and fee,,Missing
+T1163,waived,Charge and fee,,Missing
+T1164,address line 1,Organisation,,Missing
+T1165,address line 2,Organisation,,Missing
+T1166,address line 3,Organisation,,Missing
+T1167,appuser id,Organisation,,Missing
+T1168,bank code,Organisation,Bank Code,Inadequate
+T1169,bank id,Organisation,Unique identifier for entity instances,Defined
+T1170,bank name,Organisation,The name of the custom entity,Defined
+T1171,branch code,Organisation,Imported as part of daily data import to D365,Defined
+T1172,branch id,Organisation,Unique identifier for entity instances,Defined
+T1173,branch manager id,Organisation,Unique identifier of 'User'.,Defined
+T1174,branch name,Organisation,The name of the custom entity,Defined
+T1175,cannot change password,Organisation,,Missing
+T1176,centre id,Organisation,,Missing
+T1177,country,Organisation,,Missing
+T1178,display name,Organisation,,Missing
+T1179,email,Organisation,,Missing
+T1180,email address,Organisation,,Missing
+T1181,enabled,Organisation,,Missing
+T1182,end date,Organisation,,Missing
+T1183,external id,Organisation,,Missing
+T1184,first name,Organisation,,Missing
+T1185,firsttime login remaining,Organisation,,Missing
+T1186,hierarchy,Organisation,,Missing
+T1187,holiday id,Organisation,,Missing
+T1188,id (m_appuser),Organisation,,Missing
+T1189,id (m_appuser_previous_password),Organisation,,Missing
+T1190,id (m_fund),Organisation,,Missing
+T1192,id (m_staff),Organisation,,Missing
+T1193,id (m_staff_assignment_history),Organisation,,Missing
+T1194,image id,Organisation,,Missing
+T1195,is active,Organisation,,Missing
+T1196,is deleted,Organisation,,Missing
+T1197,is loan officer,Organisation,,Missing
+T1198,is self service user,Organisation,,Missing
+T1199,joining date,Organisation,,Missing
+T1200,last name,Organisation,,Missing
+T1201,last time password updated,Organisation,,Missing
+T1202,name (m_fund),Organisation,,Missing
+T1204,nonexpired,Organisation,,Missing
+T1205,nonexpired credentials,Organisation,,Missing
+T1206,nonlocked,Organisation,,Missing
+T1207,office id,Organisation,,Missing
+T1208,opening date,Organisation,,Missing
+T1209,organisational role enum,Organisation,,Missing
+T1210,organisational role parent staff id,Organisation,,Missing
+T1211,parent id,Organisation,,Missing
+T1212,password,Organisation,,Missing
+T1213,password never expires,Organisation,"define if the password, should be check for validity period or not",Defined
+T1214,phone number,Organisation,,Missing
+T1215,removal date,Organisation,,Missing
+T1216,role id,Organisation,,Missing
+T1217,staff id,Organisation,,Missing
+T1218,start date,Organisation,,Missing
+T1219,state,Organisation,,Missing
+T1220,telelphone number,Organisation,,Missing
+T1221,user id,Organisation,,Missing
+T1222,username,Organisation,,Missing
+T1223,zip codes,Organisation,,Missing
+T1224,acc rule id,Accounting,,Missing
+T1225,acc type enum,Accounting,,Missing
+T1226,account id,Accounting,,Missing
+T1227,account usage,Accounting,,Missing
+T1228,allow multiple credits,Accounting,,Missing
+T1229,allow multiple debits,Accounting,,Missing
+T1230,amount (acc_gl_journal_entry),Accounting,,Missing
+T1231,charge id,Accounting,,Missing
+T1232,classification enum,Accounting,,Missing
+T1233,closing date,Accounting,,Missing
+T1234,comments,Accounting,,Missing
+T1235,credit account id,Accounting,,Missing
+T1236,currency code,Accounting,,Missing
+T1237,customer transaction id,Accounting,,Missing
+T1238,debit account id,Accounting,,Missing
+T1239,description (acc_accounting_rule),Accounting,,Missing
+T1240,description (acc_gl_account),Accounting,,Missing
+T1241,description (acc_gl_journal_entry),Accounting,,Missing
+T1242,disabled,Accounting,,Missing
+T1243,entity id,Accounting,,Missing
+T1244,entity type enum,Accounting,,Missing
+T1245,entry date,Accounting,,Missing
+T1246,financial account type,Accounting,,Missing
+T1247,financial activity type,Accounting,,Missing
+T1248,gl account id,Accounting,,Missing
+T1249,gl code,Accounting,,Missing
+T1250,hierarchy,Accounting,,Missing
+T1251,id (acc_accounting_rule),Accounting,,Missing
+T1252,id (acc_gl_account),Accounting,,Missing
+T1253,id (acc_gl_closure),Accounting,,Missing
+T1254,id (acc_gl_financial_activity_account),Accounting,,Missing
+T1255,id (acc_gl_journal_entry),Accounting,,Missing
+T1256,id (acc_product_mapping),Accounting,,Missing
+T1257,id (acc_rule_tags),Accounting,,Missing
+T1258,is deleted,Accounting,,Missing
+T1259,is running balance calculated,Accounting,,Missing
+T1260,loan transaction id,Accounting,,Missing
+T1261,manual entry,Accounting,,Missing
+T1262,manual journal entries allowed,Accounting,,Missing
+T1263,name (acc_accounting_rule),Accounting,,Missing
+T1264,name (acc_gl_account),Accounting,,Missing
+T1265,office id,Accounting,,Missing
+T1266,office running balance,Accounting,,Missing
+T1267,organisation running balance,Accounting,,Missing
+T1268,parent id,Accounting,,Missing
+T1269,payment details id,Accounting,,Missing
+T1270,payment type,Accounting,,Missing
+T1271,product id,Accounting,,Missing
+T1272,product type,Accounting,,Missing
+T1273,ref number,Accounting,,Missing
+T1274,reversal id,Accounting,,Missing
+T1275,reversed,Accounting,,Missing
+T1276,savings transaction id,Accounting,,Missing
+T1277,share transaction id,Accounting,,Missing
+T1278,system defined,Accounting,,Missing
+T1279,tag id,Accounting,,Missing
+T1280,transaction date,Accounting,,Missing
+T1281,transaction id,Accounting,,Missing
+T1282,type enum,Accounting,,Missing
+T1283,a key,Reference and configuration,,Missing
+T1284,a name,Reference and configuration,,Missing
+T1285,a text,Reference and configuration,,Missing
+T1286,a value,Reference and configuration,,Missing
+T1287,action name,Reference and configuration,,Missing
+T1288,active,Reference and configuration,,Missing
+T1289,amount range from,Reference and configuration,,Missing
+T1290,amount range to,Reference and configuration,,Missing
+T1291,annual interest rate,Reference and configuration,,Missing
+T1292,approve user,Reference and configuration,,Missing
+T1293,calendar id,Reference and configuration,,Missing
+T1294,calendar type enum,Reference and configuration,,Missing
+T1295,can maker checker,Reference and configuration,,Missing
+T1296,code (m_currency),Reference and configuration,,Missing
+T1297,code (m_organisation_currency),Reference and configuration,,Missing
+T1298,code (m_permission),Reference and configuration,,Missing
+T1299,code description (m_code_value),Reference and configuration,,Missing
+T1300,code id (m_code_value),Reference and configuration,,Missing
+T1301,code id (x_table_column_code_mappings),Reference and configuration,,Missing
+T1302,code name (m_code),Reference and configuration,,Missing
+T1303,code score,Reference and configuration,,Missing
+T1304,code value (m_code_value),Reference and configuration,,Missing
+T1305,column alias name,Reference and configuration,,Missing
+T1306,component key,Reference and configuration,,Missing
+T1307,configkey,Reference and configuration,,Missing
+T1308,country code,Reference and configuration,,Missing
+T1309,currency code,Reference and configuration,,Missing
+T1310,currency multiplesof,Reference and configuration,,Missing
+T1311,customer id,Reference and configuration,,Missing
+T1312,date value (c_configuration),Reference and configuration,,Missing
+T1313,decimal places,Reference and configuration,,Missing
+T1314,description (c_configuration),Reference and configuration,,Missing
+T1315,description (m_calendar),Reference and configuration,,Missing
+T1316,description (m_calendar_history),Reference and configuration,,Missing
+T1317,description (m_creditbureau_configuration),Reference and configuration,,Missing
+T1318,description (m_holiday),Reference and configuration,,Missing
+T1319,description (m_interest_rate_chart),Reference and configuration,,Missing
+T1320,description (m_interest_rate_slab),Reference and configuration,,Missing
+T1321,description (m_role),Reference and configuration,,Missing
+T1322,description (m_survey_components),Reference and configuration,,Missing
+T1323,description (m_survey_lookup_tables),Reference and configuration,,Missing
+T1324,description (m_survey_questions),Reference and configuration,,Missing
+T1325,description (m_surveys),Reference and configuration,,Missing
+T1326,display symbol,Reference and configuration,,Missing
+T1327,duration,Reference and configuration,,Missing
+T1328,enabled,Reference and configuration,,Missing
+T1329,end date,Reference and configuration,,Missing
+T1330,entity,Reference and configuration,,Missing
+T1331,entity id,Reference and configuration,,Missing
+T1332,entity name,Reference and configuration,,Missing
+T1333,entity type enum,Reference and configuration,,Missing
+T1334,enum id,Reference and configuration,,Missing
+T1335,enum message property,Reference and configuration,,Missing
+T1336,enum name,Reference and configuration,,Missing
+T1337,enum type,Reference and configuration,,Missing
+T1338,enum value,Reference and configuration,,Missing
+T1339,extend term daily repayments,Reference and configuration,,Missing
+T1340,extend term holiday repayment,Reference and configuration,,Missing
+T1341,field,Reference and configuration,,Missing
+T1342,first reminder,Reference and configuration,,Missing
+T1343,floating rates id,Reference and configuration,,Missing
+T1344,from date,Reference and configuration,,Missing
+T1345,from period,Reference and configuration,,Missing
+T1346,grouping,Reference and configuration,,Missing
+T1347,id (c_configuration),Reference and configuration,,Missing
+T1348,id (m_calendar),Reference and configuration,,Missing
+T1349,id (m_calendar_history),Reference and configuration,,Missing
+T1350,id (m_calendar_instance),Reference and configuration,,Missing
+T1351,id (m_code),Reference and configuration,,Missing
+T1352,id (m_code_value),Reference and configuration,,Missing
+T1353,id (m_creditbureau_configuration),Reference and configuration,,Missing
+T1354,id (m_currency),Reference and configuration,,Missing
+T1355,id (m_field_configuration),Reference and configuration,,Missing
+T1356,id (m_floating_rates),Reference and configuration,,Missing
+T1357,id (m_floating_rates_periods),Reference and configuration,,Missing
+T1358,id (m_holiday),Reference and configuration,,Missing
+T1359,id (m_interest_rate_chart),Reference and configuration,,Missing
+T1360,id (m_interest_rate_slab),Reference and configuration,,Missing
+T1361,id (m_organisation_currency),Reference and configuration,,Missing
+T1362,id (m_permission),Reference and configuration,,Missing
+T1363,id (m_rate),Reference and configuration,,Missing
+T1364,id (m_role),Reference and configuration,,Missing
+T1365,id (m_survey_components),Reference and configuration,,Missing
+T1366,id (m_survey_lookup_tables),Reference and configuration,,Missing
+T1367,id (m_survey_questions),Reference and configuration,,Missing
+T1368,id (m_survey_responses),Reference and configuration,,Missing
+T1369,id (m_survey_scorecards),Reference and configuration,,Missing
+T1370,id (m_surveys),Reference and configuration,,Missing
+T1371,id (m_template),Reference and configuration,,Missing
+T1372,id (m_templatemappers),Reference and configuration,,Missing
+T1373,id (m_working_days),Reference and configuration,,Missing
+T1374,id (twofactor_configuration),Reference and configuration,,Missing
+T1375,interest rate,Reference and configuration,,Missing
+T1376,interest rate chart id,Reference and configuration,,Missing
+T1377,internationalized name code,Reference and configuration,,Missing
+T1378,is active,Reference and configuration,,Missing
+T1379,is base lending rate,Reference and configuration,,Missing
+T1380,is differential to base lending rate,Reference and configuration,,Missing
+T1381,is disabled,Reference and configuration,,Missing
+T1382,is enabled,Reference and configuration,,Missing
+T1383,is mandatory,Reference and configuration,,Missing
+T1384,is primary grouping by amount,Reference and configuration,,Missing
+T1385,is system defined,Reference and configuration,,Missing
+T1386,is trap door,Reference and configuration,,Missing
+T1387,location,Reference and configuration,,Missing
+T1388,mapperkey,Reference and configuration,,Missing
+T1389,mapperorder,Reference and configuration,,Missing
+T1390,mappers id,Reference and configuration,,Missing
+T1391,mappervalue,Reference and configuration,,Missing
+T1392,meeting time,Reference and configuration,,Missing
+T1393,name (c_configuration),Reference and configuration,,Missing
+T1394,name (m_currency),Reference and configuration,,Missing
+T1395,name (m_floating_rates),Reference and configuration,,Missing
+T1396,name (m_holiday),Reference and configuration,,Missing
+T1397,name (m_interest_rate_chart),Reference and configuration,,Missing
+T1398,name (m_organisation_currency),Reference and configuration,,Missing
+T1399,name (m_rate),Reference and configuration,,Missing
+T1400,name (m_role),Reference and configuration,,Missing
+T1401,name (m_template),Reference and configuration,,Missing
+T1402,name (twofactor_configuration),Reference and configuration,,Missing
+T1403,order position,Reference and configuration,,Missing
+T1404,organisation creditbureau id,Reference and configuration,,Missing
+T1405,percentage,Reference and configuration,,Missing
+T1406,period type enum,Reference and configuration,,Missing
+T1407,permission id,Reference and configuration,,Missing
+T1408,processed,Reference and configuration,,Missing
+T1409,product apply,Reference and configuration,,Missing
+T1410,question id,Reference and configuration,,Missing
+T1411,recurrence,Reference and configuration,,Missing
+T1412,remind by enum,Reference and configuration,,Missing
+T1413,repayment rescheduling enum,Reference and configuration,,Missing
+T1414,repayments rescheduled to,Reference and configuration,,Missing
+T1415,repeating,Reference and configuration,,Missing
+T1416,rescheduling type,Reference and configuration,,Missing
+T1417,response id,Reference and configuration,,Missing
+T1418,role id,Reference and configuration,,Missing
+T1419,score,Reference and configuration,,Missing
+T1420,second reminder,Reference and configuration,,Missing
+T1421,sequence number,Reference and configuration,,Missing
+T1422,start date,Reference and configuration,,Missing
+T1423,status enum,Reference and configuration,,Missing
+T1424,string value,Reference and configuration,,Missing
+T1425,subentity,Reference and configuration,,Missing
+T1426,survey id,Reference and configuration,,Missing
+T1427,template id,Reference and configuration,,Missing
+T1428,text,Reference and configuration,,Missing
+T1429,title,Reference and configuration,,Missing
+T1430,to date,Reference and configuration,,Missing
+T1431,to period,Reference and configuration,,Missing
+T1432,type (m_template),Reference and configuration,,Missing
+T1433,user id,Reference and configuration,,Missing
+T1434,valid from,Reference and configuration,,Missing
+T1435,valid to,Reference and configuration,,Missing
+T1436,validation regex,Reference and configuration,,Missing
+T1437,value (c_configuration),Reference and configuration,,Missing
+T1438,value (m_creditbureau_configuration),Reference and configuration,,Missing
+T1439,value (twofactor_configuration),Reference and configuration,,Missing
+T1440,value from,Reference and configuration,,Missing
+T1441,value to,Reference and configuration,,Missing
+T1442,access type code value id,Other,,Missing
+T1443,account id,Other,,Missing
+T1444,account type,Other,,Missing
+T1445,active,Other,,Missing
+T1446,alias,Other,,Missing
+T1447,amount (m_interest_incentives),Other,,Missing
+T1448,amount (m_trial_balance),Other,,Missing
+T1449,app user id,Other,,Missing
+T1450,appuser id,Other,,Missing
+T1451,attribute name,Other,,Missing
+T1452,attribute value,Other,,Missing
+T1453,authentication,Other,,Missing
+T1454,authentication id,Other,,Missing
+T1455,calendar instance id,Other,,Missing
+T1456,category id,Other,,Missing
+T1457,category name,Other,,Missing
+T1458,closing balance,Other,,Missing
+T1459,code (ppi_likelihoods),Other,,Missing
+T1460,code name (m_entity_relation),Other,,Missing
+T1461,condition type,Other,,Missing
+T1462,config,Other,,Missing
+T1463,country,Other,,Missing
+T1464,credit account id,Other,,Missing
+T1465,credit bureau id,Other,,Missing
+T1466,credit reports,Other,,Missing
+T1467,creditbureau id,Other,,Missing
+T1468,criteria id,Other,,Missing
+T1469,criteria name,Other,,Missing
+T1470,currency,Other,,Missing
+T1471,customer id,Other,,Missing
+T1472,debit account id,Other,,Missing
+T1473,description (m_cashiers),Other,,Missing
+T1474,description (m_document),Other,,Missing
+T1475,description (m_password_validation_policy),Other,,Missing
+T1476,description (m_provision_category),Other,,Missing
+T1477,description (m_tellers),Other,,Missing
+T1478,description (mix_taxonomy),Other,,Missing
+T1479,dimension,Other,,Missing
+T1480,email,Other,,Missing
+T1481,enabled,Other,,Missing
+T1482,end date,Other,,Missing
+T1483,end time,Other,,Missing
+T1484,entiry type,Other,,Missing
+T1485,entity id,Other,,Missing
+T1486,entity type,Other,,Missing
+T1487,entry date,Other,,Missing
+T1488,expense account,Other,,Missing
+T1489,expires in,Other,,Missing
+T1490,expiry date,Other,,Missing
+T1491,file name,Other,,Missing
+T1492,from entity type,Other,,Missing
+T1493,from id,Other,,Missing
+T1494,full day,Other,,Missing
+T1495,group id,Other,,Missing
+T1496,id (m_adhoc),Other,,Missing
+T1497,id (m_cashiers),Other,,Missing
+T1498,id (m_creditbureau),Other,,Missing
+T1499,id (m_creditbureau_token),Other,,Missing
+T1500,id (m_creditreport),Other,,Missing
+T1501,id (m_document),Other,,Missing
+T1502,id (m_entity_relation),Other,,Missing
+T1503,id (m_entity_to_entity_access),Other,,Missing
+T1504,id (m_entity_to_entity_mapping),Other,,Missing
+T1505,id (m_image),Other,,Missing
+T1506,id (m_interest_incentives),Other,,Missing
+T1507,id (m_meeting),Other,,Missing
+T1508,id (m_note),Other,,Missing
+T1509,id (m_organisation_creditbureau),Other,,Missing
+T1510,id (m_password_validation_policy),Other,,Missing
+T1511,id (m_pocket),Other,,Missing
+T1512,id (m_provision_category),Other,,Missing
+T1513,id (m_provisioning_criteria),Other,,Missing
+T1514,id (m_provisioning_criteria_definition),Other,,Missing
+T1515,id (m_provisioning_history),Other,,Missing
+T1516,id (m_selfservice_beneficiaries_tpt),Other,,Missing
+T1517,id (m_tellers),Other,,Missing
+T1518,id (mix_taxonomy),Other,,Missing
+T1519,id (mix_taxonomy_mapping),Other,,Missing
+T1520,id (mix_xbrl_namespace),Other,,Missing
+T1521,id (ppi_likelihoods),Other,,Missing
+T1522,id (ppi_likelihoods_ppi),Other,,Missing
+T1523,id (ppi_scores),Other,,Missing
+T1524,id (rpt_sequence),Other,,Missing
+T1525,id (stretchy_parameter),Other,,Missing
+T1526,id (twofactor_access_token),Other,,Missing
+T1527,identifier,Other,,Missing
+T1528,implementation key,Other,,Missing
+T1529,incentive type,Other,,Missing
+T1530,interest rate slab id,Other,,Missing
+T1531,is active,Other,,Missing
+T1532,issued,Other,,Missing
+T1533,key (m_password_validation_policy),Other,,Missing
+T1534,last run,Other,,Missing
+T1535,last update date,Other,,Missing
+T1536,liability account,Other,,Missing
+T1537,likelihood id,Other,,Missing
+T1538,loan id,Other,,Missing
+T1539,loan transaction id,Other,,Missing
+T1540,location,Other,,Missing
+T1541,max age,Other,,Missing
+T1542,meeting date,Other,,Missing
+T1543,min age,Other,,Missing
+T1544,name (m_adhoc),Other,,Missing
+T1545,name (m_creditbureau),Other,,Missing
+T1546,name (m_document),Other,,Missing
+T1547,name (m_selfservice_beneficiaries_tpt),Other,,Missing
+T1548,name (m_tellers),Other,,Missing
+T1549,name (mix_taxonomy),Other,,Missing
+T1550,name (ppi_likelihoods),Other,,Missing
+T1551,namespace id,Other,,Missing
+T1552,national id,Other,,Missing
+T1553,need mapping,Other,,Missing
+T1554,note,Other,,Missing
+T1555,note type enum,Other,,Missing
+T1556,office id,Other,,Missing
+T1557,parameter default,Other,,Missing
+T1558,parameter display type,Other,,Missing
+T1559,parameter format type,Other,,Missing
+T1560,parameter label,Other,,Missing
+T1561,parameter name,Other,,Missing
+T1562,parameter sql,Other,,Missing
+T1563,parameter variable,Other,,Missing
+T1564,parent entity id,Other,,Missing
+T1565,parent entity type,Other,,Missing
+T1566,parent id,Other,,Missing
+T1567,ppi name,Other,,Missing
+T1568,prefix,Other,,Missing
+T1569,product,Other,,Missing
+T1570,provision percentage,Other,,Missing
+T1571,query,Other,,Missing
+T1572,refresh token,Other,,Missing
+T1573,regex,Other,,Missing
+T1574,rel id,Other,,Missing
+T1575,report run every,Other,,Missing
+T1576,report run frequency code,Other,,Missing
+T1577,savings account id,Other,,Missing
+T1578,savings account transaction id,Other,,Missing
+T1579,score from,Other,,Missing
+T1580,score to,Other,,Missing
+T1581,second entity id,Other,,Missing
+T1582,second entity type,Other,,Missing
+T1583,select all,Other,,Missing
+T1584,select one,Other,,Missing
+T1585,share account id,Other,,Missing
+T1586,size,Other,,Missing
+T1587,special,Other,,Missing
+T1588,staff id,Other,,Missing
+T1589,start date,Other,,Missing
+T1590,start time,Other,,Missing
+T1591,state,Other,,Missing
+T1592,storage type enum,Other,,Missing
+T1593,table fields,Other,,Missing
+T1594,table name,Other,,Missing
+T1595,teller id,Other,,Missing
+T1596,to entity type,Other,,Missing
+T1597,to id,Other,,Missing
+T1598,token,Other,,Missing
+T1599,token id,Other,,Missing
+T1600,token type,Other,,Missing
+T1601,transfer limit,Other,,Missing
+T1602,type (m_document),Other,,Missing
+T1603,type (mix_taxonomy),Other,,Missing
+T1604,url,Other,,Missing
+T1605,user name,Other,,Missing
+T1606,username,Other,,Missing
+T1607,valid from,Other,,Missing
+T1608,valid to,Other,,Missing
+T1609,a value,Platform,,Missing
+T1610,account id,Platform,,Missing
+T1611,account number,Platform,,Missing
+T1612,action,Platform,,Missing
+T1613,action name,Platform,,Missing
+T1614,active stage started on,Platform,Date and time when current active stage is started,Defined
+T1615,actor,Platform,,Missing
+T1616,api get url,Platform,,Missing
+T1617,application table name,Platform,,Missing
+T1618,approved on date,Platform,,Missing
+T1619,approved on userid,Platform,,Missing
+T1620,authentication token,Platform,,Missing
+T1621,bpf duration,Platform,Duration of Business Process Flow,Defined
+T1622,business process flow instance id,Platform,Unique identifier for entity instances,Defined
+T1623,business rule id,Platform,,Missing
+T1624,cache type enum,Platform,,Missing
+T1625,campaign id,Platform,,Missing
+T1626,campaign name,Platform,,Missing
+T1627,campaign trigger type,Platform,,Missing
+T1628,campaign type,Platform,,Missing
+T1629,category,Platform,,Missing
+T1630,checked on date,Platform,,Missing
+T1631,checker id,Platform,,Missing
+T1632,closed on date,Platform,,Missing
+T1633,closed on userid,Platform,,Missing
+T1634,command as json,Platform,,Missing
+T1635,completed,Platform,,Missing
+T1636,completed on,Platform,Date and time when Business Process Flow instance is completed.,Defined
+T1637,core report,Platform,,Missing
+T1638,create time,Platform,,Missing
+T1639,created at,Platform,,Missing
+T1640,created by,Platform,Unique identifier of 'User'.,Defined
+T1641,created by,Platform,,Missing
+T1642,created by id,Platform,,Missing
+T1643,created date,Platform,,Missing
+T1644,created on,Platform,Date and time when the record was created.,Defined
+T1645,created on,Platform,,Missing
+T1646,created on behalf by,Platform,Unique identifier of the delegate user who created the record.,Defined
+T1647,creditbureau id,Platform,,Missing
+T1648,cron expression,Platform,,Missing
+T1649,currently running,Platform,,Missing
+T1650,customer id,Platform,Unique identifier of 'Contact'.,Defined
+T1651,customer id,Platform,,Missing
+T1652,delivered on date,Platform,,Missing
+T1653,deprecated stage id,Platform,Contains the id of the stage where the entity is located.,Defined
+T1654,deprecated traversed path,Platform,A comma separated list of string values representing the unique identifiers of stages in a Business Process Flow Instance in the order that they occur.,Defined
+T1655,description,Platform,,Missing
+T1656,display name,Platform,,Missing
+T1657,document id,Platform,,Missing
+T1658,email,Platform,,Missing
+T1659,email address,Platform,,Missing
+T1660,email attachment file format,Platform,,Missing
+T1661,email campaign id,Platform,,Missing
+T1662,email message,Platform,,Missing
+T1663,email recipients,Platform,,Missing
+T1664,email subject,Platform,,Missing
+T1665,enabled,Platform,,Missing
+T1666,end datetime,Platform,,Missing
+T1667,end time,Platform,,Missing
+T1668,entity id,Platform,,Missing
+T1669,entity image,Platform,Shows the default image for the record.,Defined
+T1670,entity name,Platform,,Missing
+T1671,entity subtype,Platform,,Missing
+T1672,entity type,Platform,,Missing
+T1673,error log,Platform,,Missing
+T1674,error message,Platform,,Missing
+T1675,exchange rate,Platform,Shows the conversion rate of the record's currency. The exchange rate is used to convert all money fields in the record from the local currency to the system's default currency.,Defined
+T1676,execute misfired jobs,Platform,,Missing
+T1677,external id,Platform,,Missing
+T1678,external service id,Platform,,Missing
+T1679,failure count,Platform,,Missing
+T1680,field name,Platform,,Missing
+T1681,field type,Platform,,Missing
+T1682,field value,Platform,,Missing
+T1683,first name,Platform,,Missing
+T1684,group id,Platform,,Missing
+T1685,group name,Platform,,Missing
+T1686,hook id,Platform,,Missing
+T1687,hook template id,Platform,,Missing
+T1688,id,Platform,,Missing
+T1689,import sequence number,Platform,Sequence number of the import that created this record.,Defined
+T1690,import time,Platform,,Missing
+T1691,initializing errorlog,Platform,,Missing
+T1692,is active,Platform,,Missing
+T1693,is deleted,Platform,,Missing
+T1694,is misfired,Platform,,Missing
+T1695,is mismatched job,Platform,,Missing
+T1696,is notification,Platform,,Missing
+T1697,is read,Platform,,Missing
+T1698,is suspended,Platform,,Missing
+T1699,is system generated,Platform,,Missing
+T1700,is visible,Platform,,Missing
+T1701,job id,Platform,,Missing
+T1702,job key,Platform,,Missing
+T1703,journal entry created,Platform,,Missing
+T1704,last modified date,Platform,,Missing
+T1705,last name,Platform,,Missing
+T1706,last trigger date,Platform,,Missing
+T1707,lastmodifiedby id,Platform,,Missing
+T1708,loan id,Platform,,Missing
+T1709,made on date,Platform,,Missing
+T1710,maker id,Platform,,Missing
+T1711,member type,Platform,,Missing
+T1712,message,Platform,,Missing
+T1713,modified by,Platform,Unique identifier of 'User'.,Defined
+T1714,modified by,Platform,,Missing
+T1715,modified on,Platform,Date and time when the record was modified.,Defined
+T1716,modified on,Platform,,Missing
+T1717,modified on behalf by,Platform,Unique identifier of the delegate user who modified the record.,Defined
+T1718,name,Platform,Description,Inadequate
+T1719,name,Platform,,Missing
+T1720,next run datetime,Platform,,Missing
+T1721,next run time,Platform,,Missing
+T1722,next trigger date,Platform,,Missing
+T1723,node id,Platform,,Missing
+T1724,notification content,Platform,,Missing
+T1725,notification id,Platform,,Missing
+T1726,number of runs,Platform,,Missing
+T1727,object identifier,Platform,,Missing
+T1728,object type,Platform,,Missing
+T1729,office id,Platform,,Missing
+T1730,optional,Platform,,Missing
+T1731,organisation creditbureau id,Platform,,Missing
+T1732,organisation id,Platform,Unique identifier of 'Organization'.,Defined
+T1733,overridden created on,Platform,Date and time that the record was migrated.,Defined
+T1734,param value,Platform,,Missing
+T1735,parameter id,Platform,,Missing
+T1736,parameter name,Platform,,Missing
+T1737,parameter value,Platform,,Missing
+T1738,password,Platform,,Missing
+T1739,phone number,Platform,,Missing
+T1740,placeholder,Platform,,Missing
+T1741,previous run datetime,Platform,,Missing
+T1742,previous run error log,Platform,,Missing
+T1743,previous run error message,Platform,,Missing
+T1744,previous run start time,Platform,,Missing
+T1745,previous run status,Platform,,Missing
+T1746,process id,Platform,Contains the id of the process associated with the entity.,Defined
+T1747,processing result enum,Platform,,Missing
+T1748,product id,Platform,,Missing
+T1749,provider id,Platform,,Missing
+T1750,recurrence,Platform,,Missing
+T1751,recurrence start date,Platform,,Missing
+T1752,registered table name,Platform,,Missing
+T1753,report category,Platform,,Missing
+T1754,report id,Platform,,Missing
+T1755,report name,Platform,,Missing
+T1756,report parameter name,Platform,,Missing
+T1757,report sql,Platform,,Missing
+T1758,report subtype,Platform,,Missing
+T1759,report type,Platform,,Missing
+T1760,reset scheduler on bootup,Platform,,Missing
+T1761,resource id,Platform,,Missing
+T1762,run as userid,Platform,,Missing
+T1763,savings account id,Platform,,Missing
+T1764,scheduler group,Platform,,Missing
+T1765,self service user report,Platform,,Missing
+T1766,staff id,Platform,,Missing
+T1767,start datetime,Platform,,Missing
+T1768,start time,Platform,,Missing
+T1769,state code,Platform,"Shows whether the opportunity is open, won, or lost. Won and lost opportunities are read-only and can't be edited until they are reactivated.",Defined
+T1770,status,Platform,,Missing
+T1771,status code,Platform,Reason for the status of the Mortgage Application w/ Financial Product,Defined
+T1772,status enum,Platform,,Missing
+T1773,stretchy report id,Platform,,Missing
+T1774,stretchy report param map,Platform,,Missing
+T1775,sub value or type,Platform,,Missing
+T1776,submitted by,Platform,,Missing
+T1777,submitted by user id,Platform,,Missing
+T1778,submitted on date,Platform,,Missing
+T1779,submitted on userid,Platform,,Missing
+T1780,subresource id,Platform,,Missing
+T1781,subscription date,Platform,,Missing
+T1782,success count,Platform,,Missing
+T1783,system defined,Platform,,Missing
+T1784,task priority,Platform,,Missing
+T1785,template id,Platform,,Missing
+T1786,time zone rule version number,Platform,For internal use only.,Defined
+T1787,title,Platform,,Missing
+T1788,topic id,Platform,,Missing
+T1789,total records,Platform,,Missing
+T1790,transaction currency id,Platform,Unique identifier of 'Currency'.,Defined
+T1791,transaction id,Platform,,Missing
+T1792,traversed path,Platform,Comma delimited string of process stage ids that represent visited stages of the Business Process Flow instance.,Defined
+T1793,trigger type,Platform,,Missing
+T1794,type,Platform,,Missing
+T1795,ugd template id,Platform,,Missing
+T1796,updated by,Platform,,Missing
+T1797,updated on,Platform,,Missing
+T1798,updatedon date,Platform,,Missing
+T1799,updates allowed,Platform,,Missing
+T1800,use report,Platform,,Missing
+T1801,user id,Platform,,Missing
+T1802,username,Platform,,Missing
+T1803,utc conversion time zone code,Platform,Time zone code that was in use when the record was created.,Defined
+T1804,value,Platform,,Missing
+T1805,version,Platform,,Missing

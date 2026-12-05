@@ -92,7 +92,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .bar .ok{background:var(--ok)}.bar .warn{background:var(--warn)}.bar .bad{background:var(--bad)}
 tr.dim td{color:var(--muted)}
 .link-btn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-align:left}
-.rvtable td{vertical-align:top}.rvtable .ex{display:block;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.rvtable{min-width:980px}.rvtable td{vertical-align:top}.rvtable .ex{display:block;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
 .btns{display:flex;gap:4px;flex-wrap:wrap}
 .btn[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:600}
 .btn[disabled]{opacity:.45;cursor:default}
@@ -180,6 +180,8 @@ var LS_KEY="lineage-lab-decisions-v1",storeOK=true,local={};
 try{local=JSON.parse(localStorage.getItem(LS_KEY)||"{}")||{};}catch(x){storeOK=false;local={};}
 function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(local));}catch(x){storeOK=false;}}
 function decOf(m){var l=local[m.id];if(l)return l.d==="none"?"":l.d;return m.decision||"";}
+function isLinked(m,d){return d==="confirmed"||(m.method==="auto"&&d!=="rejected");}
+function mlabel(m){return m==="auto"?"auto-linked":m;}
 function decDate(m){var l=local[m.id];return l&&l.on?l.on:(m.on||"");}
 function setDec(m,d){
   if(!d){if(m.decision)local[m.id]={d:"none",on:""};else delete local[m.id];}
@@ -190,11 +192,12 @@ function setDec(m,d){
 function buildView(){
   var parent={};
   function find(x){if(!(x in parent))parent[x]=x;while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;}
-  var split={},conf={};
+  var split={},conf={},auto={},whys={};
   D.matches.forEach(function(m){var d=decOf(m);
-    if(m.method==="suggested"&&d==="confirmed"){var ra=find(m.ta),rb=find(m.tb);parent[rb]=ra;}
-    else if(m.method==="exact"&&d==="rejected")split[m.ta]=1;});
-  D.matches.forEach(function(m){if(m.method==="suggested"&&decOf(m)==="confirmed")conf[find(m.ta)]=1;});
+    if(m.method==="exact"){if(d==="rejected")split[m.ta]=1;}
+    else if(isLinked(m,d)){var ra=find(m.ta),rb=find(m.tb);parent[rb]=ra;}});
+  D.matches.forEach(function(m){if(m.method==="exact")return;var d=decOf(m);if(!isLinked(m,d))return;
+    var r=find(m.ta);if(d==="confirmed")conf[r]=1;else auto[r]=1;(whys[r]=whys[r]||[]).push(m.why);});
   var g={},order=[];
   D.elements.forEach(function(e){var root=find(e.term),id=(split[e.term]&&e.app==="B")?root+"-B":root;
     if(!g[id]){g[id]={root:root,els:[]};order.push(id);}g[id].els.push(e);});
@@ -206,7 +209,9 @@ function buildView(){
       if(e.status==="Inadequate"&&(!bi||e.description.length>bi.description.length))bi=e;});
     var al=Object.keys(ap).sort(),both=al.length===2,best=bd||bi;
     var t={id:id,term:b.term,concept:b.concept,definition:best?best.description:"",status:best?best.status:"Missing",apps:al,els:x.els,
-      method:both?(conf[x.root]?"confirmed by reviewer":b.method):"none",confidence:both?(conf[x.root]?"high":b.confidence):""};
+      method:both?(conf[x.root]?"confirmed by reviewer":auto[x.root]?"auto-linked":b.method):"none",
+      confidence:both?((conf[x.root]||auto[x.root])?"high":b.confidence):"",
+      why:both?(whys[x.root]||["same normalised name in the same concept"]):[]};
     R.terms.push(t);R.byId[id]=t;x.els.forEach(function(e){R.of[e.id]=t;});});
   return R;
 }
@@ -228,7 +233,7 @@ var C=D.meta.counts;
 function updateCounts(){
   var lk=V.terms.filter(function(t){return t.apps.length===2;});
   var ex=lk.filter(function(t){return t.method==="exact";}).length,cf=lk.filter(function(t){return t.method==="confirmed by reviewer";}).length;
-  [C.applications,C.tables,C.elements,V.terms.length,lk.length+" ("+ex+" exact, "+cf+" confirmed by reviewer, "+(lk.length-ex-cf)+" similar)"]
+  [C.applications,C.tables,C.elements,V.terms.length,lk.length+" ("+ex+" exact, "+(lk.length-ex-cf)+" auto-linked, "+cf+" confirmed by reviewer)"]
    .forEach(function(v,i){$("cnt-"+i).textContent=String(v);});
 }
 
@@ -345,7 +350,7 @@ function renderLineage(){
 /* ---------- bridge ---------- */
 function termsFor(c,both){
   var arr=V.terms.filter(function(t){return t.concept===c&&(!both||t.method!=="none");});
-  var rank={exact:0,"confirmed by reviewer":1,fuzzy:2,none:3};
+  var rank={exact:0,"confirmed by reviewer":1,"auto-linked":2,none:3};
   arr.sort(function(a,b){return rank[a.method]-rank[b.method]||(a.term<b.term?-1:a.term>b.term?1:0);});
   return arr;
 }
@@ -427,13 +432,14 @@ function showDetail(){
     box.appendChild(dl([["Table",e.table],["Column",e.column],["Data type",e.type],["Key",e.is_key==="yes"?"yes (primary key)":"no"],
       ["Points to table",e.ref],["Description",e.description||"(none in the source)"],["Definition status",e.status],
       ["Business term",t.term+" ("+t.concept+")"],["Match method",t.method==="none"?"none (term seen in this application only)":t.method],
-      ["Confidence",t.confidence||"n/a"]]));
+      ["Confidence",t.confidence||"n/a"],["Why linked",t.why.join(" | ")]]));
   }else{
     var ec={A:0,B:0};t.els.forEach(function(x){ec[x.app]++;});
     box.appendChild(h("strong",{text:"Group dictionary term"}));
     box.appendChild(dl([["Term",t.term],["Concept",t.concept],["Definition",t.definition||"(blank: no usable description in either application)"],
       ["Definition status",t.status],["Found in",t.apps.map(function(a){return appById[a].short;}).join(" and ")],
       ["Match",t.method==="none"?"none (one application only)":t.method+", "+t.confidence+" confidence"],
+      ["Why linked",t.why.join(" | ")],
       ["Columns mapped",appById.A.short+": "+ec.A+", "+appById.B.short+": "+ec.B]]));
   }
 }
@@ -475,6 +481,12 @@ function renderCoverage(){
   var P=$("p-coverage");clear(P);
   P.appendChild(h("p",null,"How well each application's columns are described, by business concept. Defined = a clear description; Inadequate = under 20 characters or only repeats the name; Missing = blank."));
   D.apps.forEach(function(a){P.appendChild(covTable(a));});
+  P.appendChild(h("h2",{text:"Tables that look alike across the two applications (inferred)"}));
+  P.appendChild(h("p",{class:"muted",text:"Pairs of tables in the same concept, matched on the words in their names and on the share of columns they have in common. This is the context used when matching columns."}));
+  var tm=h("table",null,h("thead",null,h("tr",null,h("th",{text:"Application A table"}),h("th",{text:"Application B table"}),h("th",{text:"Concept"}),h("th",{class:"n",text:"Name match"}),h("th",{class:"n",text:"Columns in common"}),h("th",{class:"n",text:"Score"}))));
+  var tmb=h("tbody");
+  (D.table_matches||[]).forEach(function(r){tmb.appendChild(h("tr",null,h("td",{text:r.a}),h("td",{text:r.b}),h("td",{text:r.concept}),h("td",{class:"n",text:r.name.toFixed(2)}),h("td",{class:"n",text:r.cols.toFixed(2)+" ("+r.hits+")"}),h("td",{class:"n",text:r.score.toFixed(2)})));});
+  tm.appendChild(tmb);P.appendChild(h("div",{style:"overflow-x:auto"},tm));
   P.appendChild(h("h2",{text:"Terms found in both applications (inferred matches)"}));
   var both=V.terms.filter(function(t){return t.apps.length===2;});
   P.appendChild(h("p",{class:"muted",text:both.length+" terms. Click a term to open it in the Bridge."}));
@@ -529,13 +541,13 @@ function copyText(ta,msg){
 function renderReview(){
   var P=$("p-review");clear(P);
   var nc=0,nr=0;D.matches.forEach(function(m){var d=decOf(m);if(d==="confirmed")nc++;else if(d==="rejected")nr++;});
-  P.appendChild(h("p",null,"Each row says that a column group in Application A means the same as one in Application B. Press Confirm to accept a match, Reject to say it is wrong, Undo to take the decision back. Confirmed matches appear as links in the Bridge tab; rejected exact matches disappear from it. Suggested matches are only guesses from similar names until someone confirms them."));
-  P.appendChild(h("div",{class:"cnt3",id:"rvcount"},h("span",null,h("strong",{text:String(nc)})," confirmed"),h("span",null,h("strong",{text:String(nr)})," rejected"),h("span",null,h("strong",{text:String(D.matches.length-nc-nr)})," waiting")));
+  P.appendChild(h("p",null,"Each row says that a column group in Application A means the same as one in Application B. Press Confirm to accept a match, Reject to say it is wrong, Undo to take the decision back. Confirmed matches appear as links in the Bridge tab; rejected exact matches disappear from it. Auto-linked matches are already shown as links because the evidence is strong, but they are still worth a look. Suggested matches are only guesses until someone confirms them. The Evidence column shows why each match was proposed: whether the two tables match, how similar the names are, how well A's description fits B's column name, and whether the data types agree."));
+  P.appendChild(h("div",{class:"cnt3",id:"rvcount"},h("span",null,h("strong",{text:String(nc)})," confirmed"),h("span",null,h("strong",{text:String(nr)})," rejected"),h("span",null,h("strong",{text:String(D.matches.length-nc-nr)})," waiting"),h("span",{class:"muted"},"(",String(D.matches.filter(function(m){return m.method==="auto"&&!decOf(m);}).length)," of them auto-linked)")));
   var cs=[];D.matches.forEach(function(m){if(cs.indexOf(m.concept)<0)cs.push(m.concept);});
   var sc=h("select",{"aria-label":"Concept",onchange:function(ev){S.rv.con=ev.target.value;renderReview();}},h("option",{value:"",text:"All concepts"}));
   cs.forEach(function(c){var o=h("option",{value:c,text:c});if(c===S.rv.con)o.selected=true;sc.appendChild(o);});
   var sm=h("select",{"aria-label":"Method",onchange:function(ev){S.rv.method=ev.target.value;renderReview();}},
-    h("option",{value:"",text:"All methods"}),h("option",{value:"exact",text:"exact"}),h("option",{value:"suggested",text:"suggested"}));
+    h("option",{value:"",text:"All methods"}),h("option",{value:"exact",text:"exact"}),h("option",{value:"auto",text:"auto-linked"}),h("option",{value:"suggested",text:"suggested"}));
   sm.value=S.rv.method;
   var ck=h("input",{type:"checkbox",onchange:function(ev){S.rv.todo=ev.target.checked;renderReview();}});ck.checked=S.rv.todo;
   P.appendChild(h("div",{class:"ctrl"},h("label",null,"Concept: ",sc),h("label",null,"Method: ",sm),h("label",null,ck," Not yet reviewed")));
@@ -551,7 +563,7 @@ function renderReview(){
   var list=D.matches.filter(function(m){return (!S.rv.con||m.concept===S.rv.con)&&(!S.rv.method||m.method===S.rv.method)&&(!S.rv.todo||!decOf(m));});
   P.appendChild(h("p",{class:"muted",text:"Showing "+list.length+" of "+D.matches.length+" matches."}));
   var tb=h("table",{class:"rvtable"},h("thead",null,h("tr",null,h("th",{text:"Concept"}),h("th",{text:"Application A: term and example columns"}),h("th",{text:"Application B: term and example columns"}),
-    h("th",{class:"n",text:"Score"}),h("th",{text:"Method"}),h("th",{text:"Decision"}),h("th",{text:"Your answer"}))));
+    h("th",{class:"n",text:"Score"}),h("th",{text:"Evidence"}),h("th",{text:"Method"}),h("th",{text:"Decision"}),h("th",{text:"Your answer"}))));
   var body=h("tbody");
   list.forEach(function(m){
     var d=decOf(m);
@@ -559,8 +571,8 @@ function renderReview(){
     body.appendChild(h("tr",null,h("td",{text:m.concept}),
       h("td",null,h("strong",{text:m.term_a}),h("span",{class:"ex",text:m.ex_a})),
       h("td",null,h("strong",{text:m.term_b}),h("span",{class:"ex",text:m.ex_b})),
-      h("td",{class:"n",text:m.score.toFixed(2)}),h("td",{text:m.method}),
-      h("td",{text:d==="confirmed"?"\u2713 Confirmed":d==="rejected"?"\u2717 Rejected":"Waiting"}),
+      h("td",{class:"n",text:m.score.toFixed(2)}),h("td",null,h("span",{class:"ex",text:m.why})),h("td",{text:mlabel(m.method)}),
+      h("td",{text:d==="confirmed"?"\u2713 Confirmed":d==="rejected"?"\u2717 Rejected":m.method==="auto"?"Auto-linked, not reviewed":"Waiting"}),
       h("td",null,h("div",{class:"btns"},btn("Confirm","confirmed"),btn("Reject","rejected"),btn("Undo","")))));
   });
   tb.appendChild(body);P.appendChild(h("div",{style:"overflow-x:auto"},tb));
